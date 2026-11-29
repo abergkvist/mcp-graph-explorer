@@ -11,7 +11,8 @@ learn from it. So far few people have seen the repository.
 - One public npm package, `mcp-graph-explorer`, that works without the repository.
 - A listing as `io.github.abergkvist/mcp-graph-explorer` in the MCP Registry.
 - Releases after the first one come from GitHub Actions with no stored tokens.
-- The README shows the shortest way from nothing to a graph, with an animated demo at the top.
+- The README shows how to connect your own database, and how to try the server with example data,
+  with an animated demo at the top.
 
 ## Non-goals
 
@@ -57,10 +58,14 @@ be the real one, not the fallback.
 
 ### README
 
-- Quick start: download `compose.yaml` and `seed.cypher`, start Neo4j, add the `npx` configuration.
-  No clone, no pnpm.
-- The ArcadeDB warning stays visible next to where ArcadeDB is first mentioned.
-- Building from source moves to Development.
+- The introduction says Cypher over BOLT and MCP Apps, and what is tested. The server is local
+  (stdio).
+- Quick start: connect your own database, in Claude Desktop or GitHub Copilot, with the safety
+  notes before the configuration.
+- Then the example data: download `compose.yaml` and `seed.cypher`. No clone, no pnpm.
+- Faults in external systems (ArcadeDB's schema, hosts dropping the model context) are named
+  briefly and as theirs.
+- Building from source is under Development.
 - A short GIF at the top: question, then graph. Anders records it in Claude Desktop, using only
   the example data.
 

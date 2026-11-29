@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.abergkvist/mcp-graph-explorer",
   "title": "Graph Explorer",
-  "description": "Query graph databases with Cypher and see the answer as an interactive graph (MCP Apps)",
+  "description": "Query graph databases with Cypher over BOLT and see the answer as an interactive graph (MCP Apps)",
   "repository": {
     "url": "https://github.com/abergkvist/mcp-graph-explorer",
     "source": "github"

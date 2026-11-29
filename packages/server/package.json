@@ -1,7 +1,7 @@
 {
   "name": "mcp-graph-explorer",
   "version": "0.1.0",
-  "description": "Query graph databases with Cypher and see the answer as an interactive graph (MCP Apps)",
+  "description": "Query graph databases with Cypher over BOLT and see the answer as an interactive graph (MCP Apps)",
   "license": "Apache-2.0",
   "author": "Anders Bergkvist",
   "mcpName": "io.github.abergkvist/mcp-graph-explorer",
@@ -17,6 +17,7 @@
     "mcp-server",
     "mcp-apps",
     "graph-database",
+    "bolt",
     "cypher",
     "neo4j",
     "memgraph",

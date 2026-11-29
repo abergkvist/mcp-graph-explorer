@@ -279,6 +279,14 @@ pnpm --filter @mcp-graph-explorer/view dev   # the view with example data
 | `packages/server` | MCP server, dialects, limits |
 | `packages/view` | The view, built into one HTML file (React, shadcn/ui, Sigma, CodeMirror) |
 
+### Releasing
+
+1. Set the new version in `packages/server/package.json` and twice in `server.json`, and merge.
+2. Tag it and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`. The `release.yml` workflow
+   checks the versions, builds, tests, stages the package on npm and creates the GitHub release.
+3. Approve the staged version with 2FA, on npmjs.com or with `npm stage approve`.
+4. When it is live on npm, start the `publish-registry.yml` workflow.
+
 Design notes are in [docs/](https://github.com/abergkvist/mcp-graph-explorer/tree/main/docs) (the first version's design and plan are in Swedish).
 
 ## Data

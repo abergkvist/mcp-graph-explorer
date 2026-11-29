@@ -129,10 +129,12 @@ No code. Each outward step waits for Anders' yes.
 
 - [ ] **Step 1: Anders** creates or confirms an npm account with 2FA and runs `npm login`. `npm whoami` prints the user.
 - [ ] **Step 2: Pack** from a clean, up to date `main`: `pnpm install --frozen-lockfile && pnpm smoke`, then pack into a temporary directory. `tar -tzf` shows only `package/{dist/*,package.json,README.md,LICENSE}`.
-- [ ] **Step 3: Try it in Claude Desktop** with `"command": "npx", "args": ["-y", "/absolute/path/to/mcp-graph-explorer-0.1.0.tgz"]`. "Show the whole railway network" draws the graph.
+- [ ] **Step 3: Try it in Claude Desktop** with `"command": "npx", "args": ["-y", "--package=/absolute/path/to/mcp-graph-explorer-0.1.0.tgz", "mcp-graph-explorer"]`. "Show the whole railway network" draws the graph.
 - [ ] **Step 4: Publish:** `npm publish <tarball> --access public` (Anders gives the 2FA code, in their own terminal). `npm view mcp-graph-explorer version` prints `0.1.0`. Check the images and links on the npmjs.com page.
 - [ ] **Step 5: Tag and release:** `git tag v0.1.0 && git push origin v0.1.0`, `gh release create v0.1.0 --generate-notes`.
 - [ ] **Step 6: Registry:** `gh workflow run publish-registry.yml`. The run succeeds and `https://registry.modelcontextprotocol.io/v0/servers?search=mcp-graph-explorer` lists the server.
+
+The README's structure from Task 2 was changed before publishing; the spec describes it.
 
 ### Task 5: Releases from tags (second pull request, after `v0.1.0`)
 

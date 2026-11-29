@@ -1,38 +1,37 @@
 # mcp-graph-explorer
 
-Ask questions about a graph database in Claude Desktop and see the answer as an interactive graph
-in the side panel, where it does not scroll away.
+Ask questions about your graph database in a chat and see the answer as an interactive graph.
 
-Claude writes Cypher and this MCP server runs it against [Memgraph](https://memgraph.com/), [ArcadeDB](https://arcadedb.com/), [Neo4j](https://neo4j.com/) or another [BOLT](https://neo4j.com/docs/bolt/current/bolt/) compatible graph database. Claude can
-explore and check without showing anything, and then shows the final answer in an
-[MCP Apps](https://github.com/modelcontextprotocol/ext-apps) view as a graph, a table or a single
-value.
+The model writes Cypher, and this MCP server runs it over
+[BOLT](https://neo4j.com/docs/bolt/current/bolt/). The answer is shown as a graph, a table or a
+single value in an [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) view.
+
+- **Databases:** tested with [Neo4j](https://neo4j.com/), [Memgraph](https://memgraph.com/) and
+  [ArcadeDB](https://arcadedb.com/). Other databases that speak Cypher over BOLT may work.
+- **Clients:** tested with Claude Desktop, Codex desktop and GitHub Copilot in VS Code. The server runs locally
+  (stdio); other [clients with MCP Apps support](https://modelcontextprotocol.io/extensions/client-matrix)
+  that can run a local server should work.
 
 ![The graph view showing the example railway network](https://raw.githubusercontent.com/abergkvist/mcp-graph-explorer/main/docs/screenshot.png)
 
 ## Quick start
 
-Requirements: Node 22 or later, Docker and Claude Desktop.
+Requirements: Node 22 or later and an MCP client. **No database?**
+[Start with the example data](#try-it-with-example-data).
 
-Start Neo4j with the example data:
+There is nothing to install: the client downloads and starts the server with `npx`.
 
-```bash
-mkdir graph-explorer-demo && cd graph-explorer-demo
-curl -fsSLO https://raw.githubusercontent.com/abergkvist/mcp-graph-explorer/main/docker/compose.yaml
-curl -fsSLO https://raw.githubusercontent.com/abergkvist/mcp-graph-explorer/main/docker/seed.cypher
-docker compose up -d neo4j-seed
-```
+### Before you connect your database
 
-This starts Neo4j on `bolt://localhost:7687` (user `neo4j`, password `graphexplorer`) and loads a
-railway network: 82 operational points and 84 sections of line in Dalarna and Gävle, Sweden
-([data source](#data)).
+- The server is **read-only by default** and relies on the database to enforce it.
+- **ArcadeDB does not fully:** schema changes are kept even in read mode (tested: 26.10.2). Use it
+  only with data you can restore.
+- Query results are [sent to the language model](#what-is-sent-to-the-model).
 
-```
-(:Station | :Junction)-[:CONNECTS]->(:TrackSection)-[:CONNECTS]->(:Station | :Junction)
-```
+### Claude Desktop
 
-Add the server to `claude_desktop_config.json` (on macOS in
-`~/Library/Application Support/Claude/`):
+Open Settings → Developer → Edit Config (`claude_desktop_config.json`) and add the server. If you
+already have `mcpServers`, add only `graph-explorer` to it.
 
 ```json
 {
@@ -43,33 +42,37 @@ Add the server to `claude_desktop_config.json` (on macOS in
       "env": {
         "GRAPH_URI": "bolt://localhost:7687",
         "GRAPH_USER": "neo4j",
-        "GRAPH_PASSWORD": "graphexplorer",
-        "GRAPH_DIALECT": "neo4j",
-        "GRAPH_ACCESS_MODE": "read"
+        "GRAPH_PASSWORD": "your-password",
+        "GRAPH_DIALECT": "neo4j"
       }
     }
   }
 }
 ```
 
-If the app cannot find `npx` (common with nvm), use its absolute path as `command` (`which npx`).
-Reload the MCP configuration (Developer menu) or restart Claude Desktop, then ask for example
-"Show the whole railway network".
+Restart Claude Desktop and ask about your data.
 
-### Other databases
+### Codex desktop
 
-In the same directory, `docker compose up -d` also starts Memgraph on `bolt://localhost:7688` (no
-login) and ArcadeDB on `bolt://localhost:7692` (user `root`, password `graphexplorer`, database
-`graph`), loaded with the same data. **Read mode does not protect ArcadeDB's schema**, see
-[Security](#security).
+Add the server to `~/.codex/config.toml`:
 
-For Memgraph use `"GRAPH_URI": "bolt://localhost:7688"` and `"GRAPH_DIALECT": "memgraph"`, and
-leave out user and password. For ArcadeDB use `"GRAPH_URI": "bolt://localhost:7692"`,
-`"GRAPH_USER": "root"`, `"GRAPH_DATABASE": "graph"` and keep `"GRAPH_DIALECT": "neo4j"`.
+```toml
+[mcp_servers.graph_explorer]
+command = "npx"
+args = ["-y", "mcp-graph-explorer"]
 
-### GitHub Copilot
+[mcp_servers.graph_explorer.env]
+GRAPH_URI = "bolt://localhost:7687"
+GRAPH_USER = "neo4j"
+GRAPH_PASSWORD = "your-password"
+GRAPH_DIALECT = "neo4j"
+```
 
-The server also works with GitHub Copilot in VS Code. Add it to `~/.copilot/mcp-config.json`:
+The graph view and the model context work there.
+
+### GitHub Copilot in VS Code
+
+Add the server to `~/.copilot/mcp-config.json`:
 
 ```json
 {
@@ -81,18 +84,21 @@ The server also works with GitHub Copilot in VS Code. Add it to `~/.copilot/mcp-
       "env": {
         "GRAPH_URI": "bolt://localhost:7687",
         "GRAPH_USER": "neo4j",
-        "GRAPH_PASSWORD": "graphexplorer",
-        "GRAPH_DIALECT": "neo4j",
-        "GRAPH_ACCESS_MODE": "read"
+        "GRAPH_PASSWORD": "your-password",
+        "GRAPH_DIALECT": "neo4j"
       },
-      "tools": ["get_schema", "query_cypher", "show_result"]
+      "tools": ["get_schema", "query_cypher", "show_result", "get_selection", "get_view_query"]
     }
   }
 }
 ```
 
-The `tools` list leaves out the tools that belong to the graph view. What this README says about the
-view and the side panel applies to Claude Desktop.
+The graph view, Expand and your own Cypher queries worked in a short test. Asking about the selected
+node and the [model context](#what-the-model-knows-about-the-view) are not verified there.
+
+If a client cannot find `npx` (common with nvm), use its absolute path as `command` (`which npx`).
+
+### Settings
 
 | Variable | Default | Meaning |
 |---|---|---|
@@ -100,19 +106,48 @@ view and the side panel applies to Claude Desktop.
 | `GRAPH_USER`, `GRAPH_PASSWORD` | empty | Login |
 | `GRAPH_DATABASE` | server default | Database name |
 | `GRAPH_DIALECT` | `neo4j` | `neo4j` or `memgraph` |
-| `GRAPH_ACCESS_MODE` | `read` | `read` or `write`, see below |
+| `GRAPH_ACCESS_MODE` | `read` | `read` or `write`, see [Security](#security) |
 | `GRAPH_STATE_DIR` | platform data directory | Where the selected node id and your last-run query, with its parameters, are kept |
+
+The dialect says how nodes are identified: `neo4j` uses `elementId()`, `memgraph` uses `id()`.
+ArcadeDB uses `neo4j`.
+
+## Try it with example data
+
+Needs Docker. The data is a railway network: 82 operational points and 84 sections of line in
+Dalarna and Gävle, Sweden ([data source](#data)).
+
+```bash
+mkdir graph-explorer-demo && cd graph-explorer-demo
+curl -fsSLO https://raw.githubusercontent.com/abergkvist/mcp-graph-explorer/main/docker/compose.yaml
+curl -fsSLO https://raw.githubusercontent.com/abergkvist/mcp-graph-explorer/main/docker/seed.cypher
+docker compose up -d neo4j-seed
+```
+
+```
+(:Station | :Junction)-[:CONNECTS]->(:TrackSection)-[:CONNECTS]->(:Station | :Junction)
+```
+
+Use the configuration above with `"GRAPH_PASSWORD": "graphexplorer"`, then ask for example "Show
+the whole railway network". Stop the database with `docker compose down`.
+
+`docker compose up -d` also starts the other two databases with the same data:
+
+| Database | Settings |
+|---|---|
+| Memgraph | `"GRAPH_URI": "bolt://localhost:7688"`, `"GRAPH_DIALECT": "memgraph"`, no user or password |
+| ArcadeDB | `"GRAPH_URI": "bolt://localhost:7692"`, `"GRAPH_USER": "root"`, `"GRAPH_PASSWORD": "graphexplorer"`, `"GRAPH_DATABASE": "graph"`, `"GRAPH_DIALECT": "neo4j"` |
 
 ## What you can do
 
 - **Graph, table or value**, depending on what the query returns.
 - **Cypher** shows the query behind the result. Edit it and press Run (⌘↵ / Ctrl↵) to update the
-  view; Reset brings back Claude's query and result. The editor only reads, also in write mode.
-  Ask Claude about your result and it looks the query up with `get_view_query`.
+  view; Reset brings back the model's query and result. The editor only reads, also in write mode.
+  Ask about your result and the model looks the query up with `get_view_query`.
 - **Click a node** to see its properties, and **Expand** to add its neighbors.
 - **Click a relationship** to see its type, ends and properties. No tool looks up a selected
-  relationship; Claude learns of it only through the [model context](#what-claude-knows-about-the-view).
-- **Refer to the selection in the chat** ("what connects to this one?"). Claude looks it up with
+  relationship; the model learns of it only through the [model context](#what-the-model-knows-about-the-view).
+- **Refer to the selection in the chat** ("what connects to this one?"). The model looks it up with
   `get_selection`.
 - **Drag** nodes to rearrange them.
 - **Choose a layout:** force-directed (default), circular, or geographic when nodes have `lat`/`lon`,
@@ -123,44 +158,20 @@ view and the side panel applies to Claude Desktop.
 
 | Tool | For | Does |
 |---|---|---|
-| `get_schema` | Claude | Labels, relationship types and properties with example values |
-| `query_cypher` | Claude | Runs a query and returns the data; shows nothing |
-| `show_result` | Claude | Runs `answer_query`, optionally `context_query`, and shows the result |
-| `get_selection` | Claude | The node you last clicked, with its neighbors |
-| `get_view_query` | Claude | The query you last ran in the view, with a summary of its result |
-| `select_node`, `expand_node`, `run_view_query`, `reset_view_query` | the view | Not visible to Claude |
+| `get_schema` | the model | Labels, relationship types and properties with example values |
+| `query_cypher` | the model | Runs a query and returns the data; shows nothing |
+| `show_result` | the model | Runs `answer_query`, optionally `context_query`, and shows the result |
+| `get_selection` | the model | The node you last clicked, with its neighbors |
+| `get_view_query` | the model | The query you last ran in the view, with a summary of its result |
+| `select_node`, `expand_node`, `run_view_query`, `reset_view_query` | the view | Not visible to the model |
 
-## What Claude knows about the view
+## What the model knows about the view
 
-The view tells Claude what you are looking at in two ways.
-
-1. **Model context.** When you select a node or relationship, or run your own query, the view calls
-   `updateModelContext` (MCP Apps) with the whole current state. Claude should then have it with your
-   next message, without calling a tool.
-2. **Tools.** `get_selection` and `get_view_query` let Claude ask. Claude has to think of calling
-   them, so say "the selected node" or "my query" if it does not.
-
-**The model context may never reach Claude, and the view cannot tell:** the host accepts the update
-either way. This looks like a bug in Claude Desktop, so the server keeps both ways.
-
-In our test on 27 November 2026 (Claude Desktop 6.28899.6, macOS, one run each, same test view):
-
-| MCP server connected as | Update accepted | Claude saw it |
-|---|---|---|
-| Local stdio server, which is how this project runs | yes | **no** |
-| Remote connector over Streamable HTTP | yes | yes |
-
-Others report the same symptom, also with remote servers, and that it comes and goes between
-versions and kinds of session:
-
-- [anthropics/claude-ai-mcp#826](https://github.com/anthropics/claude-ai-mcp/issues/826): update
-  accepted but never reaches the model
-- [anthropics/claude-ai-mcp#1217](https://github.com/anthropics/claude-ai-mcp/issues/1217): content
-  never reaches the model in Claude Desktop, while claude.ai in the browser works
-- [modelcontextprotocol/ext-apps#852](https://github.com/modelcontextprotocol/ext-apps/issues/852):
-  an app cannot tell whether its update reaches the model
-
-This server has no Streamable HTTP transport yet.
+The view shares your selection and your own queries through MCP Apps' `updateModelContext`, and the
+model can also look them up with `get_selection` and `get_view_query`. Some hosts accept the update
+without passing it on (seen in Claude Desktop,
+[ext-apps#852](https://github.com/modelcontextprotocol/ext-apps/issues/852)). If so, say "the
+selected node" or "my query".
 
 ## Security
 
@@ -175,26 +186,21 @@ Memgraph ignores read mode for auto-commit queries. The server never uses them.
 
 ### ArcadeDB
 
-Tested with 26.10.2: ArcadeDB does not reject writes in read mode.
-
-- Changes to data are undone by the rollback, but the query reports no error and returns what it
-  would have written.
-- **Schema changes are kept.** Creating and dropping indexes and constraints takes effect even in
-  read mode, and new empty types remain.
-
-Use ArcadeDB only with data you can restore.
+ArcadeDB (tested: 26.10.2) does not reject writes in read mode. Changes to data are rolled back,
+but without an error, so the answer can look as if something was written. **Schema changes are
+kept**, such as indexes, constraints and new empty types.
 
 ### Write mode
 
 Setting `GRAPH_ACCESS_MODE=write` is your decision. Know what it means:
 
-- Claude's `query_cypher` can **create, change and delete data**, and it is committed immediately.
+- The model's `query_cypher` can **create, change and delete data**, and it is committed immediately.
   There is no undo.
 - If you have chosen "Always allow" for `query_cypher` in Claude Desktop, **you are not asked** before a
   write.
 - `show_result`, the Cypher editor, `get_view_query`, schema reading, expanding and selection stay
   read-only.
-- The view does not say that something was written; only Claude is told what changed.
+- The view does not say that something was written; only the model is told what changed.
 - Use it against data you can restore.
 
 ### What read mode does not stop
@@ -208,27 +214,26 @@ Setting `GRAPH_ACCESS_MODE=write` is your decision. Know what it means:
 
 If your database edition supports users with limited rights, connect with one that can only read.
 
-### What is sent to Claude
+### What is sent to the model
 
 Schema example values, the data returned by `query_cypher` (up to 100 nodes, 100 relationships and
 20,000 characters per call), `show_result` summaries (including up to 50 table rows), the selected
-node with its neighbors, and, when Claude calls `get_view_query`, the query you ran with its
-parameters and a summary of its result are sent to Claude. The view also puts the selected node or
-relationship with its properties, and your own query with its parameters, in the model context
-(long values are cut). The complete graph of a shown result is part of the tool
-result, which Claude Desktop keeps with the conversation.
+node with its neighbors, and, when the model calls `get_view_query`, the query you ran with its
+parameters and a summary of its result are sent to the model. The view also puts the selected node
+or relationship with its properties, and your own query with its parameters, in the model context
+(long values are cut). The complete graph of a shown result is part of the tool result, which the
+client may keep with the conversation (Claude Desktop does).
 
 ## Limits
 
 At most 1,000 rows, 500 nodes and 2,000 relationships per result, a 30 second query timeout, and a
-size limit on what the view receives. Cuts are reported to Claude and shown in the view.
+size limit on what the view receives. Cuts are reported to the model and shown in the view.
 
-- Built for Claude Desktop with a local (stdio) server, and also used with GitHub Copilot in VS Code. The graph
-  view is untested in other MCP Apps hosts.
-- The side panel is not available to every organization; the view also works inside the chat.
+- The graph view is untested in clients other than Claude Desktop, Codex desktop and GitHub Copilot in VS Code.
+- In Claude Desktop, the side panel is not available to every organization; the view also works inside the chat.
 - The selected node and your last-run query are shared between chats: the last click or run wins.
 - Expanded nodes, dragged positions, the chosen layout and your edited query are gone if the view is
-  reloaded. Claude can still read the query you ran until it shows a new result.
+  reloaded. The model can still read the query you ran until it shows a new result.
 - Results shown by earlier versions have no Cypher button.
 
 ## Development
@@ -243,7 +248,7 @@ pnpm install
 pnpm build
 ```
 
-To run your build, use these in the configuration above, with absolute paths:
+To run your build, use these in the [configuration](#quick-start), with absolute paths:
 
 ```json
 "command": "/absolute/path/to/node",

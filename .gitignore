@@ -1,3 +1,7 @@
+# Copied into the published package by its build
+packages/server/README.md
+packages/server/LICENSE
+
 # Logs
 logs
 *.log

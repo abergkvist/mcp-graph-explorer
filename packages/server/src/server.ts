@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/server";
 import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
 import { z } from "zod";
@@ -20,6 +21,9 @@ export interface ServerDeps {
   selection: SelectionStore;
   viewQuery: ViewQueryStore;
 }
+
+// Right from both src and dist.
+const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
 
 const CONTRACT =
   "Visualization contract: return nodes, relationships or paths (RETURN p) instead of property projections; " +
@@ -46,7 +50,7 @@ async function reportingErrors<T>(work: () => Promise<T>) {
 }
 
 export function createServer({ runner, adapter, viewHtml, selection, viewQuery }: ServerDeps): McpServer {
-  const server = new McpServer({ name: "graph-explorer", version: "0.1.0" }, {
+  const server = new McpServer({ name: "graph-explorer", version }, {
     instructions:
       "To answer from the database, explore and check with query_cypher, which shows nothing, " +
       "then call show_result exactly once with the final query.",

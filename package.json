@@ -1,5 +1,5 @@
 {
-  "name": "mcp-graph-explorer",
+  "name": "mcp-graph-explorer-workspace",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
@@ -10,7 +10,8 @@
     "build": "pnpm -r run build",
     "typecheck": "pnpm -r run typecheck",
     "test": "pnpm build && vitest run --exclude \"**/*.int.test.ts\" --passWithNoTests",
-    "test:integration": "pnpm build && vitest run .int.test --no-file-parallelism"
+    "test:integration": "pnpm build && vitest run .int.test --no-file-parallelism",
+    "smoke": "pnpm build && node packages/server/test/smoke.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.10",

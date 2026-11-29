@@ -70,6 +70,17 @@ GRAPH_DIALECT = "neo4j"
 
 The graph view and the model context work there.
 
+ChatGPT desktop in Work mode does not pass `env` to the server (tested 29 November 2026, macOS).
+Pass the variables as arguments instead:
+
+```toml
+[mcp_servers.graph_explorer]
+command = "/usr/bin/env"
+args = ["GRAPH_URI=bolt://localhost:7687", "GRAPH_USER=neo4j", "GRAPH_PASSWORD=your-password", "GRAPH_DIALECT=neo4j", "npx", "-y", "mcp-graph-explorer"]
+```
+
+The password is then visible in the process list.
+
 ### GitHub Copilot in VS Code
 
 Add the server to `~/.copilot/mcp-config.json`:

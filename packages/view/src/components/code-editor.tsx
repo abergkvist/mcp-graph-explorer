@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
+import { closeBrackets, closeBracketsKeymap } from "@codemirror/autocomplete";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
-import { HighlightStyle, StreamLanguage, syntaxHighlighting } from "@codemirror/language";
+import { bracketMatching, HighlightStyle, StreamLanguage, syntaxHighlighting } from "@codemirror/language";
 import { cypher } from "@codemirror/legacy-modes/mode/cypher";
 import { EditorState, Prec } from "@codemirror/state";
 import { drawSelection, EditorView, keymap, lineNumbers } from "@codemirror/view";
@@ -47,7 +48,10 @@ export function CodeEditor({ value, onChange, onRun, label }: Props) {
         extensions: [
           // Before the default keymap, which uses Mod-Enter to insert a line.
           Prec.highest(keymap.of([{ key: "Mod-Enter", run: () => (handlers.current.onRun(), true) }])),
-          keymap.of([...defaultKeymap, ...historyKeymap]),
+          // closeBracketsKeymap first: its Backspace removes an empty pair.
+          keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...historyKeymap]),
+          closeBrackets(),
+          bracketMatching(),
           lineNumbers(),
           history(),
           drawSelection(),

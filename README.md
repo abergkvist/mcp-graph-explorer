@@ -8,7 +8,7 @@ single value in an [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) 
 
 - **Databases:** tested with [Neo4j](https://neo4j.com/), [Memgraph](https://memgraph.com/) and
   [ArcadeDB](https://arcadedb.com/). Other databases that speak Cypher over BOLT may work.
-- **Clients:** tested with Claude Desktop and GitHub Copilot in VS Code. The server runs locally
+- **Clients:** tested with Claude Desktop, Codex desktop and GitHub Copilot in VS Code. The server runs locally
   (stdio); other [clients with MCP Apps support](https://modelcontextprotocol.io/extensions/client-matrix)
   that can run a local server should work.
 
@@ -52,6 +52,24 @@ already have `mcpServers`, add only `graph-explorer` to it.
 
 Restart Claude Desktop and ask about your data.
 
+### Codex desktop
+
+Add the server to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.graph_explorer]
+command = "npx"
+args = ["-y", "mcp-graph-explorer"]
+
+[mcp_servers.graph_explorer.env]
+GRAPH_URI = "bolt://localhost:7687"
+GRAPH_USER = "neo4j"
+GRAPH_PASSWORD = "your-password"
+GRAPH_DIALECT = "neo4j"
+```
+
+The graph view and the model context work there.
+
 ### GitHub Copilot in VS Code
 
 Add the server to `~/.copilot/mcp-config.json`:
@@ -75,8 +93,8 @@ Add the server to `~/.copilot/mcp-config.json`:
 }
 ```
 
-The graph view, Expand and your own Cypher queries worked in a short test. The
-[model context](#what-the-model-knows-about-the-view) is not verified there.
+The graph view, Expand and your own Cypher queries worked in a short test. Asking about the selected
+node and the [model context](#what-the-model-knows-about-the-view) are not verified there.
 
 If a client cannot find `npx` (common with nvm), use its absolute path as `command` (`which npx`).
 
@@ -211,7 +229,7 @@ client may keep with the conversation (Claude Desktop does).
 At most 1,000 rows, 500 nodes and 2,000 relationships per result, a 30 second query timeout, and a
 size limit on what the view receives. Cuts are reported to the model and shown in the view.
 
-- The graph view is untested in clients other than Claude Desktop and GitHub Copilot in VS Code.
+- The graph view is untested in clients other than Claude Desktop, Codex desktop and GitHub Copilot in VS Code.
 - In Claude Desktop, the side panel is not available to every organization; the view also works inside the chat.
 - The selected node and your last-run query are shared between chats: the last click or run wins.
 - Expanded nodes, dragged positions, the chosen layout and your edited query are gone if the view is

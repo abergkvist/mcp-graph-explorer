@@ -1,0 +1,45 @@
+# A tag builds the package and stages it on npm. A maintainer approves it there with 2FA,
+# then starts publish-registry.yml.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  id-token: write # npm trusted publishing
+  contents: write # the GitHub release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the tag and the versions agree
+        run: |
+          set -euo pipefail
+          expected="${GITHUB_REF_NAME#v}"
+          for found in \
+            "$(jq -r .version packages/server/package.json)" \
+            "$(jq -r .version server.json)" \
+            "$(jq -r '.packages[0].version' server.json)"
+          do
+            if [ "$found" != "$expected" ]; then
+              echo "Tag $GITHUB_REF_NAME does not match version $found" >&2
+              exit 1
+            fi
+          done
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false # no caching in release builds
+      - run: npm install -g npm@12
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm smoke
+      - run: pnpm --filter mcp-graph-explorer pack --pack-destination "$RUNNER_TEMP/pack"
+      - run: npm stage publish "$RUNNER_TEMP"/pack/*.tgz --access public
+      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

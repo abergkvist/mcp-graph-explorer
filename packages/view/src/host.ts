@@ -56,6 +56,8 @@ const stateOf = (result: { isError?: boolean; content?: unknown; structuredConte
   return parsed ? { kind: "result", result: parsed } : { kind: "message", text: "This result can't be displayed" };
 };
 
+declare const __APP_VERSION__: string;
+
 const initialFrame: Frame = { theme: "light", height: INLINE_HEIGHT, padding: "0", canExpand: false };
 
 export function useHost(): Host {
@@ -73,7 +75,7 @@ export function useHost(): Host {
       });
       return;
     }
-    const host = new App({ name: "graph-explorer", version: "0.1.0" }, { availableDisplayModes: ["inline", "fullscreen"] });
+    const host = new App({ name: "graph-explorer", version: __APP_VERSION__ }, { availableDisplayModes: ["inline", "fullscreen"] });
     // Handlers must be registered before connect().
     host.ontoolresult = (result) => setState(stateOf(result));
     host.ontoolcancelled = () => setState({ kind: "message", text: "Query cancelled" });

@@ -1,15 +1,43 @@
 {
-  "name": "@mcp-graph-explorer/server",
+  "name": "mcp-graph-explorer",
   "version": "0.1.0",
-  "private": true,
+  "description": "Query graph databases with Cypher and see the answer as an interactive graph (MCP Apps)",
   "license": "Apache-2.0",
+  "author": "Anders Bergkvist",
+  "mcpName": "io.github.abergkvist/mcp-graph-explorer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abergkvist/mcp-graph-explorer.git",
+    "directory": "packages/server"
+  },
+  "homepage": "https://github.com/abergkvist/mcp-graph-explorer#readme",
+  "bugs": "https://github.com/abergkvist/mcp-graph-explorer/issues",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "mcp-apps",
+    "graph-database",
+    "cypher",
+    "neo4j",
+    "memgraph",
+    "arcadedb"
+  ],
   "type": "module",
+  "bin": {
+    "mcp-graph-explorer": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "node build.mjs",
+    "prepack": "node build.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@mcp-graph-explorer/normalizer": "workspace:*",
     "@modelcontextprotocol/core": "^2.4.0",
     "@modelcontextprotocol/ext-apps": "^2.0.4",
     "@modelcontextprotocol/server": "^2.4.0",
@@ -17,6 +45,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@modelcontextprotocol/client": "^2.4.0"
+    "@mcp-graph-explorer/normalizer": "workspace:*",
+    "@mcp-graph-explorer/view": "workspace:*",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "esbuild": "^0.28.2"
   }
 }

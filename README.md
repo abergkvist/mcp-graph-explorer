@@ -8,37 +8,38 @@ explore and check without showing anything, and then shows the final answer in a
 [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) view as a graph, a table or a single
 value.
 
-![The graph view showing the example railway network](docs/screenshot.png)
+![The graph view showing the example railway network](https://raw.githubusercontent.com/abergkvist/mcp-graph-explorer/main/docs/screenshot.png)
 
 ## Quick start
 
-Requirements: Node 22 or later, pnpm, Docker and Claude Desktop.
+Requirements: Node 22 or later, Docker and Claude Desktop.
+
+Start Neo4j with the example data:
 
 ```bash
-docker compose -f docker/compose.yaml up -d
-pnpm install
-pnpm build
+mkdir graph-explorer-demo && cd graph-explorer-demo
+curl -fsSLO https://raw.githubusercontent.com/abergkvist/mcp-graph-explorer/main/docker/compose.yaml
+curl -fsSLO https://raw.githubusercontent.com/abergkvist/mcp-graph-explorer/main/docker/seed.cypher
+docker compose up -d neo4j-seed
 ```
 
-This starts Neo4j on `bolt://localhost:7687` (user `neo4j`, password `graphexplorer`) and Memgraph
-on `bolt://localhost:7688` (no login), both loaded with the same railway network: 82 operational
-points and 84 sections of line in Dalarna and Gävle, Sweden ([data source](#data)). It also starts ArcadeDB on
-`bolt://localhost:7692` (user `root`, password `graphexplorer`, database `graph`) with the same data.
-**Read mode does not protect ArcadeDB's schema**, see [Security](#security).
+This starts Neo4j on `bolt://localhost:7687` (user `neo4j`, password `graphexplorer`) and loads a
+railway network: 82 operational points and 84 sections of line in Dalarna and Gävle, Sweden
+([data source](#data)).
 
 ```
 (:Station | :Junction)-[:CONNECTS]->(:TrackSection)-[:CONNECTS]->(:Station | :Junction)
 ```
 
 Add the server to `claude_desktop_config.json` (on macOS in
-`~/Library/Application Support/Claude/`), with absolute paths:
+`~/Library/Application Support/Claude/`):
 
 ```json
 {
   "mcpServers": {
     "graph-explorer": {
-      "command": "/absolute/path/to/node",
-      "args": ["/absolute/path/to/mcp-graph-explorer/packages/server/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "mcp-graph-explorer"],
       "env": {
         "GRAPH_URI": "bolt://localhost:7687",
         "GRAPH_USER": "neo4j",
@@ -51,10 +52,20 @@ Add the server to `claude_desktop_config.json` (on macOS in
 }
 ```
 
+If the app cannot find `npx` (common with nvm), use its absolute path as `command` (`which npx`).
+Reload the MCP configuration (Developer menu) or restart Claude Desktop, then ask for example
+"Show the whole railway network".
+
+### Other databases
+
+In the same directory, `docker compose up -d` also starts Memgraph on `bolt://localhost:7688` (no
+login) and ArcadeDB on `bolt://localhost:7692` (user `root`, password `graphexplorer`, database
+`graph`), loaded with the same data. **Read mode does not protect ArcadeDB's schema**, see
+[Security](#security).
+
 For Memgraph use `"GRAPH_URI": "bolt://localhost:7688"` and `"GRAPH_DIALECT": "memgraph"`, and
 leave out user and password. For ArcadeDB use `"GRAPH_URI": "bolt://localhost:7692"`,
-`"GRAPH_USER": "root"`, `"GRAPH_DATABASE": "graph"` and keep `"GRAPH_DIALECT": "neo4j"`. Reload the MCP configuration (Developer menu) or restart Claude
-Desktop, then ask for example "Show the whole railway network".
+`"GRAPH_USER": "root"`, `"GRAPH_DATABASE": "graph"` and keep `"GRAPH_DIALECT": "neo4j"`.
 
 ### GitHub Copilot
 
@@ -65,8 +76,8 @@ The server also works with GitHub Copilot in VS Code. Add it to `~/.copilot/mcp-
   "mcpServers": {
     "graph-explorer": {
       "type": "local",
-      "command": "/absolute/path/to/node",
-      "args": ["/absolute/path/to/mcp-graph-explorer/packages/server/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "mcp-graph-explorer"],
       "env": {
         "GRAPH_URI": "bolt://localhost:7687",
         "GRAPH_USER": "neo4j",
@@ -222,8 +233,26 @@ size limit on what the view receives. Cuts are reported to Claude and shown in t
 
 ## Development
 
+Building from source needs pnpm:
+
+```bash
+git clone https://github.com/abergkvist/mcp-graph-explorer.git
+cd mcp-graph-explorer
+docker compose -f docker/compose.yaml up -d
+pnpm install
+pnpm build
+```
+
+To run your build, use these in the configuration above, with absolute paths:
+
+```json
+"command": "/absolute/path/to/node",
+"args": ["/absolute/path/to/mcp-graph-explorer/packages/server/dist/index.js"]
+```
+
 ```bash
 pnpm test               # builds and runs the unit tests
+pnpm smoke              # packs, installs and starts the package
 pnpm test:integration   # needs the databases from docker compose
 pnpm --filter @mcp-graph-explorer/view dev   # the view with example data
 ```
@@ -234,7 +263,7 @@ pnpm --filter @mcp-graph-explorer/view dev   # the view with example data
 | `packages/server` | MCP server, dialects, limits |
 | `packages/view` | The view, built into one HTML file (React, shadcn/ui, Sigma, CodeMirror) |
 
-Design notes are in [docs/](docs/) (the first version's design and plan are in Swedish).
+Design notes are in [docs/](https://github.com/abergkvist/mcp-graph-explorer/tree/main/docs) (the first version's design and plan are in Swedish).
 
 ## Data
 
@@ -246,5 +275,5 @@ content: it may be outdated and must not be used for operations.
 
 ## License
 
-[Apache-2.0](LICENSE) for the code. The RINF data in `docker/seed.cypher` is not covered by it;
+[Apache-2.0](https://github.com/abergkvist/mcp-graph-explorer/blob/main/LICENSE) for the code. The RINF data in [docker/seed.cypher](https://github.com/abergkvist/mcp-graph-explorer/blob/main/docker/seed.cypher) is not covered by it;
 the publisher's terms apply.

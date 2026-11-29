@@ -1,6 +1,7 @@
 {
   "name": "@mcp-graph-explorer/normalizer",
   "version": "0.1.0",
+  "private": true,
   "description": "Turns graph database driver results into a JSON-safe graph plus table",
   "license": "Apache-2.0",
   "type": "module",

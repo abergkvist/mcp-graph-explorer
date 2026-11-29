@@ -17,7 +17,7 @@ const viewQuery = createViewQueryStore(config);
 
 const viewHtml = () => {
   try {
-    return readFileSync(new URL("../../view/dist/index.html", import.meta.url), "utf8");
+    return readFileSync(new URL("./view.html", import.meta.url), "utf8");
   } catch {
     return "<!doctype html><p>The view is not built. Run <code>pnpm build</code>.</p>";
   }

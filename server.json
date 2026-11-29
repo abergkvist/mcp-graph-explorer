@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.abergkvist/mcp-graph-explorer",
+  "title": "Graph Explorer",
+  "description": "Query graph databases with Cypher and see the answer as an interactive graph (MCP Apps)",
+  "repository": {
+    "url": "https://github.com/abergkvist/mcp-graph-explorer",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "mcp-graph-explorer",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "GRAPH_URI", "description": "Bolt address", "default": "bolt://localhost:7687" },
+        { "name": "GRAPH_USER", "description": "Login user, empty for no login" },
+        { "name": "GRAPH_PASSWORD", "description": "Login password", "isSecret": true },
+        { "name": "GRAPH_DATABASE", "description": "Database name, the server default if not set" },
+        { "name": "GRAPH_DIALECT", "description": "Database dialect", "default": "neo4j", "choices": ["neo4j", "memgraph"] },
+        { "name": "GRAPH_ACCESS_MODE", "description": "read, or write to let queries change and delete data", "default": "read", "choices": ["read", "write"] },
+        { "name": "GRAPH_STATE_DIR", "description": "Where the selected node id and your last-run query are kept" }
+      ]
+    }
+  ]
+}

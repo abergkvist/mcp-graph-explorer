@@ -4,7 +4,18 @@ export interface GraphNode { id: string; labels: string[]; props: Record<string,
 export interface GraphEdge { id: string; type: string; source: string; target: string; props: Record<string, Json> }
 export interface Table { columns: string[]; rows: Json[][] }
 export type Truncation = "rows" | "nodes" | "edges" | "properties";
+export interface Count { shown: number; total: number }
+/** What is missing from a result. */
+export interface Cut {
+  nodes?: Count; edges?: Count; rows?: Count;
+  /** The database had more rows than were fetched, so totals are lower bounds. */
+  moreRows?: true;
+  /** Not all relationships were fetched. */
+  moreEdges?: true;
+}
 export interface Meta { danglingEdges: number; truncated: Truncation[]; autoConnectedEdges: number; dialect: Dialect;
+  /** Present only when something is missing. */
+  cut?: Cut;
   /** Present only after a committed write: what changed. */
   changes?: Record<string, number> }
 /** The Cypher behind a shown result, as the view gets it and sends it back. */

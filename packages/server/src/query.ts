@@ -8,7 +8,10 @@ export type CypherInput = ViewQuery;
 
 const toGraph = (run: RunResult, adapter: DialectAdapter): GraphResult => {
   const result = normalize(run, adapter.name);
-  if (run.truncated) result.meta.truncated.push("rows");
+  if (run.truncated) {
+    result.meta.truncated.push("rows");
+    result.meta.cut = { moreRows: true };
+  }
   return result;
 };
 
@@ -37,7 +40,10 @@ async function autoConnect(runner: QueryRunner, adapter: DialectAdapter, result:
     `MATCH (a)-[r]->(b) WHERE ${adapter.idExpr("a")} IN $ids AND ${adapter.idExpr("b")} IN $ids RETURN r LIMIT $max`;
   const run = await runner.run(cypher, { ids, max: LIMITS.maxEdges + 1 }, LIMITS.maxEdges);
   const found = toGraph(run, adapter);
-  if (run.truncated) found.meta.truncated = ["edges"];
+  if (run.truncated) {
+    found.meta.truncated = ["edges"];
+    found.meta.cut = { moreEdges: true };
+  }
   const merged = mergeGraphs(result, { ...found, nodes: [] });
   merged.meta.autoConnectedEdges = merged.edges.length - result.edges.length;
   return merged;

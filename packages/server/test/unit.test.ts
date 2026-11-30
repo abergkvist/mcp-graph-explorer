@@ -10,7 +10,7 @@ import { queryData, runCypher } from "../src/query.ts";
 import { createSelectionStore } from "../src/selection.ts";
 import { summarize } from "../src/summary.ts";
 import { createViewQueryStore } from "../src/view-query.ts";
-import type { GraphResult, Json } from "@mcp-graph-explorer/normalizer";
+import { cutText, type GraphResult, type Json } from "@mcp-graph-explorer/normalizer";
 import type { QueryRunner, RunResult } from "../src/runner.ts";
 import { toDriverParams } from "../src/runner.ts";
 
@@ -42,9 +42,9 @@ describe("config, dialects and parameters", () => {
   });
 });
 
-function graph(count: number, links: [string, string][] = [], rows: Json[][] = []): GraphResult {
+function graph(count: number, links: [string, string][] = [], rows: Json[][] = [], text?: string): GraphResult {
   return {
-    nodes: Array.from({ length: count }, (_, i) => ({ id: `n${i}`, labels: ["Station"], props: { name: `S${i}` } })),
+    nodes: Array.from({ length: count }, (_, i) => ({ id: `n${i}`, labels: ["Station"], props: { name: `S${i}`, ...(text ? { text } : {}) } })),
     edges: links.map(([source, target], i) => ({ id: `r${i}`, type: "CONNECTS", source, target, props: {} })),
     table: { columns: rows.length ? ["c"] : [], rows },
     meta: { danglingEdges: 0, truncated: [], autoConnectedEdges: 0, dialect: "neo4j" },
@@ -57,6 +57,26 @@ describe("limits and summary", () => {
     expect(r.nodes).toHaveLength(2);
     expect(r.edges).toHaveLength(1);
     expect(r.meta.truncated).toContain("nodes");
+  });
+  it("counts what was cut", () => {
+    const r = applyLimits(graph(3, [["n0", "n1"], ["n1", "n2"]]), { maxNodes: 2, maxEdges: 10, maxStructuredChars: 1e6 });
+    expect(r.meta.cut).toEqual({ nodes: { shown: 2, total: 3 }, edges: { shown: 1, total: 2 } });
+    expect(applyLimits(graph(3)).meta.cut).toBeUndefined();
+    expect(cutText({ ...r.meta.cut, moreRows: true })).toBe("2 of at least 3 nodes, 1 of at least 2 relationships");
+  });
+  it("keeps as many as fit, from both graph and table", () => {
+    const only = applyLimits(graph(500, [], [], "x".repeat(400)));
+    expect(only.nodes.length).toBeGreaterThan(250);
+    expect(JSON.stringify(only).length).toBeLessThanOrEqual(140_000);
+    const both = applyLimits(graph(500, [], Array.from({ length: 1000 }, () => ["y".repeat(400)]), "x".repeat(400)));
+    expect(both.nodes.length).toBeGreaterThan(100);
+    expect(both.table.rows.length).toBeGreaterThan(100);
+    expect(JSON.stringify(both).length).toBeLessThanOrEqual(140_000);
+  });
+  it("drops a row that cannot fit at all", () => {
+    const r = applyLimits(graph(0, [], [[Array.from({ length: 100 }, () => "x".repeat(500))]]), { maxNodes: 10, maxEdges: 10, maxStructuredChars: 1000 });
+    expect(r.meta.cut?.rows).toEqual({ shown: 0, total: 1 });
+    expect(JSON.stringify(r).length).toBeLessThanOrEqual(1000);
   });
   it("fits structured content under the size limit", () => {
     const big = graph(200, [], Array.from({ length: 1000 }, () => ["x".repeat(5000)]));

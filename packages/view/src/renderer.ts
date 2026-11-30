@@ -14,9 +14,8 @@ export interface GraphRenderer {
   destroy(): void;
 }
 export interface RendererEvents {
-  onNodeClick(id: string): void;
-  /** Comes after onNodeClick for the first of the two clicks. */
-  onNodeDoubleClick(id: string): void;
+  /** `at` is the pointer in window coordinates. */
+  onNodeClick(id: string, at: { x: number; y: number }): void;
   onEdgeClick(id: string): void;
   onBackgroundClick(): void;
   onNodeHover(id: string | null): void;

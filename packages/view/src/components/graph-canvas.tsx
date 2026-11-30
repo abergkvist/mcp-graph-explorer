@@ -4,6 +4,7 @@ import type { LayoutName } from "../layouts.ts";
 import type { Selection } from "../model.ts";
 import type { Theme } from "../palette.ts";
 import type { GraphRenderer } from "../renderer.ts";
+import { onSecondClick } from "../second-click.ts";
 import { createSigmaRenderer } from "../sigma-renderer.ts";
 import { cellText } from "./data-table.tsx";
 
@@ -31,16 +32,23 @@ export function GraphCanvas({ result, theme, selected, onSelect, onExpand, highl
   select.current = onSelect;
   const expand = useRef(onExpand);
   expand.current = onExpand;
+  const stopWaiting = useRef<() => void>(undefined);
 
   useEffect(() => {
     renderer.current = createSigmaRenderer(element.current!, {
-      onNodeClick: (id) => select.current({ kind: "node", id }),
-      onNodeDoubleClick: (id) => expand.current(id),
+      onNodeClick: (id, at) => {
+        select.current({ kind: "node", id });
+        stopWaiting.current?.();
+        stopWaiting.current = onSecondClick(window, at, () => expand.current(id));
+      },
       onEdgeClick: (id) => select.current({ kind: "edge", id }),
       onBackgroundClick: () => select.current(null),
       onNodeHover: (id) => setHovered(id ? { id, at: pointer.current } : undefined),
     });
-    return () => renderer.current?.destroy();
+    return () => {
+      stopWaiting.current?.();
+      renderer.current?.destroy();
+    };
   }, []);
   useEffect(() => renderer.current?.setTheme(theme), [theme]);
   useEffect(() => renderer.current?.setGraph(result), [result]);

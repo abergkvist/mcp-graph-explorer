@@ -235,20 +235,20 @@ describe("schema", () => {
       if (q.includes("valueType")) throw new Error("Unknown function valueType");
       return q.includes("RETURN labels(n), properties(n)") ? [[["A"], { x: neo4j.int(1) }]] : [];
     });
-    const schema = await readSchema(runner, adapterFor("neo4j"));
+    const schema = await readSchema(runner, adapterFor("arcadedb"));
     expect(schema.labels[0]!.properties[0]).toMatch(/^x: INTEGER/);
     expect(schema.notes[0]).toContain("may be incomplete");
   });
 
   it("describes an empty database", async () => {
-    const schema = await readSchema(schemaRunner(() => []).runner, adapterFor("neo4j"));
+    const schema = await readSchema(schemaRunner(() => []).runner, adapterFor("arcadedb"));
     expect(schema.labels).toEqual([]);
     expect(schema.notes).toEqual([]);
   });
 
   it("fails once on an unreachable database", async () => {
     const { runner, queries } = schemaRunner(() => { throw new Error("unreachable"); });
-    await expect(readSchema(runner, adapterFor("neo4j"))).rejects.toThrow("unreachable");
+    await expect(readSchema(runner, adapterFor("arcadedb"))).rejects.toThrow("unreachable");
     expect(queries).toHaveLength(1);
   });
 });
@@ -259,7 +259,7 @@ describe("indexes", () => {
       : q.includes("RETURN label, key") ? ["id", "name", "x"].map((key) => ["Person", key, ["STRING"]]) : [];
   const table = (keys: string[], ...rows: unknown[][]) => ({ keys, rows });
   const shown: Record<string, Record<string, Reply>> = {
-    neo4j: {
+    arcadedb: {
       "SHOW INDEXES": table(["entityType", "labelsOrTypes", "properties"],
         ["NODE", ["Person"], ["name"]], ["NODE", ["Person"], ["id"]], ["NODE", ["Person"], ["x", "name"]], ["NODE", null, null]),
       "SHOW CONSTRAINTS": table(["type", "entityType", "labelsOrTypes", "properties"], ["UNIQUENESS", "NODE", ["Person"], ["id"]]),
@@ -282,8 +282,42 @@ describe("indexes", () => {
       if (q.startsWith("SHOW")) throw new Error("not allowed");
       return generic(q);
     });
-    const data = await adapterFor("neo4j").readSchema(runner);
+    const data = await adapterFor("arcadedb").readSchema(runner);
     expect(data.labels[0]!.properties).toHaveLength(3);
     expect(data.notes).toEqual(["Indexes and constraints could not be read."]);
+  });
+});
+
+describe("neo4j schema", () => {
+  const value = {
+    Person: {
+      type: "node", count: neo4j.int(2),
+      properties: { id: { type: "INTEGER", unique: true, indexed: true } },
+      relationships: {
+        OWNS: { direction: "out", count: neo4j.int(1), labels: ["Phone", "Device"], properties: { since: { type: "DATE" } } },
+        LIKES: { direction: "in", count: neo4j.int(1), labels: ["Person"], properties: {} },
+      },
+    },
+    OWNS: { type: "relationship", count: neo4j.int(1), properties: {} },
+    PING: { type: "relationship", count: neo4j.int(1), properties: {} },
+  };
+
+  it("reads APOC's schema", async () => {
+    const data = await adapterFor("neo4j").readSchema(schemaRunner(() => [[value]]).runner);
+    expect(data.labels).toEqual([{
+      label: "Person", count: 2,
+      properties: [{ name: "id", types: ["INTEGER"], mark: "unique" }],
+      outgoing: [{ type: "OWNS", to: ["Device", "Phone"], count: 1, properties: [{ name: "since", types: ["DATE"] }] }],
+    }]);
+    expect(data.notes).toEqual(["Relationship types only from nodes without labels: PING"]);
+  });
+
+  it("uses the generic queries without APOC", async () => {
+    const { runner, queries } = schemaRunner((q) => {
+      if (q.includes("apoc.")) throw new Error("no such procedure");
+      return [];
+    });
+    expect((await adapterFor("neo4j").readSchema(runner)).notes).toEqual([]);
+    expect(queries.some((q) => q.includes("valueType"))).toBe(true);
   });
 });

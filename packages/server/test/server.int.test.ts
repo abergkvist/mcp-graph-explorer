@@ -5,6 +5,7 @@ import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import neo4j from "neo4j-driver";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Config } from "../src/config.ts";
+import { readGeneric, showMarks } from "../src/dialects/generic.ts";
 import { adapterFor } from "../src/dialects/index.ts";
 import { createRunner, type QueryRunner } from "../src/runner.ts";
 import { createSelectionStore } from "../src/selection.ts";
@@ -57,6 +58,14 @@ async function autoCommit(config: Config, statements: string[]) {
 const COUNT = "MATCH (n:ReadModeProbe) RETURN count(n) AS c";
 const CREATE = "CREATE (:ReadModeProbe)";
 
+it("generic queries work on Neo4j", async () => {
+  const runner = createRunner(targets[0]!);
+  runners.push(runner);
+  const { labels, notes } = await readGeneric(runner, { listsNames: true, readMarks: showMarks });
+  expect(labels.map((l) => l.label)).toEqual(expect.arrayContaining(["Junction", "Station", "TrackSection"]));
+  expect(notes).toEqual([]);
+});
+
 describe.each(targets)("$name", (config) => {
   let read: Awaited<ReturnType<typeof connect>>;
   let write: Awaited<ReturnType<typeof connect>>;
@@ -69,7 +78,7 @@ describe.each(targets)("$name", (config) => {
   it("describes the whole schema", async () => {
     const run = (query: string) => write.call("query_cypher", { query });
     const clean = async () => {
-      for (const label of ["SchemaProbe", "SchemaLate"]) await run(`MATCH (n:${label}) DETACH DELETE n`);
+      for (const label of ["SchemaProbe", "SchemaLate", "SchemaOther", "SchemaMid", "SchemaEnd"]) await run(`MATCH (n:${label}) DETACH DELETE n`);
       await run("MATCH (n) WHERE n.schemaProbe = true DELETE n");
     };
     await clean();
@@ -78,11 +87,18 @@ describe.each(targets)("$name", (config) => {
       await run("UNWIND range(1, 10001) AS i CREATE (:SchemaProbe {id: i})");
       await run("CREATE (:SchemaLate {at: date('2026-01-01')})-[:SCHEMA_REL {n: 1}]->(:SchemaProbe {id: 0})");
       await run("CREATE ({schemaProbe: true})");
+      // SchemaMid has the same relationship type in and out; only the way out belongs to it.
+      await run("CREATE (:SchemaOther)-[:SCHEMA_REL]->(a:SchemaMid)-[:SCHEMA_REL]->(:SchemaEnd)");
       await autoCommit(config, indexOnProbe[config.name]!.create);
 
       const schema = JSON.parse((await read.call("get_schema")).text);
       expect(schema.labels.map((l: { label: string | null }) => l.label)).toEqual(
-        expect.arrayContaining(["Junction", "Station", "TrackSection", "SchemaProbe", "SchemaLate", null]));
+        expect.arrayContaining(["Junction", "Station", "TrackSection", "SchemaProbe", "SchemaLate"]));
+      // APOC does not describe nodes without labels.
+      expect(schema.labels.some((l: { label: string | null }) => l.label === null)).toBe(config.name !== "neo4j");
+      const mid = schema.labels.find((l: { label: string }) => l.label === "SchemaMid");
+      expect(mid.outgoing).toHaveLength(1);
+      expect(mid.outgoing[0]).toMatch(/->\(:SchemaEnd\) x1$/);
       const late = schema.labels.find((l: { label: string }) => l.label === "SchemaLate");
       expect(late.count).toBe(1);
       expect(late.properties[0]).toMatch(/^at: DATE/);

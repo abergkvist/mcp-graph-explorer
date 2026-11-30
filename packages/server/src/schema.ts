@@ -10,6 +10,7 @@ export interface Schema {
 
 const SAMPLE_SIZE = 1000;
 const MAX_LISTED_VALUES = 10;
+const EXAMPLES_MS = 10_000;
 
 const clip = (value: Json): Json => {
   const text = typeof value === "string" ? value : JSON.stringify(value);
@@ -17,6 +18,8 @@ const clip = (value: Json): Json => {
 };
 
 const quote = (name: string) => `\`${name.replaceAll("`", "``")}\``;
+/** A name as it must be written in Cypher, so that the model can copy it. */
+const written = (name: string) => (/^[\p{L}_][\p{L}\p{N}_]*$/u.test(name) ? name : quote(name));
 
 /** Per property: all values if there are few that repeat, since one filters on those; else three examples. */
 async function examples(runner: QueryRunner, cypher: string): Promise<Map<string, string>> {
@@ -42,38 +45,47 @@ const typeText = (types: string[]) => types.map((type) => type.replaceAll(" NOT 
 const sorted = (properties: PropertyData[]) => [...properties].sort((a, b) => byName(a.name, b.name));
 
 function propertyText({ name, types, mark }: PropertyData, found?: string): string {
-  return `${name}: ${typeText(types)}${mark ? ` (${mark})` : ""}${found ? `, ${found}` : ""}`;
+  return `${written(name)}: ${typeText(types)}${mark ? ` (${mark})` : ""}${found ? `, ${found}` : ""}`;
 }
 
 function outgoingText(outgoing: LabelData["outgoing"][number], found: Map<string, string>): string {
   const properties = sorted(outgoing.properties)
-    .map(({ name, types }) => [`${name}: ${typeText(types)}`, found.get(name)].filter(Boolean).join(" "))
+    .map(({ name, types }) => [`${written(name)}: ${typeText(types)}`, found.get(name)].filter(Boolean).join(" "))
     .join("; ");
-  const target = outgoing.to.length ? `:${outgoing.to.join("|")}` : "";
-  return `-[:${outgoing.type}${properties ? ` {${properties}}` : ""}]->(${target}) x${outgoing.count}`;
+  const target = outgoing.to.length ? `:${outgoing.to.map(written).join("|")}` : "";
+  return `-[:${written(outgoing.type)}${properties ? ` {${properties}}` : ""}]->(${target}) x${outgoing.count}`;
 }
 
 export async function readSchema(runner: QueryRunner, adapter: DialectAdapter): Promise<Schema> {
   await runner.run("RETURN 1"); // an unreachable database fails here, once, and not at every fallback
   const { labels, notes } = await adapter.readSchema(runner);
 
+  const started = Date.now();
+  let skipped = false;
+  const examplesWithinBudget = async (cypher: string): Promise<Map<string, string>> => {
+    if (Date.now() - started < EXAMPLES_MS) return examples(runner, cypher);
+    skipped = true;
+    return new Map();
+  };
+
   const relationships = new Map<string, Map<string, string>>();
   for (const { type } of labels.flatMap((l) => l.outgoing)) {
     if (relationships.has(type)) continue;
-    relationships.set(type, await examples(runner, `MATCH ()-[r:${quote(type)}]->() WITH r LIMIT ${SAMPLE_SIZE} RETURN properties(r)`));
+    relationships.set(type, await examplesWithinBudget(`MATCH ()-[r:${quote(type)}]->() WITH r LIMIT ${SAMPLE_SIZE} RETURN properties(r)`));
   }
 
   const out: Schema["labels"] = [];
   for (const entry of [...labels].sort((a, b) => b.count - a.count || byName(a.label ?? "", b.label ?? ""))) {
     const found = entry.label === null
       ? new Map<string, string>()
-      : await examples(runner, `MATCH (n:${quote(entry.label)}) WITH n LIMIT ${SAMPLE_SIZE} RETURN properties(n)`);
+      : await examplesWithinBudget(`MATCH (n:${quote(entry.label)}) WITH n LIMIT ${SAMPLE_SIZE} RETURN properties(n)`);
     out.push({
-      label: entry.label,
+      label: entry.label === null ? null : written(entry.label),
       count: entry.count,
       properties: sorted(entry.properties).map((p) => propertyText(p, found.get(p.name))),
       outgoing: [...entry.outgoing].sort((a, b) => byName(a.type, b.type)).map((o) => outgoingText(o, relationships.get(o.type)!)),
     });
   }
+  if (skipped) notes.push("Some example values are missing: reading them took too long.");
   return { dialect: adapter.name, labels: out, notes };
 }

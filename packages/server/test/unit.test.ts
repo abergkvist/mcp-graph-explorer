@@ -2,7 +2,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import neo4j from "neo4j-driver";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { loadConfig } from "../src/config.ts";
 import { adapterFor } from "../src/dialects/index.ts";
 import { applyLimits } from "../src/limits.ts";
@@ -240,6 +240,51 @@ describe("schema", () => {
     expect(schema.notes[0]).toContain("may be incomplete");
   });
 
+  it("quotes names that Cypher cannot take as they are", async () => {
+    const data: SchemaData = {
+      notes: [],
+      labels: [{
+        label: "My Label", count: 1,
+        properties: [{ name: "my prop", types: ["STRING"] }, { name: "å_1", types: ["STRING"] }],
+        outgoing: [{ type: "my-type", to: ["A`b"], count: 1, properties: [{ name: "1st", types: ["STRING"] }] }],
+      }],
+    };
+    const [entry] = (await readSchema(schemaRunner(() => []).runner, reading(data))).labels;
+    expect(entry!.label).toBe("`My Label`");
+    expect(entry!.properties).toEqual(["å_1: STRING", "`my prop`: STRING"]);
+    expect(entry!.outgoing).toEqual(["-[:`my-type` {`1st`: STRING}]->(:`A``b`) x1"]);
+  });
+
+  it("uses the sample when the full reads take too long", async () => {
+    vi.useFakeTimers();
+    try {
+      const { runner } = schemaRunner(() => []);
+      const run = runner.run;
+      runner.run = (cypher, ...rest) => (cypher.includes("valueType") || cypher.includes("count(*)") ? new Promise(() => {}) : run(cypher, ...rest));
+      const reading = adapterFor("arcadedb").readSchema(runner);
+      await vi.advanceTimersByTimeAsync(20_000);
+      expect((await reading).notes[0]).toContain("may be incomplete");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("stops reading examples when they take too long, and says so", async () => {
+    vi.useFakeTimers();
+    try {
+      const { runner, queries } = schemaRunner((q) => {
+        if (q.includes("properties(n)")) vi.advanceTimersByTime(11_000);
+        return [];
+      });
+      const schema = await readSchema(runner, reading({ notes: [], labels: [label("A"), label("B")] }));
+      expect(schema.labels).toHaveLength(2);
+      expect(queries.filter((q) => q.includes("properties(n)"))).toHaveLength(1);
+      expect(schema.notes).toEqual(["Some example values are missing: reading them took too long."]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("describes an empty database", async () => {
     const schema = await readSchema(schemaRunner(() => []).runner, adapterFor("arcadedb"));
     expect(schema.labels).toEqual([]);
@@ -303,13 +348,25 @@ describe("neo4j schema", () => {
   };
 
   it("reads APOC's schema", async () => {
-    const data = await adapterFor("neo4j").readSchema(schemaRunner(() => [[value]]).runner);
+    const { runner } = schemaRunner((q) => q === "SHOW CONSTRAINTS"
+      ? { keys: ["type", "entityType", "labelsOrTypes", "properties"], rows: [["UNIQUENESS", "NODE", ["Person"], ["id"]]] }
+      : q.startsWith("SHOW") ? [] : [[value]]);
+    const data = await adapterFor("neo4j").readSchema(runner);
     expect(data.labels).toEqual([{
       label: "Person", count: 2,
       properties: [{ name: "id", types: ["INTEGER"], mark: "unique" }],
       outgoing: [{ type: "OWNS", to: ["Device", "Phone"], count: 1, properties: [{ name: "since", types: ["DATE"] }] }],
     }]);
     expect(data.notes).toEqual(["Relationship types only from nodes without labels: PING"]);
+  });
+
+  it("does not mark a property that is only part of a composite index", async () => {
+    const composite = { A: { type: "node", count: 1, properties: { y: { type: "INTEGER", indexed: true } } } };
+    const { runner } = schemaRunner((q) => q === "SHOW INDEXES"
+      ? { keys: ["entityType", "labelsOrTypes", "properties"], rows: [["NODE", ["A"], ["x", "y"]]] }
+      : q.startsWith("SHOW") ? [] : [[composite]]);
+    const data = await adapterFor("neo4j").readSchema(runner);
+    expect(data.labels[0]!.properties[0]!.mark).toBeUndefined();
   });
 
   it("uses the generic queries without APOC", async () => {

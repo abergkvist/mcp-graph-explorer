@@ -5,6 +5,8 @@ import type { QueryRunner } from "../runner.ts";
 import type { LabelData, Marks, PropertyData, SchemaData } from "./types.ts";
 
 const MAX_ROWS = 100_000;
+/** For reading the whole database, so that the answer still arrives before the MCP client gives up. */
+const FULL_READ_MS = 20_000;
 
 // These read the whole database, so that no label or property is missed.
 const NODE_LABELS = "MATCH (n) UNWIND CASE WHEN size(labels(n)) = 0 THEN [null] ELSE labels(n) END AS label";
@@ -23,6 +25,23 @@ const SAMPLE = {
 };
 const SAMPLE_NOTE =
   "Based on the first 10,000 nodes and relationships: the schema may be incomplete and counts are of the sample.";
+
+/** Gives up on a full read. A query already sent ends with the runner's own timeout. */
+export async function withinBudget<T>(work: (expired: () => boolean) => Promise<T>): Promise<T> {
+  let timer: NodeJS.Timeout | undefined;
+  let expired = false;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      expired = true;
+      reject(new Error("Reading the whole database took too long"));
+    }, FULL_READ_MS);
+  });
+  try {
+    return await Promise.race([work(() => expired), deadline]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 const num = (value: unknown) => Number(toJson(value));
 const orNull = (labels: string[]) => (labels.length ? labels : [null]);
@@ -77,9 +96,10 @@ function collector() {
   };
 }
 
-async function readFull(runner: QueryRunner): Promise<SchemaData> {
+async function readFull(runner: QueryRunner, expired: () => boolean): Promise<SchemaData> {
   let truncated = false;
   const read = async (cypher: string) => {
+    if (expired()) throw new Error("Reading the whole database took too long");
     const result = await runner.run(cypher, {}, MAX_ROWS);
     truncated ||= result.truncated;
     return result.rows;
@@ -171,14 +191,8 @@ export interface GenericOptions {
   readMarks: (runner: QueryRunner) => Promise<Marks>;
 }
 
-export async function readGeneric(runner: QueryRunner, { listsNames, readMarks }: GenericOptions): Promise<SchemaData> {
-  let schema: SchemaData;
-  try {
-    schema = await readFull(runner);
-  } catch {
-    schema = await readSample(runner);
-    if (listsNames) schema.notes.push(...await missingNames(runner, schema.labels));
-  }
+/** Sets each property's mark; a schema without them is still of use. */
+export async function applyMarks(runner: QueryRunner, schema: SchemaData, readMarks: GenericOptions["readMarks"]): Promise<SchemaData> {
   try {
     const marks = await readMarks(runner);
     for (const { label, properties } of schema.labels) {
@@ -188,4 +202,15 @@ export async function readGeneric(runner: QueryRunner, { listsNames, readMarks }
     schema.notes.push("Indexes and constraints could not be read.");
   }
   return schema;
+}
+
+export async function readGeneric(runner: QueryRunner, { listsNames, readMarks }: GenericOptions): Promise<SchemaData> {
+  let schema: SchemaData;
+  try {
+    schema = await withinBudget((expired) => readFull(runner, expired));
+  } catch {
+    schema = await readSample(runner);
+    if (listsNames) schema.notes.push(...await missingNames(runner, schema.labels));
+  }
+  return applyMarks(runner, schema, readMarks);
 }

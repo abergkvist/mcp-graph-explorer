@@ -73,7 +73,7 @@ list of values, updated by hand.
 
 | Dialect | Schema | Indexes and unique |
 |---|---|---|
-| `neo4j` | `apoc.meta.schema({sample: -1})`; generic if APOC is missing | part of APOC's answer; `SHOW INDEXES` and `SHOW CONSTRAINTS` for generic |
+| `neo4j` | `apoc.meta.schema({sample: -1})`; generic if APOC is missing | `SHOW INDEXES`, `SHOW CONSTRAINTS` (APOC also marks each property of a composite index) |
 | `memgraph` | generic | `SHOW INDEX INFO`, `SHOW CONSTRAINT INFO` |
 | `arcadedb` | generic | `SHOW INDEXES`, `SHOW CONSTRAINTS` |
 
@@ -105,7 +105,7 @@ the user.
 
 ## When something fails
 
-- **A full read fails or times out:** use a sample instead (APOC's default sampling, or the generic
+- **A full read fails or takes more than 20 s in total:** use a sample instead (APOC's default sampling, or the generic
   queries over the first 10,000 nodes and relationships). `notes` says the schema may be incomplete,
   and that counts are of the sample.
 - In that case, `neo4j` and `arcadedb` also call `db.labels()` and `db.relationshipTypes()` and name
@@ -114,7 +114,10 @@ the user.
   say so in `notes`.
 - **The sample fails too:** the tool returns the error, as today.
 
-Only indexes and constraints on a single node property are marked.
+- **Example values take more than 10 s in total:** the rest are left out and `notes` says so.
+
+Only indexes and constraints on a single node property are marked. Names that Cypher cannot take as
+they are, such as ones with spaces, are written in backticks.
 
 ## Existing ArcadeDB users
 

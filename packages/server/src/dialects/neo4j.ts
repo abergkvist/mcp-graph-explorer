@@ -1,12 +1,13 @@
 import { toJson } from "@mcp-graph-explorer/normalizer";
 import type { QueryRunner } from "../runner.ts";
-import { missingNames, readGeneric, showMarks } from "./generic.ts";
+import { applyMarks, missingNames, readGeneric, showMarks, withinBudget } from "./generic.ts";
 import type { DialectAdapter, PropertyData, SchemaData } from "./types.ts";
 
-// APOC gives counts, types, indexes and what each relationship connects in one call. schema.ts makes the text.
+// APOC gives counts, types and what each relationship connects in one call. schema.ts makes the text.
+// Index marks come from SHOW: APOC also marks each property of a composite index.
 const APOC = "CALL apoc.meta.schema($config) YIELD value RETURN value";
 
-interface ApocProperty { type: string; unique?: boolean; indexed?: boolean }
+interface ApocProperty { type: string }
 interface ApocEntry {
   type: "node" | "relationship";
   count: number;
@@ -15,11 +16,7 @@ interface ApocEntry {
 }
 
 const properties = (found: Record<string, ApocProperty>): PropertyData[] =>
-  Object.entries(found).map(([name, { type, unique, indexed }]) => ({
-    name,
-    types: [type],
-    ...(unique ? { mark: "unique" as const } : indexed ? { mark: "indexed" as const } : {}),
-  }));
+  Object.entries(found).map(([name, { type }]) => ({ name, types: [type] }));
 
 async function readApoc(runner: QueryRunner, config: Record<string, unknown>): Promise<SchemaData> {
   const { rows } = await runner.run(APOC, { config });
@@ -46,12 +43,12 @@ async function readApoc(runner: QueryRunner, config: Record<string, unknown>): P
 /** All of the database with APOC; else APOC's sampling; else, as without APOC, the generic queries. */
 async function readSchema(runner: QueryRunner): Promise<SchemaData> {
   try {
-    return await readApoc(runner, { sample: -1 });
+    return await applyMarks(runner, await withinBudget(() => readApoc(runner, { sample: -1 })), showMarks);
   } catch {
     try {
       const sampled = await readApoc(runner, {});
       sampled.notes.push("Based on APOC's sampling: the schema may be incomplete.", ...await missingNames(runner, sampled.labels));
-      return sampled;
+      return await applyMarks(runner, sampled, showMarks);
     } catch {
       return readGeneric(runner, { listsNames: true, readMarks: showMarks });
     }

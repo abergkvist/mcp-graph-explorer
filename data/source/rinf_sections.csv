@@ -1,0 +1,1186 @@
+sol,length,startUopid,startName,endUopid,endName
+http://data.europa.eu/949/sectionOfLine/000fcaa096,7.331E0,SEBlgc,Borlänge central,SERbä,Repbäcken
+http://data.europa.eu/949/sectionOfLine/002d4c0f9c,1.0624E1,SEKå,Kopparåsen,SEVj,Vassijaure
+http://data.europa.eu/949/sectionOfLine/0040a15b36,4.733E0,SETot,Toresta,SEBål,Bålsta
+http://data.europa.eu/949/sectionOfLine/007e9511f3,5.853E0,SEBsd,Brunnsgård,SEHbr,Holsbybrunn
+http://data.europa.eu/949/sectionOfLine/0081c878af,1.2758E1,SEÄbg,Ängelsberg,SEFgc,Fagersta central
+http://data.europa.eu/949/sectionOfLine/0093634828,3.912E0,SETri,Triangeln,SEHie,Hyllie
+http://data.europa.eu/949/sectionOfLine/00a5ccccd7,1.5364E1,SEBsc,Borås central,SEApd,Aplared
+http://data.europa.eu/949/sectionOfLine/00b3001f08,9.82E0,SERsi,Råtsi,SEApt,Aptas
+http://data.europa.eu/949/sectionOfLine/00d2f5b704,2.845E0,SENsj,Nyckelsjön,SESp,Sparreholm
+http://data.europa.eu/949/sectionOfLine/01336d68f6,6.637E0,SEBre,Bränninge,SEJn,Järna
+http://data.europa.eu/949/sectionOfLine/0142680085,1.1949E1,SEHnä,Hälleforsnäs,SEBgv,Bälgviken
+http://data.europa.eu/949/sectionOfLine/0159b4edf6,9.734E0,SEOry,Ormaryd,SEEk,Eksjö
+http://data.europa.eu/949/sectionOfLine/015a9bffe9,8.049E0,SERån,Råsjön,SETsl,Tisselskog
+http://data.europa.eu/949/sectionOfLine/0178228892,1.4625E1,SEBof,Bofors,SESrt,Strömtorp
+http://data.europa.eu/949/sectionOfLine/01dc813b89,1.6277E1,SESfl,Säffle,SEÅl,Åmål
+http://data.europa.eu/949/sectionOfLine/01e40d5dcc,6.158E0,SESton,Stockviksverkens nedre,SESuc,Sundsvalls central
+http://data.europa.eu/949/sectionOfLine/021e2915f4,2.288E0,SEHrbg,Hallsbergs rangerbangård,SETäl,Tälle
+http://data.europa.eu/949/sectionOfLine/02502b6238,2.119E0,SEVns,Vännäs,SEVän,Vännäs norra
+http://data.europa.eu/949/sectionOfLine/0278d64bf5,8.977E0,SERöp,Rörstorp,SEBor,Bor
+http://data.europa.eu/949/sectionOfLine/027eb98bc1,6.137E0,SETsl,Tisselskog,SEDld,Dals Långed
+http://data.europa.eu/949/sectionOfLine/02c9349860,1.3845E1,SELmo,Löcknamon,SEJho,Jakobshyttan
+http://data.europa.eu/949/sectionOfLine/02e17fddcf,7.273E0,SEÖbn,Örabäcken,SERsö,Ramsjö
+http://data.europa.eu/949/sectionOfLine/032dab0b5a,8.243E0,SESlm,Solum,SEHan,Harasjön
+http://data.europa.eu/949/sectionOfLine/03343589cc,9.315E0,SELrg,Laduberg,SEBrg,Brännberg
+http://data.europa.eu/949/sectionOfLine/0334defb67,5.181E0,SENyc,Nynäshamns centrum,SEKng,Kvarnängen
+http://data.europa.eu/949/sectionOfLine/0355e4447a,1.078E1,SEHpbg,Hallsbergs personbangård,SESkms,Skymossen
+http://data.europa.eu/949/sectionOfLine/039670fd42,4.922E0,SEKlh,Kallholsfors,SEBorn,Born
+http://data.europa.eu/949/sectionOfLine/045003b47a,4.061E0,SEFnö,Frånö,SEKrf,Kramfors
+http://data.europa.eu/949/sectionOfLine/049fc1920a,2.0474E1,SETou,Torup,SEOm,Oskarström
+http://data.europa.eu/949/sectionOfLine/04cd8d9748,5.42E0,SETjä,Tjärnvik,SEÅkg,Årskogen
+http://data.europa.eu/949/sectionOfLine/050015bcdd,1.476E1,SENä,Nälden,SETåv,Trångsviken
+http://data.europa.eu/949/sectionOfLine/0546880818,9.716E0,SEHyl,Hyllstofta,SEKl,Klippan
+http://data.europa.eu/949/sectionOfLine/0592ea26bd,3.049E0,SEBoy,Bollebygd,SERö,Rödberg
+http://data.europa.eu/949/sectionOfLine/05b4a404dd,1.1347E1,SEF,Falköpings central,SEVf,Vartofta
+http://data.europa.eu/949/sectionOfLine/05d833f526,5.474E0,SEMdn,Mölndals nedre,SEKrd,Kållered
+http://data.europa.eu/949/sectionOfLine/05ed475840,2.481E0,SEVäd,Vätteryd,SETö,Tjörnarp
+http://data.europa.eu/949/sectionOfLine/05f3f3ac60,4.689E0,SELjun,Ljungaverks lastplats,SEFt,Fränsta
+http://data.europa.eu/949/sectionOfLine/05f579a96d,1.898E0,SEGro,Gubbero,SEG,Göteborgs Central
+http://data.europa.eu/949/sectionOfLine/060bd4fef6,9.177E0,SEÅl,Åmål,SETöe,Tösse
+http://data.europa.eu/949/sectionOfLine/060caca8dc,5.105E0,SEÖvn,Östervärn,SEFsb,Fosieby
+http://data.europa.eu/949/sectionOfLine/0642f2e0d3,1.6491E1,SEEm,Emmaboda,SEÖrs,Örsjö
+http://data.europa.eu/949/sectionOfLine/0651c2a4c9,7.431E0,SEVj,Vassijaure,EU00237,Riksgränsen Vj-Bjf
+http://data.europa.eu/949/sectionOfLine/06a56dae26,1.2719E1,SEMu,Mullsjö,SEHo,Habo
+http://data.europa.eu/949/sectionOfLine/07521d8694,5.465E0,SELr,Lerum,SEJ,Jonsered östra
+http://data.europa.eu/949/sectionOfLine/075bf1c1cf,7.541E0,SEMdl,Moradal,SEDy,Dysjön
+http://data.europa.eu/949/sectionOfLine/076a2bdab4,1.0198E1,SEVisk,Viskan,SEStd,Stöde
+http://data.europa.eu/949/sectionOfLine/082549375c,1.3716E1,SEF,Falköpings central,SEFby,Floby
+http://data.europa.eu/949/sectionOfLine/08a05081a4,2.4664E1,SEMbä,Malmbäck,SEVgd,Vaggeryd
+http://data.europa.eu/949/sectionOfLine/08a68e9112,2.3747E1,SEDu,Duved,SEÅnn,Ånn
+http://data.europa.eu/949/sectionOfLine/08be1bb01f,1.3013E1,SEJho,Jakobshyttan,SED,Degerön
+http://data.europa.eu/949/sectionOfLine/08e595ecb1,4.429E0,SERd,Rävlanda,SEBoy,Bollebygd
+http://data.europa.eu/949/sectionOfLine/08f0749509,7.533E0,SENml,Niemisel,SEBrå,Bjurå
+http://data.europa.eu/949/sectionOfLine/08f5ac3c15,1.1985E1,SEBjn,Björnkulla,SEMsj,Malmsjö
+http://data.europa.eu/949/sectionOfLine/0927a4fcf7,7.155E0,SEPt,Perstorp,SEHyl,Hyllstofta
+http://data.europa.eu/949/sectionOfLine/0975adea9b,7.247E0,SEGnå,Grönåsen,SESom,Stormyran
+http://data.europa.eu/949/sectionOfLine/09788341ea,2.18E0,SETmö,Tomteboda övre,SESod,Stockholm Odenplan
+http://data.europa.eu/949/sectionOfLine/09918504d6,1.0625E1,SERy,Rosshyttan,SEAvky,Avesta Krylbo
+http://data.europa.eu/949/sectionOfLine/09ac54bd2c,8.925E0,SEVr,Vingåker,SEHgö,Högsjö
+http://data.europa.eu/949/sectionOfLine/0a1a8eb075,9.172E0,SEGrd,Grevaryd,SELns,Lidnäs
+http://data.europa.eu/949/sectionOfLine/0a2ba47d1f,5.975E0,SELdo,Lindome,SELgd,Ledsgård
+http://data.europa.eu/949/sectionOfLine/0a3016e26e,3.231E0,SEGmp,Gamlarp,SEN,Nässjö central
+http://data.europa.eu/949/sectionOfLine/0a3db9e0f0,2.6252E1,SEBöo,Björbo,SEDj,Dala-Järna
+http://data.europa.eu/949/sectionOfLine/0aabb450a2,3.499E0,SEJkb,Jakobsberg,SEKhä,Kallhäll
+http://data.europa.eu/949/sectionOfLine/0b5b8b5465,5.306E0,SEÖso,Ösmo,SESsä,Segersäng
+http://data.europa.eu/949/sectionOfLine/0bb02aca57,1.2655E1,SEVdn,Vindeln,SEHls,Hällnäs
+http://data.europa.eu/949/sectionOfLine/0be32d9ef8,4.698E0,SEHie,Hyllie,SELnk,Lernacken
+http://data.europa.eu/949/sectionOfLine/0bfd764627,6.613E0,SENkv,Nykvarn,SERyb,Ryssjöbrink
+http://data.europa.eu/949/sectionOfLine/0c90798ac6,5.73E-1,SEVmat,Vilhelmina timmer,SELvd,Lövliden
+http://data.europa.eu/949/sectionOfLine/0c937704a3,8.574E0,SETet,Tolikberget,SEMk,Murjek
+http://data.europa.eu/949/sectionOfLine/0d0d854009,3.19E0,SEAm,Almedal,SEMdn,Mölndals nedre
+http://data.europa.eu/949/sectionOfLine/0d33634817,2.955E0,SEVå,Västerås central,SEVåv,Västerås västra
+http://data.europa.eu/949/sectionOfLine/0d72cf15a5,4.662E0,SEVån,Västerås norra,SEVå,Västerås central
+http://data.europa.eu/949/sectionOfLine/0dc5b3ce42,6.888E0,SEAlh,Alvhem,SEÄn,Älvängen
+http://data.europa.eu/949/sectionOfLine/0df5304f05,1.3358E1,SEMss,Mönsterås,SEBma,Blomstermåla
+http://data.europa.eu/949/sectionOfLine/0e5c03f456,6.22E0,SEBia,Birsta,SEFil,Fillan
+http://data.europa.eu/949/sectionOfLine/0e92899c9b,9.859E0,SESas,Salsta,SEJlo,Järlebo
+http://data.europa.eu/949/sectionOfLine/0f0cf0ec9e,4.144E0,SEBro,Bro,SETot,Toresta
+http://data.europa.eu/949/sectionOfLine/105590c121,5.324E0,SEBaö,Backsjön,SEGnå,Grönåsen
+http://data.europa.eu/949/sectionOfLine/10620363aa,6.826E0,SEFb,Forsbacka,SESnv,Sandviken
+http://data.europa.eu/949/sectionOfLine/108f900648,4.582E0,SEKa,Kattarp,SEÖda,Ödåkra
+http://data.europa.eu/949/sectionOfLine/10a0f01e7d,9.97E0,SEHbd,Högboda,SEBu,Brunsbergstunneln
+http://data.europa.eu/949/sectionOfLine/10f9748a56,1.622E0,SESkby,Skavstaby,SE00110,TRV-Atrain border Skavstaby
+http://data.europa.eu/949/sectionOfLine/110e05a157,8.646E0,SENk,Nyköpings central,SEEbg,Enstaberga
+http://data.europa.eu/949/sectionOfLine/1143b2aa9f,9.692E0,SELyd,Lyrestad,SEHsr,Hasslerör
+http://data.europa.eu/949/sectionOfLine/11554442ea,2.602E0,SEStp,Svågertorp,SELrp,Lockarp
+http://data.europa.eu/949/sectionOfLine/11933181c5,8.398E0,SENg,Norrhög,SEMsö,Mellansjö
+http://data.europa.eu/949/sectionOfLine/131b2a3ebd,6.706E0,SESök,Stöcke,SEGim,Gimonäs
+http://data.europa.eu/949/sectionOfLine/133e77f902,1.0586E1,SEÄnö,Ängersjö,SEHös,Hössjön
+http://data.europa.eu/949/sectionOfLine/135ea54fb1,6.043E0,SELot,Lottefors,SEAb,Arbrå
+http://data.europa.eu/949/sectionOfLine/135f7e3af3,1.763E0,SEVta,Vetlanda,SEBsd,Brunnsgård
+http://data.europa.eu/949/sectionOfLine/137ef527b3,7.67E0,SEPea,Peuravaara,SEKv,Krokvik
+http://data.europa.eu/949/sectionOfLine/139111dc4d,4.121E0,SERke,Rekarne,SEKsu,Kvicksund
+http://data.europa.eu/949/sectionOfLine/13f3bb48c9,1.5432E1,SEBst,Bastuträsk,SEFfs,Finnforsfallet
+http://data.europa.eu/949/sectionOfLine/140e3f26f3,8.44E0,SEJå,Juån,SEÖv,Östavall
+http://data.europa.eu/949/sectionOfLine/1429d2d665,9.6E0,SEBrn,Brånan,SESvk,Svenstavik
+http://data.europa.eu/949/sectionOfLine/1457dbe6c9,7.422E0,SEHås,Hindås,SERd,Rävlanda
+http://data.europa.eu/949/sectionOfLine/149fc94e4e,1.2891E1,SEHsö,Hörnsjö,SEDgm,Degermyr
+http://data.europa.eu/949/sectionOfLine/1556812b2f,1.1505E1,SEVs,Vislanda,SEEra,Eneryda
+http://data.europa.eu/949/sectionOfLine/15755122d2,1.0316E1,SEHlö,Hölö,SEVhd,Vagnhärad
+http://data.europa.eu/949/sectionOfLine/15d358dc91,2.501E0,SEDuo,Duvbo,SESpå,Spånga
+http://data.europa.eu/949/sectionOfLine/15d710fb2e,2.0562E1,SEÖs,Östersunds central,SEHmfs,Hissmofors
+http://data.europa.eu/949/sectionOfLine/166bc82922,2.46E0,SEOr,Olskroken,SEGk,Göteborg Kville
+http://data.europa.eu/949/sectionOfLine/167470b47f,2.492E0,SE00111,TRV-Atrain border Myrbacken,SEMyn,Myrbacken
+http://data.europa.eu/949/sectionOfLine/167efebe7a,1.3799E1,SEFv,Frövi,SEFeb,Fellingsbro
+http://data.europa.eu/949/sectionOfLine/169b68d3e8,1.0381E1,SESv,Storvik,SEGad,Granstanda
+http://data.europa.eu/949/sectionOfLine/16a5533285,7.941E0,SEHsa,Hovsta,SEEr,Ervalla
+http://data.europa.eu/949/sectionOfLine/16b76d0202,1.496E1,SETp,Teckomatorp,SEE,Eslöv
+http://data.europa.eu/949/sectionOfLine/16e90de150,5.717E0,SEKsg,Karlsberg,SEDk,Dockmyr
+http://data.europa.eu/949/sectionOfLine/171435e0b4,8.95E-1,SEHp,Haparanda södra,EU00239,Riksgräns Haparanda - Tornio
+http://data.europa.eu/949/sectionOfLine/171435e0b4,8.95E-1,SEHp,Haparanda södra,EU00239,Tornio-raja
+http://data.europa.eu/949/sectionOfLine/179a624892,1.26E0,SEArne,Arlanda nedre,SEArns,Arlanda södra
+http://data.europa.eu/949/sectionOfLine/17dc9e4023,8.532E0,SETye,Tyllered,SETeo,Torebo
+http://data.europa.eu/949/sectionOfLine/182849122d,1.1517E1,SETöe,Tösse,SEÅnm,Ånimskog
+http://data.europa.eu/949/sectionOfLine/1843b22987,9.576E0,SESöö,Södertälje syd övre,SEJn,Järna
+http://data.europa.eu/949/sectionOfLine/185243d4a4,6.4E-1,SEArns,Arlanda södra,SEArnn,Arlanda norra
+http://data.europa.eu/949/sectionOfLine/1910e27b63,8.865E0,SEHvp,Hovmantorp,SELo,Lessebo
+http://data.europa.eu/949/sectionOfLine/193e5f3db7,1.943E0,SESöd,Södertälje hamn,SESöc,Södertälje centrum
+http://data.europa.eu/949/sectionOfLine/1979c6d393,1.444E0,SEGäb,Gävle godsbangård,SEGä,Gävle central
+http://data.europa.eu/949/sectionOfLine/19862c8b96,2.348E0,SEKhn,Kristinehamn,SESpjb,Spjutbäcken
+http://data.europa.eu/949/sectionOfLine/19cf2c2421,1.871E0,SENosk,Nordskogen,SEKnl,Knalleland
+http://data.europa.eu/949/sectionOfLine/19f35a8320,5.914E0,SESpk,Sprängsviken,SEFnö,Frånö
+http://data.europa.eu/949/sectionOfLine/1a5a6eaa17,1.4529E1,SERke,Rekarne,SEKör,Kungsör
+http://data.europa.eu/949/sectionOfLine/1ac305ec02,3.052E0,SEVib,Vimmerby,SEVibh,Vimmerby Hamra
+http://data.europa.eu/949/sectionOfLine/1ad8cfaa58,7.786E0,SENta,Nacksta,SEBia,Birsta
+http://data.europa.eu/949/sectionOfLine/1b3f1e6470,1.3442E1,SEÄn,Älvängen,SEBhs,Bohus
+http://data.europa.eu/949/sectionOfLine/1b7c224383,8.647E0,SESöö,Södertälje syd övre,SEAlä,Almnäs
+http://data.europa.eu/949/sectionOfLine/1bbf8dd844,6.702E0,SEDk,Dockmyr,SEGsn,Gastsjön
+http://data.europa.eu/949/sectionOfLine/1be1522b2a,1.0369E1,SEBp,Brännarp,SEBtp,Biskopstorp
+http://data.europa.eu/949/sectionOfLine/1c02b5a1b0,8.256E0,SEHrl,Hörle,SEVäc,Värnamo central
+http://data.europa.eu/949/sectionOfLine/1c45740b7a,1.2043E1,SEMyk,Mölnlycke,SEHäy,Härryda
+http://data.europa.eu/949/sectionOfLine/1c7b645158,1.1832E1,SESnu,Stenungsund,SESvg,Svenshögen
+http://data.europa.eu/949/sectionOfLine/1c9ec5dba6,9.869E0,SESlg,Sällinge,SEFv,Frövi
+http://data.europa.eu/949/sectionOfLine/1ce11b18ca,2.3809E1,SEMos,Moskosel,SEVaj,Varjisträsk
+http://data.europa.eu/949/sectionOfLine/1ceb9e9de5,8.068E0,SEBjh,Bjurhem,SEÖx,Öxnered
+http://data.europa.eu/949/sectionOfLine/1cf9403a54,3.863E0,SEGön,Gårdsjön,SEMaj,Maj
+http://data.europa.eu/949/sectionOfLine/1d17795ea3,5.428E0,SESdr,Smålandsstenar,SESph,Skeppshult
+http://data.europa.eu/949/sectionOfLine/1d9cc2fb0d,6.019E0,SESkm,Stenkumla,SELmo,Löcknamon
+http://data.europa.eu/949/sectionOfLine/1df9050495,1.062E0,SEBlv,Burlöv,SEAl,Arlöv
+http://data.europa.eu/949/sectionOfLine/1e5b812deb,3.015E0,SEHb,Helsingborgs central,SEHbgb,Helsingborgs godsbangård
+http://data.europa.eu/949/sectionOfLine/1e5eae4c64,8.96E0,SEÅp,Åstorp,SEBih,Billesholm
+http://data.europa.eu/949/sectionOfLine/1e72416b53,7.567E0,SEÅg,Ånge,SEMdl,Moradal
+http://data.europa.eu/949/sectionOfLine/1e7ee11f8a,5.904E0,SEVlb,Vilhelmsborg,SEY,Ystad
+http://data.europa.eu/949/sectionOfLine/1e8ad56cf7,9.406E0,SEHlm,Helgum,SELsl,Långsele
+http://data.europa.eu/949/sectionOfLine/1e8f88a98c,6.629E0,SEVh,Vegeholm,SEKa,Kattarp
+http://data.europa.eu/949/sectionOfLine/1ebb680e33,1.1597E1,SEOsl,Oslättfors,SEKfn,Kolforsen
+http://data.europa.eu/949/sectionOfLine/1f0ac224c3,2.289E0,SE00121,TRV-IBAB border Brunflo,SEBf,Brunflo
+http://data.europa.eu/949/sectionOfLine/1f2d36fb5f,1.012E1,SEÄh,Älmhult,SEHkö,Hökön
+http://data.europa.eu/949/sectionOfLine/1f8e0ff109,5.153E0,SEHsb,Hedensbyn,SEGse,Gunsen
+http://data.europa.eu/949/sectionOfLine/1f8e1ac5f9,1.5694E1,SEVäc,Värnamo central,SEFod,Forsheda
+http://data.europa.eu/949/sectionOfLine/1fb292b81b,1.2019E1,SEBdo,Broddbo,SERy,Rosshyttan
+http://data.europa.eu/949/sectionOfLine/1fc1152742,1.1456E1,SEÅnn,Ånn,SEEns,Enafors
+http://data.europa.eu/949/sectionOfLine/1fc3611632,2.2236E1,SEMlf,Meselefors,SEVma,Vilhelmina
+http://data.europa.eu/949/sectionOfLine/201462eda2,1.0056E1,SEGim,Gimonäs,SEHod,Holmsund
+http://data.europa.eu/949/sectionOfLine/2015bcddb3,4.837E0,SEÖnd,Önnestad,SEKap,Karpalund
+http://data.europa.eu/949/sectionOfLine/20311abf3b,1.076E1,SELkp,Lidköping,SELve,Lovene
+http://data.europa.eu/949/sectionOfLine/207733e8de,8.316E0,SEIn,Insjön,SELsd,Leksand
+http://data.europa.eu/949/sectionOfLine/20951f1a8d,9.758E0,SEHv,Hästveda,SEMud,Mosselund
+http://data.europa.eu/949/sectionOfLine/20b1cc0dec,1.1335E1,SEÅmn,Ångsågsmossen,SEBhb,Bräkne-Hoby
+http://data.europa.eu/949/sectionOfLine/20c02ee12d,5.137E0,SEGä,Gävle central,SEHg,Hagaström
+http://data.europa.eu/949/sectionOfLine/210cf757e5,1.6955E1,SERbh,Rabbalshede,SETnu,Tanum
+http://data.europa.eu/949/sectionOfLine/2115c9c4e5,5.764E0,SEGm,Gemla,SERäp,Räppe
+http://data.europa.eu/949/sectionOfLine/2128ae64ac,1.0524E1,SEAgg,Algutsgården,SEA,Alingsås
+http://data.europa.eu/949/sectionOfLine/215261280a,1.611E0,SESod,Stockholm Odenplan,SESci,Stockholm City
+http://data.europa.eu/949/sectionOfLine/21efee36c6,5.912E0,SEKg,Kävlinge,SESie,Stävie
+http://data.europa.eu/949/sectionOfLine/2231a768c8,4.489E0,SEJbk,Jädersbruk,SEÖa,Ökna
+http://data.europa.eu/949/sectionOfLine/2258bac426,4.889E0,SE00110,TRV-Atrain border Skavstaby,SEBvr,Blackvreten
+http://data.europa.eu/949/sectionOfLine/225d2bc7a1,2.782E0,SEBrny,Bro Nygård,SEBro,Bro
+http://data.europa.eu/949/sectionOfLine/227a37ad60,1.2182E1,SETba,Tystberga,SESsa,Sjösa
+http://data.europa.eu/949/sectionOfLine/22c720956e,1.0042E1,SENoe,Norrmjöle,SESök,Stöcke
+http://data.europa.eu/949/sectionOfLine/22dccd5a1d,2.092E0,SEFlb,Flemingsberg,SEBjn,Björnkulla
+http://data.europa.eu/949/sectionOfLine/22dd96d49e,8.51E0,SEGui,Gussi,SEShv,Söderhamns västra
+http://data.europa.eu/949/sectionOfLine/22e37cb691,5.424E0,SERdg,Rydsgård,SERye,Rynge
+http://data.europa.eu/949/sectionOfLine/23217de0c6,2.3233E1,SENks,Nyköping södra,SEVre,Vrena
+http://data.europa.eu/949/sectionOfLine/2327d1aa6c,1.1224E1,SESrt,Strömtorp,SEBjb,Björneborg
+http://data.europa.eu/949/sectionOfLine/232838f0f7,9.786E0,SEFra,Fristad,SENosk,Nordskogen
+http://data.europa.eu/949/sectionOfLine/23b6c1d222,3.4184E1,SEFeö,Fågelsjö,SES,Sveg
+http://data.europa.eu/949/sectionOfLine/23eb7c4857,8.807E0,SEMorp,Munktorp,SEKp,Köping
+http://data.europa.eu/949/sectionOfLine/242e9870f0,4.434E0,SEShv,Söderhamns västra,SEKäe,Källene
+http://data.europa.eu/949/sectionOfLine/244c56daff,9.212E0,SEDn,Dagarn,SESkb,Skinnskatteberg
+http://data.europa.eu/949/sectionOfLine/24676d897e,3.563E0,SEDån,Dånviken,SEÖte,Östertälje
+http://data.europa.eu/949/sectionOfLine/248bcfc417,1.9692E1,SEKnä,Knäred,SEMrd,Markaryd
+http://data.europa.eu/949/sectionOfLine/24ad03dc91,1.4405E1,SEMnd,Mariannelund,SESid,Silverdalens bruk
+http://data.europa.eu/949/sectionOfLine/253935a4ba,5.741E0,SEKlbn,Klockarbäcken,SEUågb,Umeå godsbangård
+http://data.europa.eu/949/sectionOfLine/25e3bfd25e,5.028E0,SEGst,Gammelstad,SENvn,Notviken
+http://data.europa.eu/949/sectionOfLine/2627a201c0,8.302E0,SELsj,Långsjön,SERyg,Ryggen
+http://data.europa.eu/949/sectionOfLine/263ebb7e95,5.746E0,SEÅsal,Åsarna central,SEBrn,Brånan
+http://data.europa.eu/949/sectionOfLine/2689f328c9,2.25E0,SEDta,Dorotea,SESti,Storbergets industrispår
+http://data.europa.eu/949/sectionOfLine/26d01468b1,1.4766E1,SEStd,Stöde,SENsö,Nedansjö
+http://data.europa.eu/949/sectionOfLine/271334762a,9.322E0,SETp,Teckomatorp,SEKg,Kävlinge
+http://data.europa.eu/949/sectionOfLine/272d07e324,1.1402E1,SELo,Lessebo,SESru,Skruv
+http://data.europa.eu/949/sectionOfLine/2748742e20,1.8638E1,SEHbgb,Helsingborgs godsbangård,SELkö,Landskrona Östra
+http://data.europa.eu/949/sectionOfLine/275a83b317,8.282E0,SEMlö,Mellösa,SEHnä,Hälleforsnäs
+http://data.europa.eu/949/sectionOfLine/27b4e497b9,7.263E0,SEVåv,Västerås västra,SEDt,Dingtuna
+http://data.europa.eu/949/sectionOfLine/27d2800415,6.029E0,SESus,Sunderbyns sjukhus,SEGst,Gammelstad
+http://data.europa.eu/949/sectionOfLine/27f3b8a2a6,1.0157E1,SEKd,Kågeröd,SESal,Svalöv
+http://data.europa.eu/949/sectionOfLine/282b4ebc26,2.643E0,SEÅbe,Årstaberg,SEÄsg,Älvsjö godsbangård
+http://data.europa.eu/949/sectionOfLine/285884f0cb,9.788E0,SESr,Storå,SERlå,Rällså
+http://data.europa.eu/949/sectionOfLine/286a8a701b,3.719E0,SESn,Stenkullen,SELr,Lerum
+http://data.europa.eu/949/sectionOfLine/297fcd9dd9,1.664E0,SEDmn,Domnarvet,SEBlgc,Borlänge central
+http://data.europa.eu/949/sectionOfLine/2a0d762828,1.7968E1,SEGså,Garsås,SEMrc,Mora central
+http://data.europa.eu/949/sectionOfLine/2a5f9afacf,1.2817E1,SEAn,Arvån,SELyt,Lycksele timmer
+http://data.europa.eu/949/sectionOfLine/2a7832d13e,9.412E0,SERmh,Rämshyttan,SEGäg,Gräsberg
+http://data.europa.eu/949/sectionOfLine/2ab8485c6f,1.3823E1,SEStå,Sollefteå,SELsl,Långsele
+http://data.europa.eu/949/sectionOfLine/2ad4efdde6,8.715E0,SEVhy,Vikmanshyttan,SESt,Säter
+http://data.europa.eu/949/sectionOfLine/2b37b083a0,3.788E0,SENvn,Notviken,SELe,Luleå
+http://data.europa.eu/949/sectionOfLine/2ba120d15c,1.1666E1,SEAvky,Avesta Krylbo,SESnb,Snickarbo
+http://data.europa.eu/949/sectionOfLine/2bd813c3f9,1.0447E1,SEMi,Mörsil,SEJpn,Järpen
+http://data.europa.eu/949/sectionOfLine/2c50549925,8.41E-1,SEByä,Byälven,SESfl,Säffle
+http://data.europa.eu/949/sectionOfLine/2cc4cdb628,8.85E0,SEVdv,Vedevåg,SELd,Lindesberg
+http://data.europa.eu/949/sectionOfLine/2cea9d7b38,1.2167E1,SEKpe,Kaisepakte,SESoa,Stordalen
+http://data.europa.eu/949/sectionOfLine/2cfa531a22,5.943E0,SEVbc,Varbergs central,SEHaa,Hamra
+http://data.europa.eu/949/sectionOfLine/2d5555833f,7.711E0,SEGy,Gäddmyr,SEKx,Kalixfors
+http://data.europa.eu/949/sectionOfLine/2d70259b39,3.843E0,SENly,Nolby,SESik,Svartvik
+http://data.europa.eu/949/sectionOfLine/2d896c53ca,4.322E0,SEÅ,Åsbro,SESkm,Stenkumla
+http://data.europa.eu/949/sectionOfLine/2d9c96f5e1,1.256E0,SEOsö,Ovansjö,SEÅgy,Ångebyn
+http://data.europa.eu/949/sectionOfLine/2e5ed04168,5.202E0,SEHm,Hässleholm,SEFin,Finja
+http://data.europa.eu/949/sectionOfLine/2e60f68cb7,4.549E0,SESnv,Sandviken,SEVmu,Villersmuren
+http://data.europa.eu/949/sectionOfLine/2e64fa4c6d,4.431E0,SEYl,Ytterhogdal,SEÖhlg,Överhogdals grusgrop
+http://data.europa.eu/949/sectionOfLine/2ec8040488,6.596E0,SEOmb,Ombenning,SEFgc,Fagersta central
+http://data.europa.eu/949/sectionOfLine/2eef629467,9.824E0,SE00122,TRV-IBAB border Östersund,SEÅkt,Åskott
+http://data.europa.eu/949/sectionOfLine/2ef6de3f41,1.3035E1,SEHuö,Hundsjön,SENml,Niemisel
+http://data.europa.eu/949/sectionOfLine/2f457ebffc,2.001E0,SEVbgb,Varbergs godsbangård,SEVbc,Varbergs central
+http://data.europa.eu/949/sectionOfLine/2fa2b49432,2.551E0,SESst,Stockholms södra,SEÅbe,Årstaberg
+http://data.europa.eu/949/sectionOfLine/2fa73f76bf,1.154E1,SEMöl,Mörtsal,SESpk,Sprängsviken
+http://data.europa.eu/949/sectionOfLine/30666845f4,1.0961E1,SEMhn,Myrheden,SELtk,Långträsk
+http://data.europa.eu/949/sectionOfLine/307b6de51a,5.173E0,SEFok,Folkesta,SERke,Rekarne
+http://data.europa.eu/949/sectionOfLine/3080cfb313,1.0627E1,SESop,Skorped,SEKäv,Kälvattnet
+http://data.europa.eu/949/sectionOfLine/30b4aaa040,4.273E0,SESom,Stormyran,SEAp,Aspeå
+http://data.europa.eu/949/sectionOfLine/30bff76483,2.674E0,SESie,Stävie,SEFl,Flädie
+http://data.europa.eu/949/sectionOfLine/3108270993,5.783E0,SETo,Torpshammar,SEVisk,Viskan
+http://data.europa.eu/949/sectionOfLine/3198012170,5.418E0,SEA,Alingsås,SEBgs,Bryngenäs
+http://data.europa.eu/949/sectionOfLine/31cfd74735,1.0454E1,SERan,Rian,SEKlx,Kalix östra
+http://data.europa.eu/949/sectionOfLine/31d77fd25d,8.524E0,SELå,Laxå,SEVäv,Välevattnet
+http://data.europa.eu/949/sectionOfLine/3205f12272,1.4911E1,SEEn,Edane,SEAr,Arvika
+http://data.europa.eu/949/sectionOfLine/3241208bc8,6.73E0,SEHnn,Hennan,SEHnb,Hälsingenybo
+http://data.europa.eu/949/sectionOfLine/32456335fb,2.016E0,SEUå,Umeå central,SEUåö,Umeå östra
+http://data.europa.eu/949/sectionOfLine/32cc42b3f7,1.5321E1,SEDöl,Döljebro,SEHdn,Holmsveden
+http://data.europa.eu/949/sectionOfLine/336983b969,5.09E0,SELea,Leksboda,SETlg,Tällberg
+http://data.europa.eu/949/sectionOfLine/337eb67537,1.486E0,SENyf,Nyfors,SEÄy,Älvsbyn
+http://data.europa.eu/949/sectionOfLine/34216176ed,1.2141E1,SEEd,Ed,SEMon,Mon
+http://data.europa.eu/949/sectionOfLine/3447767b34,5.163E0,SEÖh,Örbyhus,SETbo,Tobo
+http://data.europa.eu/949/sectionOfLine/34728179ea,1.0232E1,SERas,Ralingsås,SEFls,Flisby
+http://data.europa.eu/949/sectionOfLine/352c0322a7,6.855E0,SELsb,Ljusne bruk,SESne,Sandarne
+http://data.europa.eu/949/sectionOfLine/35721f7c9f,3.459E0,SESrs,Sorsele,SESir,Sorsele industrispår
+http://data.europa.eu/949/sectionOfLine/35d53959f2,9.527E0,SEMsö,Mellansjö,SEJå,Juån
+http://data.europa.eu/949/sectionOfLine/35fa678499,3.349E0,SEBds,Bodens södra,SEBdn,Bodens central
+http://data.europa.eu/949/sectionOfLine/3638136740,7.499E0,SELp,Linköpings central,SEHj,Hjulsbro
+http://data.europa.eu/949/sectionOfLine/3654c38dbf,2.645E1,SESdm,Sandmon,SEKil,Kil
+http://data.europa.eu/949/sectionOfLine/36e56ff6f8,9.573E0,SEHm,Hässleholm,SEMlb,Mellby
+http://data.europa.eu/949/sectionOfLine/36f8d8fd12,2.2126E1,SETsg,Tågsjöberg,SEBe,Backe
+http://data.europa.eu/949/sectionOfLine/371d46156b,1.1046E1,SEBä,Bräcke,SEStv,Stavre
+http://data.europa.eu/949/sectionOfLine/371e6c0d0c,1.1799E1,SETou,Torup,SEHyb,Hyltebruk
+http://data.europa.eu/949/sectionOfLine/374a52cec3,1.0784E1,SEHh,Hallstahammar,SEShr,Surahammar
+http://data.europa.eu/949/sectionOfLine/3761533799,6.931E0,SESgs,Strängnäs,SEHäd,Härad
+http://data.europa.eu/949/sectionOfLine/37701d51d2,8.407E0,SELdl,Lidlund,SEJrn,Jörn
+http://data.europa.eu/949/sectionOfLine/38a37e030b,5.554E0,SESäp,Skärpan,SETip,Tierp
+http://data.europa.eu/949/sectionOfLine/38d1378400,9.686E0,SEDy,Dysjön,SEBsb,Bensjöbacken
+http://data.europa.eu/949/sectionOfLine/38e023d8c9,2.231E0,SETrå,Timrå,SESlbk,Solbacka
+http://data.europa.eu/949/sectionOfLine/38e7f0d22b,7.944E0,SEKla,Kumla,SEMs,Mosås
+http://data.europa.eu/949/sectionOfLine/3918a2a58c,3.1637E1,SESir,Sorsele industrispår,SESgä,Slagnäs
+http://data.europa.eu/949/sectionOfLine/391d751ea8,5.433E0,SEAb,Arbrå,SEVl,Vallsta
+http://data.europa.eu/949/sectionOfLine/3957cd9a4d,9.045E0,SEGi,Gistad,SELgm,Linghem
+http://data.europa.eu/949/sectionOfLine/397fb65e46,3.52E0,SEThl,Tornhill,SELu,Lund c
+http://data.europa.eu/949/sectionOfLine/39935bca8c,9.792E0,SEHly,Hilleby,SETdj,Trödje
+http://data.europa.eu/949/sectionOfLine/399d613e68,1.5808E1,SECrs,Kristianstads södra,SEÅhus,Åhus
+http://data.europa.eu/949/sectionOfLine/39a38f2bf5,9.685E0,SEMb,Mobodarne,SEMe,Marmaverken
+http://data.europa.eu/949/sectionOfLine/39e39bb13e,1.0444E1,SEHög,Högbysjön,SEGia,Gideåbacka
+http://data.europa.eu/949/sectionOfLine/3a0a7996a7,3.168E0,SEPii,Pitkäjärvi,SESvv,Svappavaara
+http://data.europa.eu/949/sectionOfLine/3a64facc71,2.0876E1,SEUv,Uddevalla central,SEMkl,Munkedal
+http://data.europa.eu/949/sectionOfLine/3a97a3136e,1.4227E1,SEFln,Falun central,SEGyo,Grycksbo
+http://data.europa.eu/949/sectionOfLine/3b9497347b,1.0527E1,SEBfs,Bergfors,SETnk,Torneträsk
+http://data.europa.eu/949/sectionOfLine/3b9a90bcdd,3.742E0,SEHlp,Hasslarp,SEKa,Kattarp
+http://data.europa.eu/949/sectionOfLine/3be1aa0143,1.0682E1,SEBry,Bankeryd,SEJö,Jönköpings central
+http://data.europa.eu/949/sectionOfLine/3c0c657022,4.175E0,SESkbl,Skälebol,SERås,Råskogen
+http://data.europa.eu/949/sectionOfLine/3c0db3b7c9,3.82E0,SEJr,Järvsö,SESkä,Skästra
+http://data.europa.eu/949/sectionOfLine/3c1b91fe61,1.4523E1,SEMsl,Mellansel,SEÖal,Österalnö
+http://data.europa.eu/949/sectionOfLine/3c456a14f3,1.044E1,SEGa,Graninge,SEHlm,Helgum
+http://data.europa.eu/949/sectionOfLine/3c8f588695,8.92E-1,SETm,Tomteboda bangård,SENst,Stockholms norra
+http://data.europa.eu/949/sectionOfLine/3c917c7bc1,2.696E0,SESöu,Södertälje syd undre,SEBre,Bränninge
+http://data.europa.eu/949/sectionOfLine/3c926bed8d,5.979E0,SESbä,Sågbäcken,SEMjv,Morjärv
+http://data.europa.eu/949/sectionOfLine/3ca6440d7c,6.868E0,SESoe,Stolpen,SEMbä,Malmbäck
+http://data.europa.eu/949/sectionOfLine/3cb5cc67a6,5.344E0,SEKl,Klippan,SEKvi,Kvidinge
+http://data.europa.eu/949/sectionOfLine/3ccefae203,1.3167E1,SEThö,Trehörningsjö,SENrs,Norrfors
+http://data.europa.eu/949/sectionOfLine/3cf1871811,5.181E0,SELuå,Lustån,SEHdm,Hedemora
+http://data.europa.eu/949/sectionOfLine/3d1add5cf7,1.5049E1,SEKgs,Kragenäs,SESke,Skee
+http://data.europa.eu/949/sectionOfLine/3d48b062cc,8.106E0,SESph,Skeppshult,SELrd,Landeryd
+http://data.europa.eu/949/sectionOfLine/3d51a89d48,3.002E0,SEBvr,Blackvreten,SEArne,Arlanda nedre
+http://data.europa.eu/949/sectionOfLine/3d9648bc62,1.888E0,SEHjp,Hjärup,SEÅk,Åkarp
+http://data.europa.eu/949/sectionOfLine/3dd78409c4,1.0255E1,SEOt,Ottebol,SEÅt,Åmotfors
+http://data.europa.eu/949/sectionOfLine/3deca40e48,2.59E0,SEÅb,Åsensbruk,SEHvr,Håverud
+http://data.europa.eu/949/sectionOfLine/3e03dd46da,1.664E0,SEKnl,Knalleland,SEBsc,Borås central
+http://data.europa.eu/949/sectionOfLine/3e6f3dd0ca,8.689E0,SEVsk,Vuonoskogen,SEKei,Keräsjoki
+http://data.europa.eu/949/sectionOfLine/3ec4b175c6,1.8709E1,SEÅm,Åmsele,SEAn,Arvån
+http://data.europa.eu/949/sectionOfLine/3eece6fef7,1.2567E1,SEBja,Bjästa,SEGån,Gålnäs
+http://data.europa.eu/949/sectionOfLine/3eed0b523f,3.08E0,SESpå,Spånga,SEBkb,Barkarby
+http://data.europa.eu/949/sectionOfLine/3f219868ab,2.3123E1,SERbä,Repbäcken,SEMfj,Mockfjärd
+http://data.europa.eu/949/sectionOfLine/3f2544d37a,1.1878E1,SEJrn,Jörn,SESto,Storträsk
+http://data.europa.eu/949/sectionOfLine/3f4af1acc7,1.656E1,SEGmo,Gimo,SEHrm,Hargshamn
+http://data.europa.eu/949/sectionOfLine/3f5ffe4dac,4.022E0,SELgd,Ledsgård,SEKb,Kungsbacka
+http://data.europa.eu/949/sectionOfLine/3f7ac84b45,2.833E0,SEÖs,Östersunds central,SE00122,TRV-IBAB border Östersund
+http://data.europa.eu/949/sectionOfLine/3fa388b5fb,3.8319E1,SEVaj,Varjisträsk,SEKåb,Kåbdalis
+http://data.europa.eu/949/sectionOfLine/3fe4c64796,1.0992E1,SEÄh,Älmhult,SETun,Tunneby
+http://data.europa.eu/949/sectionOfLine/4030c54208,3.427E0,SEKms,Kimstad,SENh,Norsholm
+http://data.europa.eu/949/sectionOfLine/40316ab8ec,6.457E0,SEGad,Granstanda,SEHfr,Hofors
+http://data.europa.eu/949/sectionOfLine/4041ef596b,8.124E0,SEMlb,Mellby,SEVäd,Vätteryd
+http://data.europa.eu/949/sectionOfLine/40883131d3,4.903E0,SERts,Rottneros,SESun,Sunne
+http://data.europa.eu/949/sectionOfLine/414ee8e815,9.497E0,SEPc,Polcirkeln,SEKva,Koskivaara
+http://data.europa.eu/949/sectionOfLine/415bd919c3,3.209E0,SEGä,Gävle central,SESmo,Strömsbro
+http://data.europa.eu/949/sectionOfLine/41c30c7936,3.783E0,SEHgv,Häggvik,SER,Rotebro
+http://data.europa.eu/949/sectionOfLine/41cf928e78,7.974E0,SELrp,Lockarp,SESaö,Skabersjö
+http://data.europa.eu/949/sectionOfLine/425fb64df8,7.941E0,SESpn,Stolpstugan,SEK,Katrineholms central
+http://data.europa.eu/949/sectionOfLine/42a53c8bf7,1.8572E1,SEVag,Vargön,SEGop,Grästorp
+http://data.europa.eu/949/sectionOfLine/42a94275bf,5.906E0,SESii,Silinge,SEFsö,Flens övre
+http://data.europa.eu/949/sectionOfLine/42c2c6a686,7.91E0,SEBtp,Biskopstorp,SEFur,Furet
+http://data.europa.eu/949/sectionOfLine/42e7bd28f8,7.444E0,SENy,Nyhem,SEKsg,Karlsberg
+http://data.europa.eu/949/sectionOfLine/435510c433,1.1158E1,SEFre,Fredrikslund,SETre,Trekanten
+http://data.europa.eu/949/sectionOfLine/4373a42ea4,6.179E0,SESnb,Snickarbo,SELuå,Lustån
+http://data.europa.eu/949/sectionOfLine/437a7814a5,8.762E0,SEGdö,Gårdsjö,SEHova,Hova
+http://data.europa.eu/949/sectionOfLine/43a1a55ddc,5.622E0,SEVsö,Viresjö,SEÅvg,Åtvidaberg
+http://data.europa.eu/949/sectionOfLine/43a8163978,7.901E0,SEEko,Ekolsund,SEGib,Grillby
+http://data.europa.eu/949/sectionOfLine/43c14caca4,1.4031E1,SELme,Limmared,SEGrm,Grimsås
+http://data.europa.eu/949/sectionOfLine/43d9cbedfd,5.788E0,SEFsö,Flens övre,SEMlö,Mellösa
+http://data.europa.eu/949/sectionOfLine/446aa80157,8.74E0,SEKde,Kode,SESth,Stora Höga
+http://data.europa.eu/949/sectionOfLine/44a8b965ae,5.1519E1,SEPj,Porjus,SE00126,TRV-IBAB border Gällivare
+http://data.europa.eu/949/sectionOfLine/45064b6cdd,1.2314E1,SEHova,Hova,SELyd,Lyrestad
+http://data.europa.eu/949/sectionOfLine/452a40132d,1.026E0,SEKe,Karlberg,SENst,Stockholms norra
+http://data.europa.eu/949/sectionOfLine/454f8fece8,1.0685E1,SEGvc,Gällivare central,SEStk,Sikträsk
+http://data.europa.eu/949/sectionOfLine/45751d5cda,1.8283E1,SELkm,Lökom,SEStå,Sollefteå
+http://data.europa.eu/949/sectionOfLine/4675117758,1.849E0,SEHuv,Huvudsta,SESub,Sundbyberg
+http://data.europa.eu/949/sectionOfLine/4689f5a553,8.169E0,SELkn,Lindekullen,SEBx,Boxholm
+http://data.europa.eu/949/sectionOfLine/46b355c67f,2.105E0,SEAlh,Alvhem,SELöö,Lödöse
+http://data.europa.eu/949/sectionOfLine/46cde2c4a1,5.981E0,SETy,Tyringe,SEVto,Västra Torup
+http://data.europa.eu/949/sectionOfLine/47359d84bd,4.598E0,SEAlä,Almnäs,SENkv,Nykvarn
+http://data.europa.eu/949/sectionOfLine/474c411ed5,1.0382E1,SETlg,Tällberg,SERv,Rättvik
+http://data.europa.eu/949/sectionOfLine/4767235deb,6.04E0,SEKn,Knivsta,SEEby,Ekeby
+http://data.europa.eu/949/sectionOfLine/482f17e7b7,9.114E0,SEJps,Järpås,SEHåp,Håkantorp
+http://data.europa.eu/949/sectionOfLine/482f3122a1,4.687E0,SEFok,Folkesta,SESnl,Skanlog
+http://data.europa.eu/949/sectionOfLine/48393019ae,1.0623E1,SEGe,Gottne,SEBjö,Björnsjö
+http://data.europa.eu/949/sectionOfLine/485817727f,1.237E1,SESs,Stenstorp,SEFn,Falköpings norra
+http://data.europa.eu/949/sectionOfLine/48970b98cf,1.2081E1,SEBjb,Björneborg,SEKhn,Kristinehamn
+http://data.europa.eu/949/sectionOfLine/48ffdb02a7,3.2655E1,SELy,Lycksele,SEKat,Kattisavan
+http://data.europa.eu/949/sectionOfLine/49060f9202,1.1911E1,SELub,Lundby,SETtu,Tortuna
+http://data.europa.eu/949/sectionOfLine/49517b12a2,8.386E0,SEGib,Grillby,SEEp,Enköping
+http://data.europa.eu/949/sectionOfLine/498e0f0e47,7.894E0,SEVdb,Värmlands Bro,SEByä,Byälven
+http://data.europa.eu/949/sectionOfLine/49d2938072,8.242E0,SEHsr,Hasslerör,SEMst,Mariestad
+http://data.europa.eu/949/sectionOfLine/4b05ba4eb8,2.326E0,SECst,Stockholms central,SESst,Stockholms södra
+http://data.europa.eu/949/sectionOfLine/4b226fa1ff,1.4123E1,SEDgö,Daglösen,SEGdl,Geijersdal
+http://data.europa.eu/949/sectionOfLine/4b260dec0d,8.31E0,SESkr,Skåre,SEKud,Klingerud
+http://data.europa.eu/949/sectionOfLine/4b46e64568,4.542E0,SEHlf,Hällefors,SEGhyn,Grythyttans norra
+http://data.europa.eu/949/sectionOfLine/4c5af1dbfc,4.276E0,SEKrd,Kållered,SELdo,Lindome
+http://data.europa.eu/949/sectionOfLine/4c6a77c19f,1.0372E1,SEVgå,Vårgårda,SEAgg,Algutsgården
+http://data.europa.eu/949/sectionOfLine/4cae747f5f,4.275E0,SEÖda,Ödåkra,SEMia,Maria
+http://data.europa.eu/949/sectionOfLine/4ce92fca04,1.2789E1,SESkb,Skinnskatteberg,SEKrn,Krampen
+http://data.europa.eu/949/sectionOfLine/4d08d166a0,9.877E0,SEVeas,Velanda södra,SEVpm,Varpemossen
+http://data.europa.eu/949/sectionOfLine/4d1b08f967,1.0858E1,SEEra,Eneryda,SEDiö,Diö norra
+http://data.europa.eu/949/sectionOfLine/4d5ce118a0,4.763E0,SENh,Norsholm,SEGi,Gistad
+http://data.europa.eu/949/sectionOfLine/4db9ea3e33,2.416E0,SEÖk,Örnsköldsviks central,SEÖkn,Örnsköldsvik norra
+http://data.europa.eu/949/sectionOfLine/4dbd640742,2.2115E1,SELvd,Lövliden,SEVjm,Vojmån
+http://data.europa.eu/949/sectionOfLine/4e072e4279,7.029E0,SEAp,Aspeå,SEHoå,Holmån
+http://data.europa.eu/949/sectionOfLine/4e21098f81,2.239E0,SEBorn,Born,SEOrs,Orsa
+http://data.europa.eu/949/sectionOfLine/4e6c1d8c8f,9.444E0,SELin,Linaälv,SEHåk,Håmojåkk
+http://data.europa.eu/949/sectionOfLine/4eef4a7324,8.394E0,SEAnö,Anundsjö,SEMsl,Mellansel
+http://data.europa.eu/949/sectionOfLine/4f413f8244,1.2484E1,SEDöe,Drömme,SEBja,Bjästa
+http://data.europa.eu/949/sectionOfLine/4faafded81,3.968E0,SETs,Tungelsta,SEVhe,Västerhaninge
+http://data.europa.eu/949/sectionOfLine/4fbadac9fa,7.659E0,SESvö,Skytts Vemmerlöv,SETrg,Trelleborg
+http://data.europa.eu/949/sectionOfLine/4fc00fe2a0,1.5339E1,SETli,Tomelilla,SEGss,Gärsnäs
+http://data.europa.eu/949/sectionOfLine/4fceb00510,1.922E0,SESol,Sollentuna,SEHgv,Häggvik
+http://data.europa.eu/949/sectionOfLine/4febd9e39c,6.776E0,SEÖg,Östra Grevie,SESvö,Skytts Vemmerlöv
+http://data.europa.eu/949/sectionOfLine/5018fa086b,1.178E0,SEKö,Karlstads östra,SEKsc,Karlstads central
+http://data.europa.eu/949/sectionOfLine/5041acd6e9,9.602E0,SEMs,Mosås,SEÖr,Örebro central
+http://data.europa.eu/949/sectionOfLine/507b95d048,9.864E0,SEGms,Grums,SESgm,Segmon
+http://data.europa.eu/949/sectionOfLine/50a48dec12,8.692E0,SEVöv,Vinslöv,SEÖnd,Önnestad
+http://data.europa.eu/949/sectionOfLine/50baa691e3,3.071E0,SEEa,Eldsberga,SEGnd,Genevad
+http://data.europa.eu/949/sectionOfLine/50bdaf143c,9.255E0,SESg,Stehag,SEE,Eslöv
+http://data.europa.eu/949/sectionOfLine/50f700f802,6.016E0,SEApd,Aplared,SEHil,Hillared
+http://data.europa.eu/949/sectionOfLine/519558b20d,4.575E0,SEHie,Hyllie,SEStp,Svågertorp
+http://data.europa.eu/949/sectionOfLine/51b9577b33,2.986E0,SEErk,Erikstad,SESkbl,Skälebol
+http://data.europa.eu/949/sectionOfLine/51bfaf6aee,8.009E0,SEGdö,Gårdsjö,SEÄl,Älgarås
+http://data.europa.eu/949/sectionOfLine/51f63d361b,3.2121E1,SEHkö,Hökön,SEOf,Olofström
+http://data.europa.eu/949/sectionOfLine/52389cdf94,2.185E0,SELsp,Lycksele industrispår,SELy,Lycksele
+http://data.europa.eu/949/sectionOfLine/52aee42a2a,5.351E0,SER,Rotebro,SEUpv,Upplands Väsby
+http://data.europa.eu/949/sectionOfLine/52c9c60e84,3.905E0,SESkby,Skavstaby,SERs,Rosersberg
+http://data.europa.eu/949/sectionOfLine/52f36d3409,1.4995E1,SERud,Ruda,SEBg,Berga
+http://data.europa.eu/949/sectionOfLine/52f543b97f,8.665E0,SEGrö,Grötingen,SENy,Nyhem
+http://data.europa.eu/949/sectionOfLine/534403f8ba,6.034E0,SEHbä,Högbränna,SEHsö,Hörnsjö
+http://data.europa.eu/949/sectionOfLine/538ca86bfe,4.607E0,SEGan,Gantofta,SEVåk,Vallåkra
+http://data.europa.eu/949/sectionOfLine/53a8850336,7.114E0,SEAal,Annedal,SEHlp,Hasslarp
+http://data.europa.eu/949/sectionOfLine/53a932bca7,8.35E0,SEÄy,Älvsbyn,SELrg,Laduberg
+http://data.europa.eu/949/sectionOfLine/53ae579f75,6.655E0,SEMö,Mölnbo,SEGn,Gnesta
+http://data.europa.eu/949/sectionOfLine/53c32e17a7,8.903E0,SEÄng,Äng,SEN,Nässjö central
+http://data.europa.eu/949/sectionOfLine/53c67d8697,7.701E0,SEBva,Barva,SEKju,Kjula
+http://data.europa.eu/949/sectionOfLine/541216685c,8.766E0,SEMud,Mosselund,SEHm,Hässleholm
+http://data.europa.eu/949/sectionOfLine/5428169ad5,1.2466E1,SERu,Ragunda,SEBsg,Bispgården
+http://data.europa.eu/949/sectionOfLine/54986bf954,5.387E0,SEOrn,Ornäs,SEDmn,Domnarvet
+http://data.europa.eu/949/sectionOfLine/5530777b40,1.0508E1,SEVso,Virsbo,SEÄbg,Ängelsberg
+http://data.europa.eu/949/sectionOfLine/55370b9b5b,4.543E0,SEKoä,Korsnäs,SEFln,Falun central
+http://data.europa.eu/949/sectionOfLine/5575c5b673,3.8745E1,SEÖhlg,Överhogdals grusgrop,SERjn,Röjan
+http://data.europa.eu/949/sectionOfLine/55845ccf48,1.4242E1,SEÄ,Ängelholm,SEÅp,Åstorp
+http://data.europa.eu/949/sectionOfLine/55862a2695,1.0488E1,SEAvky,Avesta Krylbo,SEHma,Hökmora
+http://data.europa.eu/949/sectionOfLine/558ca03d7d,6.642E0,SEKbä,Kolbäck,SEMorp,Munktorp
+http://data.europa.eu/949/sectionOfLine/55d76611cf,7.423E0,SELuä,Lubboträsk,SEÅst,Åsträsk
+http://data.europa.eu/949/sectionOfLine/55dfb17393,1.0087E1,SEEk,Eksjö,SEHul,Hult
+http://data.europa.eu/949/sectionOfLine/55e3292eba,1.542E0,SEGli,Göteborg Lindholmen,SEPöb,Pölsebo
+http://data.europa.eu/949/sectionOfLine/560b40ffd7,5.683E0,SEKsö,Karsjö,SELö,Lörstrand
+http://data.europa.eu/949/sectionOfLine/56394c1182,1.8056E1,SEDrt,Dals Rostock,SEBäf,Bäckefors
+http://data.europa.eu/949/sectionOfLine/5642eaf3b6,7.132E0,SEBx,Boxholm,SESmn,Sommen
+http://data.europa.eu/949/sectionOfLine/564739a0d4,5.38E0,SERuk,Rundvik,SENog,Nordmaling
+http://data.europa.eu/949/sectionOfLine/568fb1a69c,1.012E1,SESae,Sandared,SEBsc,Borås central
+http://data.europa.eu/949/sectionOfLine/5698a05dcc,1.1624E1,SELkä,Lakaträsk,SENb,Näsberg
+http://data.europa.eu/949/sectionOfLine/56b45ad044,8.466E0,SENsö,Nedansjö,SEVm,Vattjom
+http://data.europa.eu/949/sectionOfLine/56cb20526c,1.0104E1,SETnu,Tanum,SEKgs,Kragenäs
+http://data.europa.eu/949/sectionOfLine/56d400cd58,1.548E0,SEÄsg,Älvsjö godsbangård,SEÄs,Älvsjö
+http://data.europa.eu/949/sectionOfLine/56d77ad072,6.918E0,SESba,Spannarboda,SESlg,Sällinge
+http://data.europa.eu/949/sectionOfLine/571e8b309f,1.1291E1,SESt,Säter,SEGtf,Gustafs
+http://data.europa.eu/949/sectionOfLine/57347c06d3,1.0779E1,SEBsg,Bispgården,SEFgö,Fångsjöbacken
+http://data.europa.eu/949/sectionOfLine/573ade13eb,4.798E0,SEVäv,Välevattnet,SEFa,Finnerödja
+http://data.europa.eu/949/sectionOfLine/5743f7e585,2.0757E1,SEBsä,Bjärka-Säby,SERf,Rimforsa
+http://data.europa.eu/949/sectionOfLine/574c6d2d14,8.956E0,SERyr,Ryr,SEÖx,Öxnered
+http://data.europa.eu/949/sectionOfLine/5764ec2d5a,3.057E0,SEDg,Degerfors,SESrt,Strömtorp
+http://data.europa.eu/949/sectionOfLine/5790222f7b,1.819E0,SESöd,Södertälje hamn,SESöu,Södertälje syd undre
+http://data.europa.eu/949/sectionOfLine/57c8ad3612,2.1217E1,SEDma,Dannemora,SEGmo,Gimo
+http://data.europa.eu/949/sectionOfLine/5819fac514,5.472E0,SEÖä,Öreälv,SEHbä,Högbränna
+http://data.europa.eu/949/sectionOfLine/581bbf5ef5,6.428E0,SEDbn,Degerbäcken,SEHt,Hednoret
+http://data.europa.eu/949/sectionOfLine/589440feea,6.729E0,SESke,Skee,SESmd,Strömstad
+http://data.europa.eu/949/sectionOfLine/58b91e4f85,7.931E0,SESle,Slätte,SET,Töreboda
+http://data.europa.eu/949/sectionOfLine/58ca71c0fa,9.33E0,SEFal,Falerum,SENl,Nelhammar
+http://data.europa.eu/949/sectionOfLine/59136033aa,1.0384E1,SEFv,Frövi,SEVdv,Vedevåg
+http://data.europa.eu/949/sectionOfLine/59176b5035,1.084E1,SEThm,Träskholm,SEMhn,Myrheden
+http://data.europa.eu/949/sectionOfLine/5918c246c6,3.2193E1,SEFfs,Finnforsfallet,SESkl,Skellefteå
+http://data.europa.eu/949/sectionOfLine/593afe0017,1.8587E1,SEMåp,Månsarp,SEVgd,Vaggeryd
+http://data.europa.eu/949/sectionOfLine/596e7e8a1d,5.988E0,SEMog,Mo grindar,SEDöl,Döljebro
+http://data.europa.eu/949/sectionOfLine/599860fff0,8.732E0,SEGäg,Gräsberg,SELa,Ludvika
+http://data.europa.eu/949/sectionOfLine/599afcfc27,8.996E0,SEGt,Grimstorp,SEUtp,Ulvstorp
+http://data.europa.eu/949/sectionOfLine/59b2ae0f3c,7.608E0,SEBä,Bräcke,SEBön,Bodsjön
+http://data.europa.eu/949/sectionOfLine/59d8e52749,1.349E0,SESödy,Söderby,SEGau,Garnudden
+http://data.europa.eu/949/sectionOfLine/5a09fa7701,1.0103E1,SEKju,Kjula,SEEt,Eskilstuna central
+http://data.europa.eu/949/sectionOfLine/5af6918687,9.688E0,SENtv,Nattavaara,SEKlv,Kilvo
+http://data.europa.eu/949/sectionOfLine/5c093f79e5,5.825E0,SETeo,Torebo,SEFabg,Falkenbergs godsstation
+http://data.europa.eu/949/sectionOfLine/5c297a8133,1.8028E1,SEMfj,Mockfjärd,SEBöo,Björbo
+http://data.europa.eu/949/sectionOfLine/5c3bf5b287,1.1754E1,SEHåk,Håmojåkk,SEHar,Harrå
+http://data.europa.eu/949/sectionOfLine/5c82d21202,1.1192E1,SEKls,Kilafors,SEMb,Mobodarne
+http://data.europa.eu/949/sectionOfLine/5d0ca4f413,6.386E0,SEKms,Kimstad,SESbl,Skärblacka
+http://data.europa.eu/949/sectionOfLine/5d4738bc10,1.129E1,SEKöa,Könsa,SESbe,Saluböle
+http://data.europa.eu/949/sectionOfLine/5dcc6cb495,3.1801E1,SEMtm,Maitum,SEJk,Jokkmokk
+http://data.europa.eu/949/sectionOfLine/5dd0d85338,7.557E0,SEDgn,Dalgränsen,SEHä,Hästbo
+http://data.europa.eu/949/sectionOfLine/5de5c46a36,2.0955E1,SEHbr,Holsbybrunn,SEKvf,Kvillsfors
+http://data.europa.eu/949/sectionOfLine/5e1c800423,1.0297E1,SEEa,Eldsberga,SELaov,Laholm västra
+http://data.europa.eu/949/sectionOfLine/5e252b8a38,1.0384E1,SEMe,Marmaverken,SEShv,Söderhamns västra
+http://data.europa.eu/949/sectionOfLine/5e25eb4486,1.0536E1,SEHö,Höör,SESg,Stehag
+http://data.europa.eu/949/sectionOfLine/5e62f92e40,9.177E0,SETip,Tierp,SEOs,Orrskog
+http://data.europa.eu/949/sectionOfLine/5ed799e70a,3.142E0,SENks,Nyköping södra,SENk,Nyköpings central
+http://data.europa.eu/949/sectionOfLine/5f4257bcc2,3.747E0,SEStr,Storlien,EU00236,Storlien gränsen
+http://data.europa.eu/949/sectionOfLine/5fbb6ce1ae,1.0139E1,SEMt,Mantorp,SEMy,Mjölby
+http://data.europa.eu/949/sectionOfLine/5fc4c8bebb,9.563E0,SEAk,Abisko östra,SEBln,Björkliden
+http://data.europa.eu/949/sectionOfLine/5fdb07e754,9.595E0,SEAr,Arvika,SEOt,Ottebol
+http://data.europa.eu/949/sectionOfLine/605a6e3a40,3.886E0,SESmo,Strömsbro,SEHly,Hilleby
+http://data.europa.eu/949/sectionOfLine/606d55af75,7.157E0,SENb,Näsberg,SETet,Tolikberget
+http://data.europa.eu/949/sectionOfLine/609748a42c,3.871E0,SEVma,Vilhelmina,SEVmat,Vilhelmina timmer
+http://data.europa.eu/949/sectionOfLine/60cfdd5ff7,7.118E0,SEHäd,Härad,SEBva,Barva
+http://data.europa.eu/949/sectionOfLine/612893db83,3.61E0,SEHdr,Halmstads rangerbangård,SEKst,Kistinge
+http://data.europa.eu/949/sectionOfLine/61c3f3f6f1,8.862E0,SETså,Torsåker,SESv,Storvik
+http://data.europa.eu/949/sectionOfLine/61e39a3aa7,2.1672E1,SERv,Rättvik,SEGså,Garsås
+http://data.europa.eu/949/sectionOfLine/61f02d5b99,7.023E0,SEVto,Västra Torup,SEPt,Perstorp
+http://data.europa.eu/949/sectionOfLine/61f3c486ad,6.952E0,SEHbgb,Helsingborgs godsbangård,SEGan,Gantofta
+http://data.europa.eu/949/sectionOfLine/6201e0c580,8.773E0,SED,Degerön,SEÖna,Önaskogen
+http://data.europa.eu/949/sectionOfLine/627964fbb6,1.1877E1,SELju,Ljung,SEBoa,Borgstena
+http://data.europa.eu/949/sectionOfLine/629a900149,2.797E0,SEÄtk,Ättekulla,SEHbgb,Helsingborgs godsbangård
+http://data.europa.eu/949/sectionOfLine/62a79be575,2.682E0,SEAl,Arlöv,SEMgb,Malmö godsbangård
+http://data.europa.eu/949/sectionOfLine/62e38db915,2.967E0,SEGnp,Gnarp,SEGry,Gryttje
+http://data.europa.eu/949/sectionOfLine/630486601a,1.1252E1,SEKm,Kilsmo,SEPå,Pålsboda
+http://data.europa.eu/949/sectionOfLine/634963b598,8.733E0,SEFgl,Fågelsta,SESkn,Skänninge
+http://data.europa.eu/949/sectionOfLine/63811824ce,1.4439E1,SEBtå,Betåsen,SETsg,Tågsjöberg
+http://data.europa.eu/949/sectionOfLine/639480848e,5.961E0,SEÖ,Örtofta,SEThl,Tornhill
+http://data.europa.eu/949/sectionOfLine/63ad1cdb21,2.2168E1,SEStl,Ställdalen,SEKeb,Kejsarbäcken
+http://data.europa.eu/949/sectionOfLine/63b1608078,5.24E-1,SEKe,Karlberg,SETm,Tomteboda bangård
+http://data.europa.eu/949/sectionOfLine/646682d11f,6.944E0,SEOpe,Ope,SEÖs,Östersunds central
+http://data.europa.eu/949/sectionOfLine/647a81d289,2.09E0,SESen,Stavreviken,SESårs,Söråkers södra
+http://data.europa.eu/949/sectionOfLine/64b131f8f5,7.505E0,SEVns,Vännäs,SEBtb,Brattby
+http://data.europa.eu/949/sectionOfLine/657b22b23e,6.233E0,SELnk,Lernacken,SEStp,Svågertorp
+http://data.europa.eu/949/sectionOfLine/65c58b8e84,8.77E0,SEHsy,Hussjöby,SEHän,Häggsjön
+http://data.europa.eu/949/sectionOfLine/65c8baa141,2.029E1,SEKil,Kil,SEBäb,Bäckebron
+http://data.europa.eu/949/sectionOfLine/65df1148dd,8.582E0,SESak,Sandbäck,SEMru,Mörrum
+http://data.europa.eu/949/sectionOfLine/66079597a6,1.147E0,SEHd,Halmstads central,SEHdr,Halmstads rangerbangård
+http://data.europa.eu/949/sectionOfLine/6645a5ae7c,8.001E0,SEVpm,Varpemossen,SETbn,Torbacken
+http://data.europa.eu/949/sectionOfLine/6687fa5dd1,9.254E0,SEKör,Kungsör,SEVsg,Valskog
+http://data.europa.eu/949/sectionOfLine/6690acb72c,1.9469E1,SERjn,Röjan,SEÅsal,Åsarna central
+http://data.europa.eu/949/sectionOfLine/66e7bf346c,5.634E0,SEHfa,Hemfosa,SETs,Tungelsta
+http://data.europa.eu/949/sectionOfLine/6709b5d69f,2.709E0,SEJbo,Jordbro,SEHnd,Handen
+http://data.europa.eu/949/sectionOfLine/670b2c4497,6.25E0,SEBoa,Borgstena,SEFra,Fristad
+http://data.europa.eu/949/sectionOfLine/672b7b5311,5.226E0,SEGåp,Gåvetorp,SEAv,Alvesta
+http://data.europa.eu/949/sectionOfLine/672e01565f,3.652E0,SE00124,TRV-IBAB border Storuman,SESum,Storuman
+http://data.europa.eu/949/sectionOfLine/6850f331e2,6.687E0,SELö,Lörstrand,SEJr,Järvsö
+http://data.europa.eu/949/sectionOfLine/68755f1ae2,1.9371E1,SERbä,Repbäcken,SEGnf,Gagnef
+http://data.europa.eu/949/sectionOfLine/6891cdc1ad,1.1018E1,SEHre,Horred,SEJäy,Järlövsby
+http://data.europa.eu/949/sectionOfLine/689b84796c,7.883E0,SESkv,Skebokvarn,SEFle,Flen
+http://data.europa.eu/949/sectionOfLine/68e2d8b3b6,1.139E0,SEMrai,Mora kommuns industrispår,SEMras,Morastrand
+http://data.europa.eu/949/sectionOfLine/68e3b25407,6.713E0,SECg,Charlottenberg,EU00235,Charlottenberg gränsen
+http://data.europa.eu/949/sectionOfLine/69238e5107,8.349E0,SEÖv,Östavall,SEAy,Alby
+http://data.europa.eu/949/sectionOfLine/693a7b0bea,1.9691E1,SEUf,Ulriksfors,SELöb,Lövberga
+http://data.europa.eu/949/sectionOfLine/6971766981,2.752E0,SEJbk,Jädersbruk,SEArb,Arboga
+http://data.europa.eu/949/sectionOfLine/697c489732,1.4198E1,SEFi,Fiskeby,SEKms,Kimstad
+http://data.europa.eu/949/sectionOfLine/69d38e4258,6.325E0,SEÄl,Älgarås,SESle,Slätte
+http://data.europa.eu/949/sectionOfLine/69e8099f45,1.0875E1,SESvj,Svedje,SEMöl,Mörtsal
+http://data.europa.eu/949/sectionOfLine/69eb352111,6.573E0,SEFin,Finja,SETy,Tyringe
+http://data.europa.eu/949/sectionOfLine/6a3f342a12,1.7493E1,SERb,Ronneby,SENät,Nättraby
+http://data.europa.eu/949/sectionOfLine/6a4382a3b4,7.401E0,SEKst,Kistinge,SEEa,Eldsberga
+http://data.europa.eu/949/sectionOfLine/6a484d93ca,1.2061E1,SESvå,Svartå,SEDg,Degerfors
+http://data.europa.eu/949/sectionOfLine/6acd775580,2.5617E1,SESpjb,Spjutbäcken,SESf,Storfors
+http://data.europa.eu/949/sectionOfLine/6b0122de74,6.784E0,SEGsn,Gastsjön,SEÖvö,Övsjö
+http://data.europa.eu/949/sectionOfLine/6b11b3e96a,2.29E0,SEHel,Helenelund,SESol,Sollentuna
+http://data.europa.eu/949/sectionOfLine/6b465559e2,2.413E0,SEMia,Maria,SEPö,Pålsjö
+http://data.europa.eu/949/sectionOfLine/6b47cc8754,2.1498E1,SEFgc,Fagersta central,SESre,Söderbärke
+http://data.europa.eu/949/sectionOfLine/6b84744b82,7.343E0,SEVibh,Vimmerby Hamra,SESro,Storebro
+http://data.europa.eu/949/sectionOfLine/6b943479e3,2.221E0,SERsi,Råtsi,SEKia,Kirunavaara
+http://data.europa.eu/949/sectionOfLine/6b96016330,7.92E0,SEBf,Brunflo,SEOpe,Ope
+http://data.europa.eu/949/sectionOfLine/6bb8d37c98,1.1564E1,SERö,Rödberg,SESae,Sandared
+http://data.europa.eu/949/sectionOfLine/6bc7424579,5.619E0,SEKrl,Kringlan,SEAx,Axmarby
+http://data.europa.eu/949/sectionOfLine/6bcb9849a8,1.1219E1,SEGss,Gärsnäs,SESi,Simrishamn
+http://data.europa.eu/949/sectionOfLine/6bead25902,1.2956E1,SEStk,Sikträsk,SELin,Linaälv
+http://data.europa.eu/949/sectionOfLine/6c068f5b43,9.611E0,SERbo,Röstbo,SEKls,Kilafors
+http://data.europa.eu/949/sectionOfLine/6c139be46b,6.791E0,SEVåk,Vallåkra,SETgp,Tågarp
+http://data.europa.eu/949/sectionOfLine/6c1dec906d,7.346E0,SERye,Rynge,SEVlb,Vilhelmsborg
+http://data.europa.eu/949/sectionOfLine/6c20e1cc70,8.538E0,SEHno,Hinsnoret,SEOrn,Ornäs
+http://data.europa.eu/949/sectionOfLine/6c26a5e5df,1.1807E1,SESm,Sandhem,SEMu,Mullsjö
+http://data.europa.eu/949/sectionOfLine/6c36c55b9b,3.496E0,SEStp,Svågertorp,SEFsb,Fosieby
+http://data.europa.eu/949/sectionOfLine/6c3fbe01d6,2.8273E1,SEBg,Berga,SEOh,Oskarshamn
+http://data.europa.eu/949/sectionOfLine/6cbf8463e6,7.25E0,SESbi,Storblåliden,SEKlr,Koler
+http://data.europa.eu/949/sectionOfLine/6d48acf953,8.346E0,SEArb,Arboga,SEVsg,Valskog
+http://data.europa.eu/949/sectionOfLine/6daf944fc7,6.203E0,SEAjr,Arvidsjaur,SENkr,Norra Kikkejaur
+http://data.europa.eu/949/sectionOfLine/6db1f35b2d,8.316E0,SEMy,Mjölby,SELkn,Lindekullen
+http://data.europa.eu/949/sectionOfLine/6dbef790cb,1.1109E1,SEDiö,Diö norra,SEÄh,Älmhult
+http://data.europa.eu/949/sectionOfLine/6dcbc01807,7.26E0,SEHdm,Hedemora,SEVhy,Vikmanshyttan
+http://data.europa.eu/949/sectionOfLine/6e72757b41,1.8112E1,SEVdi,Veddige,SEVbgb,Varbergs godsbangård
+http://data.europa.eu/949/sectionOfLine/6e8228c7eb,5.129E0,SELsd,Leksand,SELea,Leksboda
+http://data.europa.eu/949/sectionOfLine/6e996595bc,9.203E0,SEEp,Enköping,SELub,Lundby
+http://data.europa.eu/949/sectionOfLine/6e99c4e899,1.0817E1,SENrt,Nuortikon,SERps,Ripats
+http://data.europa.eu/949/sectionOfLine/6eaaa4fb23,9.937E0,SERsö,Ramsjö,SENg,Norrhög
+http://data.europa.eu/949/sectionOfLine/6eb1ae7e70,7.295E0,SEFgö,Fångsjöbacken,SEGa,Graninge
+http://data.europa.eu/949/sectionOfLine/6ecfff7ab4,6.132E0,SESlj,Selsjön,SEBaö,Backsjön
+http://data.europa.eu/949/sectionOfLine/6f0819c925,1.938E0,SEÅggb,Ånge godsbangård,SEÅgy,Ångebyn
+http://data.europa.eu/949/sectionOfLine/6f234727bd,9.348E0,SEFt,Fränsta,SETo,Torpshammar
+http://data.europa.eu/949/sectionOfLine/6f8ab17d32,8.59E0,SETtu,Tortuna,SEVån,Västerås norra
+http://data.europa.eu/949/sectionOfLine/6fbd0a300d,1.901E0,SEKas,Kalmar södra,SEKac,Kalmar central
+http://data.europa.eu/949/sectionOfLine/6fc5cbe3ab,1.335E1,SEHmö,Holmsjö,SESpj,Spjutsbygd
+http://data.europa.eu/949/sectionOfLine/70280b7ceb,7.455E0,SEFdf,Frändefors,SEBjh,Bjurhem
+http://data.europa.eu/949/sectionOfLine/70856e17e9,1.4509E1,SEBe,Backe,SERos,Rossön
+http://data.europa.eu/949/sectionOfLine/70891065ac,1.0031E1,SEKaa,Koijuvaara,SEGvc,Gällivare central
+http://data.europa.eu/949/sectionOfLine/710bf722c9,1.3979E1,SESpj,Spjutsbygd,SEGua,Gullberna
+http://data.europa.eu/949/sectionOfLine/712ad450b3,5.203E0,SEKhä,Kallhäll,SEKän,Kungsängen
+http://data.europa.eu/949/sectionOfLine/7137f295c4,1.066E1,SELab,Lappberg,SEGy,Gäddmyr
+http://data.europa.eu/949/sectionOfLine/717e5a6b12,1.3076E1,SEEns,Enafors,SEStr,Storlien
+http://data.europa.eu/949/sectionOfLine/71baedaec5,1.1037E1,SEHgö,Högsjö,SEKm,Kilsmo
+http://data.europa.eu/949/sectionOfLine/71daa53afa,8.236E0,SEFln,Falun central,SEHno,Hinsnoret
+http://data.europa.eu/949/sectionOfLine/7226aef13f,5.693E0,SEVt,Vretstorp,SELln,Linddalen
+http://data.europa.eu/949/sectionOfLine/72be83d8ee,1.091E1,SEYb,Ytterby,SEKde,Kode
+http://data.europa.eu/949/sectionOfLine/735b92d9ff,6.151E0,SEBom,Bomansberget,SEGä,Gävle central
+http://data.europa.eu/949/sectionOfLine/73630d50f2,3.9556E1,SES,Sveg,SEYl,Ytterhogdal
+http://data.europa.eu/949/sectionOfLine/73a0e9a6cc,9.154E0,SELj,Ljungskile,SEGhd,Grohed
+http://data.europa.eu/949/sectionOfLine/73e761f660,1.0396E1,SEKv,Krokvik,SERut,Rautas
+http://data.europa.eu/949/sectionOfLine/74064b8962,4.879E0,SEMör,Mörarp,SEPåa,Påarp
+http://data.europa.eu/949/sectionOfLine/7422a0d114,1.0106E1,SETun,Tunneby,SEO,Osby
+http://data.europa.eu/949/sectionOfLine/745e077ee7,1.1837E1,SEMk,Murjek,SEPc,Polcirkeln
+http://data.europa.eu/949/sectionOfLine/753ebb3bcc,1.931E0,SEMgb,Malmö godsbangård,SEÖvn,Östervärn
+http://data.europa.eu/949/sectionOfLine/75cf5db66d,1.0597E1,SEBål,Bålsta,SEEko,Ekolsund
+http://data.europa.eu/949/sectionOfLine/75dd7d24e6,4.1904E1,SENkr,Norra Kikkejaur,SEMos,Moskosel
+http://data.europa.eu/949/sectionOfLine/7616f1a21f,9.244E0,SEJår,Jönåker,SEÅba,Ålberga
+http://data.europa.eu/949/sectionOfLine/7656e8687d,6.67E0,SEGru,Grundbro,SEMby,Malmby
+http://data.europa.eu/949/sectionOfLine/7665c2612d,1.3096E1,SEVrö,Värö,SEVbgb,Varbergs godsbangård
+http://data.europa.eu/949/sectionOfLine/766f3e6148,1.874E0,SEÖte,Östertälje,SESöd,Södertälje hamn
+http://data.europa.eu/949/sectionOfLine/768cb3780e,1.1265E1,SEVo,Vansbro,SERåg,Rågsveden
+http://data.europa.eu/949/sectionOfLine/769a25334d,1.1284E1,SEMst,Mariestad,SELnå,Lugnås
+http://data.europa.eu/949/sectionOfLine/76b51776a0,1.3047E1,SESårs,Söråkers södra,SEHsy,Hussjöby
+http://data.europa.eu/949/sectionOfLine/76edd9a46d,1.0464E1,SELtr,Loster,SEHnn,Hennan
+http://data.europa.eu/949/sectionOfLine/7756e5ec56,9.166E0,SELnv,Långvattnet,SEThö,Trehörningsjö
+http://data.europa.eu/949/sectionOfLine/7769f415c7,4.078E0,SEBjuv,Bjuv,SEMör,Mörarp
+http://data.europa.eu/949/sectionOfLine/77a9894c4c,3.027E0,SESel,Sävedalen,SEGsv,Göteborg Sävenäs
+http://data.europa.eu/949/sectionOfLine/77bbef2bc3,6.178E0,SELg,Läggesta,SEGru,Grundbro
+http://data.europa.eu/949/sectionOfLine/77eb9afe94,1.5752E1,SEÅkt,Åskott,SELit,Lit
+http://data.europa.eu/949/sectionOfLine/780cf3fd8b,7.06E0,SEGtf,Gustafs,SESau,Stora Tuna
+http://data.europa.eu/949/sectionOfLine/782e6cf6fd,1.0686E1,SENon,Norrsjön,SEÄnö,Ängersjö
+http://data.europa.eu/949/sectionOfLine/78876ab76b,1.0463E1,SEHfr,Hofors,SELsj,Långsjön
+http://data.europa.eu/949/sectionOfLine/7898355496,1.1135E1,SEHoå,Holmån,SESop,Skorped
+http://data.europa.eu/949/sectionOfLine/78c63c5576,9.971E0,SEHge,Hagge,SELa,Ludvika
+http://data.europa.eu/949/sectionOfLine/78ce06540c,9.281E0,SEFa,Finnerödja,SEGdö,Gårdsjö
+http://data.europa.eu/949/sectionOfLine/78d63aa8b3,7.58E0,SEVäy,Västeraspby,SESlm,Solum
+http://data.europa.eu/949/sectionOfLine/78d6ba5f29,8.708E0,SEOs,Orrskog,SEMrm,Marma
+http://data.europa.eu/949/sectionOfLine/7941ebd834,1.2202E1,SEOxd,Oxelösund,SENks,Nyköping södra
+http://data.europa.eu/949/sectionOfLine/7979602c49,6.155E0,SEFsm,Forsmo,SESlj,Selsjön
+http://data.europa.eu/949/sectionOfLine/799585c5a4,1.2398E1,SEN,Nässjö central,SESoe,Stolpen
+http://data.europa.eu/949/sectionOfLine/79c7e58f20,9.044E0,SEUly,Ulvshyttan,SERmh,Rämshyttan
+http://data.europa.eu/949/sectionOfLine/7a1219092a,4.435E0,SEMsl,Mellansel,SEGe,Gottne
+http://data.europa.eu/949/sectionOfLine/7a2a6fb17c,7.179E0,SEHpbg,Hallsbergs personbangård,SEKla,Kumla
+http://data.europa.eu/949/sectionOfLine/7a4522efdd,2.112E0,SEBra,Brista,SEMr,Märsta
+http://data.europa.eu/949/sectionOfLine/7a789aecc5,1.2548E1,SETdj,Trödje,SEHfj,Hamrångefjärden
+http://data.europa.eu/949/sectionOfLine/7aa3d0badf,1.1097E1,SETh,Tenhult,SEFm,Forserum
+http://data.europa.eu/949/sectionOfLine/7ae49a1066,4.789E0,SEBgv,Bälgviken,SEHål,Hållsta
+http://data.europa.eu/949/sectionOfLine/7b32276edd,1.2968E1,SEBsä,Bjärka-Säby,SEVsö,Viresjö
+http://data.europa.eu/949/sectionOfLine/7b4693d04c,2.734E0,SEÅk,Åkarp,SEBlv,Burlöv
+http://data.europa.eu/949/sectionOfLine/7b5f3c910f,1.0072E1,SEMyra,Myra,SEBoda,Boda
+http://data.europa.eu/949/sectionOfLine/7b9d729e55,2.706E0,SEOr,Olskroken,SEGro,Gubbero
+http://data.europa.eu/949/sectionOfLine/7bfb44cb9d,1.2989E1,SEVhd,Vagnhärad,SELre,Lästringe
+http://data.europa.eu/949/sectionOfLine/7c2f3dd326,6.843E0,SESp,Sparreholm,SESkv,Skebokvarn
+http://data.europa.eu/949/sectionOfLine/7c2f66068e,4.796E0,SEVg,Vänersborg central,SEVag,Vargön
+http://data.europa.eu/949/sectionOfLine/7c531803df,2.077E0,SECst,Stockholms central,SEKe,Karlberg
+http://data.europa.eu/949/sectionOfLine/7c96f0814f,6.636E0,SEEby,Ekeby,SESäy,Säby
+http://data.europa.eu/949/sectionOfLine/7cc02fbaee,2.84E1,SEFsm,Forsmo,SEÅd,Ådalsliden
+http://data.europa.eu/949/sectionOfLine/7cdb5c0d40,9.27E0,SEGnf,Gagnef,SEIn,Insjön
+http://data.europa.eu/949/sectionOfLine/7cdc28ab8e,4.63E0,SEMaj,Maj,SENjb,Njurundabommen
+http://data.europa.eu/949/sectionOfLine/7dabcdbc94,1.119E0,SEMrc,Mora central,SEMras,Morastrand
+http://data.europa.eu/949/sectionOfLine/7decc4b7b6,8.67E-1,SEMrc,Mora central,SE00120,TRV-IBAB border Mora
+http://data.europa.eu/949/sectionOfLine/7e04e2bd99,4.837E0,SEEi,Erikslund,SECas,Callans såg
+http://data.europa.eu/949/sectionOfLine/7e18762d21,7.219E0,SERps,Ripats,SEHrt,Harrträsk
+http://data.europa.eu/949/sectionOfLine/7e4899d7dc,1.207E0,SESel,Sävedalen,SESär,Sävenäs rangerbangård
+http://data.europa.eu/949/sectionOfLine/7e5e0e3977,4.673E0,SELmn,Långviksmon,SELnv,Långvattnet
+http://data.europa.eu/949/sectionOfLine/7f9ab7403c,1.0149E1,SESur,Skutskär,SEBom,Bomansberget
+http://data.europa.eu/949/sectionOfLine/7fca4b11b5,1.3208E1,SEJpn,Järpen,SEUn,Undersåker
+http://data.europa.eu/949/sectionOfLine/7fef0b5905,1.0836E1,SESgm,Segmon,SEVdb,Värmlands Bro
+http://data.europa.eu/949/sectionOfLine/7ff4d37d8f,1.9953E1,SELkö,Landskrona Östra,SEKg,Kävlinge
+http://data.europa.eu/949/sectionOfLine/8073a21f69,9.374E0,SEMot,Motala central,SEFgl,Fågelsta
+http://data.europa.eu/949/sectionOfLine/8074e17cba,4.7484E1,SEJk,Jokkmokk,SEPj,Porjus
+http://data.europa.eu/949/sectionOfLine/808f16c168,5.763E0,SESrp,Skurup,SERdg,Rydsgård
+http://data.europa.eu/949/sectionOfLine/80968aa845,9.091E0,SEDt,Dingtuna,SEKbä,Kolbäck
+http://data.europa.eu/949/sectionOfLine/809a3f155a,7.829E0,SENka,Nykroppa,SEDgö,Daglösen
+http://data.europa.eu/949/sectionOfLine/80c5da133e,4.074E0,SEKvä,Karlstad Välsviken,SEKö,Karlstads östra
+http://data.europa.eu/949/sectionOfLine/80d73f3460,9.363E0,SERsn,Rensjön,SEBfs,Bergfors
+http://data.europa.eu/949/sectionOfLine/80de8fea99,1.0637E1,SEBån,Båstad norra,SEFör,Förslöv
+http://data.europa.eu/949/sectionOfLine/80fda9f74d,3.7346E1,SEÄlo,Älvho,SEFeö,Fågelsjö
+http://data.europa.eu/949/sectionOfLine/8113becf2d,5.248E0,SEAra,Arnäsvall,SEHög,Högbysjön
+http://data.europa.eu/949/sectionOfLine/813b09d4c5,1.3394E1,SEBst,Bastuträsk,SEKrb,Karsbäcken
+http://data.europa.eu/949/sectionOfLine/81712dfb1d,1.7746E1,SEMfn,Munkflohögen,SEJs,Jämtlands Sikås
+http://data.europa.eu/949/sectionOfLine/81c3a5b1ae,6.575E0,SESth,Stora Höga,SESnu,Stenungsund
+http://data.europa.eu/949/sectionOfLine/81fb0ca851,1.7349E1,SEHto,Hillerstorp,SEVäc,Värnamo central
+http://data.europa.eu/949/sectionOfLine/8242c5abdf,3.754E0,SEAgb,Agnesberg,SEGbm,Göteborg Marieholm
+http://data.europa.eu/949/sectionOfLine/82cba63346,7.615E0,SEHä,Hästbo,SETså,Torsåker
+http://data.europa.eu/949/sectionOfLine/82d922a3c5,2.411E0,SESci,Stockholm City,SESst,Stockholms södra
+http://data.europa.eu/949/sectionOfLine/82ea4ca51a,1.8266E1,SEBäf,Bäckefors,SEEd,Ed
+http://data.europa.eu/949/sectionOfLine/83158c4117,3.697E0,SEMyn,Myrbacken,SEKn,Knivsta
+http://data.europa.eu/949/sectionOfLine/83f71bcb5a,6.907E0,SEVän,Vännäs norra,SETvb,Tväråbäck
+http://data.europa.eu/949/sectionOfLine/840ae2f365,2.658E0,SEVäc,Värnamo central,SERöp,Rörstorp
+http://data.europa.eu/949/sectionOfLine/845cf38fad,2.4309E1,SEGal,Gamleby,SEVk,Västervik
+http://data.europa.eu/949/sectionOfLine/84ccabb3d1,3.498E0,SEMby,Malmby,SESgs,Strängnäs
+http://data.europa.eu/949/sectionOfLine/84cfb05ef1,1.3817E1,SEÅg,Ånge,SEEi,Erikslund
+http://data.europa.eu/949/sectionOfLine/8502c62392,1.3104E1,SEUn,Undersåker,SEÅre,Åre
+http://data.europa.eu/949/sectionOfLine/857d150e5a,7.308E0,SENvl,Norra Valbo,SEFb,Forsbacka
+http://data.europa.eu/949/sectionOfLine/859330fda3,7.348E0,SEGp,Gripenberg,SEFrd,Frinnaryd
+http://data.europa.eu/949/sectionOfLine/85e66a234a,3.401E0,SEUpv,Upplands Väsby,SESkby,Skavstaby
+http://data.europa.eu/949/sectionOfLine/86205c68a8,6.315E0,SEHm,Hässleholm,SEAtp,Attarp
+http://data.europa.eu/949/sectionOfLine/86379c43ed,9.526E0,SEHka,Huskvarna,SETh,Tenhult
+http://data.europa.eu/949/sectionOfLine/86fe4e71d7,1.27E0,SECr,Kristianstads central,SECrgb,Kristianstad GBG
+http://data.europa.eu/949/sectionOfLine/87302c3182,2.036E0,SEKmb,Kiruna malmbangård,SEPea,Peuravaara
+http://data.europa.eu/949/sectionOfLine/87cc46dd83,8.906E0,SESmå,Simeå,SEKsö,Karsjö
+http://data.europa.eu/949/sectionOfLine/882ede1083,8.892E0,SEÅst,Åsträsk,SEKaä,Kattisträsk
+http://data.europa.eu/949/sectionOfLine/8836eac781,8.276E0,SEFle,Flen,SESde,Sköldinge
+http://data.europa.eu/949/sectionOfLine/884ef552ea,6.93E-1,SEHvr,Håverud,SERån,Råsjön
+http://data.europa.eu/949/sectionOfLine/8864b45bb8,1.581E0,SELyg,Lyckselesågen,SELsp,Lycksele industrispår
+http://data.europa.eu/949/sectionOfLine/88ee649b6b,2.0306E1,SEFkr,Fåker,SE00121,TRV-IBAB border Brunflo
+http://data.europa.eu/949/sectionOfLine/890571dc45,1.313E1,SEBna,Brunna,SEJla,Järlåsa
+http://data.europa.eu/949/sectionOfLine/891f2a6fd8,9.6E0,SEEtk,Ekträsk,SELuä,Lubboträsk
+http://data.europa.eu/949/sectionOfLine/895277103b,1.3746E1,SETre,Trekanten,SEKas,Kalmar södra
+http://data.europa.eu/949/sectionOfLine/897aa1bfd8,5.706E0,SEHåp,Håkantorp,SEVaa,Vara
+http://data.europa.eu/949/sectionOfLine/899de53cba,8.73E-1,SEFle,Flen,SEFsö,Flens övre
+http://data.europa.eu/949/sectionOfLine/89a8c4832c,5.547E0,SEKsu,Kvicksund,SESsh,Strömsholm
+http://data.europa.eu/949/sectionOfLine/89f31bfd9f,1.1374E1,SEBet,Bruksberget,SEKoj,Kosjärv
+http://data.europa.eu/949/sectionOfLine/89f732aceb,2.248E0,SEMc,Malmö central,SEÖvn,Östervärn
+http://data.europa.eu/949/sectionOfLine/8a18bb47bd,1.5675E1,SEBäb,Bäckebron,SERts,Rottneros
+http://data.europa.eu/949/sectionOfLine/8a7a3de509,1.0474E1,SEUna,Uppsala norra,SEBna,Brunna
+http://data.europa.eu/949/sectionOfLine/8a7d3f2cfb,1.0728E1,SEVed,Vedum,SEHrc,Herrljunga central
+http://data.europa.eu/949/sectionOfLine/8b371b3dbd,9.126E0,SEÖh,Örbyhus,SEDma,Dannemora
+http://data.europa.eu/949/sectionOfLine/8b9b74c4f5,5.408E0,SEHå,Håsjö,SESngå,Singsån
+http://data.europa.eu/949/sectionOfLine/8bad9e0148,9.88E0,SESvi,Södra Vi,SEVib,Vimmerby
+http://data.europa.eu/949/sectionOfLine/8bcb5810fc,1.4525E1,SEVf,Vartofta,SESm,Sandhem
+http://data.europa.eu/949/sectionOfLine/8bd3c8bf5b,7.933E0,SESsh,Strömsholm,SEKbä,Kolbäck
+http://data.europa.eu/949/sectionOfLine/8c29975402,2.7902E1,SESgä,Slagnäs,SEAva,Avaviken
+http://data.europa.eu/949/sectionOfLine/8c45225cfa,4.833E0,SENr,Norrköpings central,SEFi,Fiskeby
+http://data.europa.eu/949/sectionOfLine/8c59f6e0af,1.2918E1,SEHj,Hjulsbro,SEBsä,Bjärka-Säby
+http://data.europa.eu/949/sectionOfLine/8ceae6acc5,2.43E0,SETm,Tomteboda bangård,SESo,Solna
+http://data.europa.eu/949/sectionOfLine/8d3396c6de,7.806E0,SEÅbs,Åby södra,SENr,Norrköpings central
+http://data.europa.eu/949/sectionOfLine/8d5b27eed9,9.75E0,SEHfs,Holmfors,SELså,Ljuså
+http://data.europa.eu/949/sectionOfLine/8dab7a8dc8,1.3361E1,SEHar,Harrå,SEFjå,Fjällåsen
+http://data.europa.eu/949/sectionOfLine/8e2703dea9,1.0749E1,SEHs,Hasselfors,SESvå,Svartå
+http://data.europa.eu/949/sectionOfLine/8e2728e0fa,1.0077E1,SEKäv,Kälvattnet,SEAnö,Anundsjö
+http://data.europa.eu/949/sectionOfLine/8e5b780103,1.5455E1,SEJögb,Jönköpings godsbangård,SEMåp,Månsarp
+http://data.europa.eu/949/sectionOfLine/8e80cc0b0a,2.808E0,SEJbg,Johannisberg,SELjun,Ljungaverks lastplats
+http://data.europa.eu/949/sectionOfLine/8eb3e6ab7f,3.173E1,SESti,Storbergets industrispår,SEMlf,Meselefors
+http://data.europa.eu/949/sectionOfLine/8eb5fc6d9e,4.32E0,SEFas,Farsta strand,SEHön,Högdalen
+http://data.europa.eu/949/sectionOfLine/8ec3463103,1.0027E1,SESbe,Saluböle,SERuk,Rundvik
+http://data.europa.eu/949/sectionOfLine/8eea16a178,5.733E0,SEMdö,Mölndals övre,SEMyk,Mölnlycke
+http://data.europa.eu/949/sectionOfLine/8f3c4ba790,9.304E0,SELln,Linddalen,SELå,Laxå
+http://data.europa.eu/949/sectionOfLine/8f7e22804a,2.874E0,SEBrs,Brattsbacka,SEOxm,Oxmyran
+http://data.europa.eu/949/sectionOfLine/8fda047abd,4.76E0,SEKtä,Korsträsk,SENyf,Nyfors
+http://data.europa.eu/949/sectionOfLine/8fdedf24c0,1.2242E1,SESf,Storfors,SENka,Nykroppa
+http://data.europa.eu/949/sectionOfLine/900a1e0bf6,3.181E0,SEVnt,Vackernäset,SERob,Roback
+http://data.europa.eu/949/sectionOfLine/900b41cc8c,1.81E0,SELis,Liseberg,SEAm,Almedal
+http://data.europa.eu/949/sectionOfLine/9017aa64c7,1.459E0,SEGsv,Göteborg Sävenäs,SEOr,Olskroken
+http://data.europa.eu/949/sectionOfLine/9056e40bd1,1.0195E1,SEBtb,Brattby,SEBrd,Brännland
+http://data.europa.eu/949/sectionOfLine/905d573925,6.948E0,SEÄ,Ängelholm,SEVh,Vegeholm
+http://data.europa.eu/949/sectionOfLine/90c56206f5,1.3068E1,SEMå,Morgongåva,SEIst,Isätra
+http://data.europa.eu/949/sectionOfLine/90d439fba2,1.2466E1,SEKva,Koskivaara,SENtv,Nattavaara
+http://data.europa.eu/949/sectionOfLine/90f9c464d9,9.345E0,SESts,Storsund,SEJnt,Järneträsk
+http://data.europa.eu/949/sectionOfLine/914c8dd4de,1.2825E1,SE00120,TRV-IBAB border Mora,SEOrs,Orsa
+http://data.europa.eu/949/sectionOfLine/91d3e536e7,1.1839E1,SEBj,Björna,SELmn,Långviksmon
+http://data.europa.eu/949/sectionOfLine/9237f76d8a,5.364E0,SEÄs,Älvsjö,SEHu,Huddinge
+http://data.europa.eu/949/sectionOfLine/92497da2fc,1.1973E1,SET,Töreboda,SEMh,Moholm
+http://data.europa.eu/949/sectionOfLine/9275e524cb,5.996E0,SEKbn,Karbenning,SESnt,Snyten
+http://data.europa.eu/949/sectionOfLine/928e210e32,7.042E0,SESfn,Storflon,SENä,Nälden
+http://data.europa.eu/949/sectionOfLine/92a0e91884,2.424E0,SENjb,Njurundabommen,SENly,Nolby
+http://data.europa.eu/949/sectionOfLine/92b7f38fe3,2.116E1,SEHtg,Hoting,SEDta,Dorotea
+http://data.europa.eu/949/sectionOfLine/9300d654b0,5.792E0,SEMrs,Morshyttan,SEHl,Horndal
+http://data.europa.eu/949/sectionOfLine/9311c567cd,3.689E0,SEGse,Gunsen,SEUvn,Ursviken
+http://data.europa.eu/949/sectionOfLine/931711469d,1.159E0,SELu,Lund c,SEKgå,Klostergården
+http://data.europa.eu/949/sectionOfLine/934a7e547a,8.372E0,SEIst,Isätra,SESl,Sala
+http://data.europa.eu/949/sectionOfLine/93503fc8bc,5.898E0,SEHma,Hökmora,SEKbn,Karbenning
+http://data.europa.eu/949/sectionOfLine/9353ec1a0b,7.995E0,SEBen,Bredviken,SESet,Stensundberget
+http://data.europa.eu/949/sectionOfLine/93b3cc9198,5.417E0,SEGtå,Getå,SEÅbs,Åby södra
+http://data.europa.eu/949/sectionOfLine/93be050cf9,1.3925E1,SELrd,Landeryd,SEBög,Brännögård
+http://data.europa.eu/949/sectionOfLine/93d8a68542,2.9287E1,SEFhm,Forshem,SELkp,Lidköping
+http://data.europa.eu/949/sectionOfLine/93f32c7f7f,1.0798E1,SEKvh,Klevshult,SEHrl,Hörle
+http://data.europa.eu/949/sectionOfLine/944ee5ce00,6.966E0,SEVgd,Vaggeryd,SEBmo,Båramo
+http://data.europa.eu/949/sectionOfLine/944f56e428,2.375E0,SEFm,Forserum,SEKröb,Krökesbo
+http://data.europa.eu/949/sectionOfLine/94ca5e6121,7.293E0,SENdv,Norsesund västra,SEFd,Floda
+http://data.europa.eu/949/sectionOfLine/9538416e35,1.509E0,SEÅp,Åstorp,SEAal,Annedal
+http://data.europa.eu/949/sectionOfLine/9542c2105f,1.7758E1,SEHil,Hillared,SELme,Limmared
+http://data.europa.eu/949/sectionOfLine/95ccd007cd,1.0125E1,SEHrv,Herrljunga västra,SEVgå,Vårgårda
+http://data.europa.eu/949/sectionOfLine/95df08f9ac,9.288E0,SETö,Tjörnarp,SEHö,Höör
+http://data.europa.eu/949/sectionOfLine/963a7be753,5.885E0,SESnt,Snyten,SEOmb,Ombenning
+http://data.europa.eu/949/sectionOfLine/968403269a,6.592E0,SEU,Uppsala central,SESam,Samnan
+http://data.europa.eu/949/sectionOfLine/96c971e69a,1.446E0,SEGvc,Gällivare central,SE00126,TRV-IBAB border Gällivare
+http://data.europa.eu/949/sectionOfLine/971b20b6ba,8.023E0,SEÖr,Örebro central,SEHsa,Hovsta
+http://data.europa.eu/949/sectionOfLine/979c3a4e14,4.289E0,SEVmu,Villersmuren,SEKgd,Kungsgården
+http://data.europa.eu/949/sectionOfLine/97a7d2a2f3,2.27E0,SEKäb,Kärreberga,SEÅp,Åstorp
+http://data.europa.eu/949/sectionOfLine/97d77dffa8,4.803E0,SEKröb,Krökesbo,SEÄng,Äng
+http://data.europa.eu/949/sectionOfLine/9810f4f500,7.912E0,SEAy,Alby,SEOsö,Ovansjö
+http://data.europa.eu/949/sectionOfLine/987b748eb0,1.1165E1,SESro,Storebro,SEHf,Hultsfred
+http://data.europa.eu/949/sectionOfLine/98855fe8df,7.651E0,SESv,Storvik,SEÅh,Åshammar
+http://data.europa.eu/949/sectionOfLine/98f64734fa,9.752E0,SEB,Björnlunda,SESh,Stjärnhov
+http://data.europa.eu/949/sectionOfLine/991eab7175,2.1204E1,SEAä,Alväng,SEHsa,Hovsta
+http://data.europa.eu/949/sectionOfLine/99465a86bf,1.0928E1,SEK,Katrineholms central,SEStö,Strångsjö
+http://data.europa.eu/949/sectionOfLine/99608fae15,5.789E0,SESkbl,Skälebol,SEBrl,Brålanda
+http://data.europa.eu/949/sectionOfLine/99c3115d14,7.049E0,SEKsc,Karlstads central,SESkr,Skåre
+http://data.europa.eu/949/sectionOfLine/99cbcecacb,2.1352E1,SERby,Rockneby,SEBma,Blomstermåla
+http://data.europa.eu/949/sectionOfLine/99d89171a8,3.546E0,SEKlx,Kalix östra,SEBen,Bredviken
+http://data.europa.eu/949/sectionOfLine/99dd351d9c,6.822E0,SEMon,Mon,EU00234,Kornsjö gränsen
+http://data.europa.eu/949/sectionOfLine/99ff1ffef9,5.922E0,SEGån,Gålnäs,SEÖk,Örnsköldsviks central
+http://data.europa.eu/949/sectionOfLine/9a48560a1f,7.286E0,SEHrbg,Hallsbergs rangerbangård,SESkms,Skymossen
+http://data.europa.eu/949/sectionOfLine/9a71b0e845,2.479E0,SEMc,Malmö central,SETri,Triangeln
+http://data.europa.eu/949/sectionOfLine/9aa7846c07,1.7815E1,SEPl,Pilgrimstad,SEBf,Brunflo
+http://data.europa.eu/949/sectionOfLine/9b0069d2a9,1.0059E1,SETl,Tallåsen,SELtr,Loster
+http://data.europa.eu/949/sectionOfLine/9b1fab40c3,5.436E0,SEBrd,Brännland,SEKlbn,Klockarbäcken
+http://data.europa.eu/949/sectionOfLine/9b62efb4cc,8.906E0,SEVsg,Valskog,SEKp,Köping
+http://data.europa.eu/949/sectionOfLine/9ba72b30dc,2.65E0,SENyb,Nybro,SEFre,Fredrikslund
+http://data.europa.eu/949/sectionOfLine/9baabe95b3,1.2477E1,SEMl,Mellerud,SEÅb,Åsensbruk
+http://data.europa.eu/949/sectionOfLine/9bb778fecb,8.344E0,SEGrs,Gransjö,SEStä,Sandträsk
+http://data.europa.eu/949/sectionOfLine/9bd651f677,8.32E0,SEEsn,Ekenässjön,SEVta,Vetlanda
+http://data.europa.eu/949/sectionOfLine/9bf1ac0225,1.2821E1,SESmn,Sommen,SETns,Tranås
+http://data.europa.eu/949/sectionOfLine/9c9adc7405,3.241E0,SEPåa,Påarp,SEÄtk,Ättekulla
+http://data.europa.eu/949/sectionOfLine/9cd6597caa,1.9473E1,SESee,Skene,SEHre,Horred
+http://data.europa.eu/949/sectionOfLine/9ce0593cdc,3.334E0,SEGbm,Göteborg Marieholm,SEOr,Olskroken
+http://data.europa.eu/949/sectionOfLine/9cf0d67020,1.0983E1,SEKei,Keräsjoki,SEHp,Haparanda södra
+http://data.europa.eu/949/sectionOfLine/9d50e5f683,8.216E0,SEThn,Trollhättan,SEVeas,Velanda södra
+http://data.europa.eu/949/sectionOfLine/9da9b29a7a,2.897E0,SESik,Svartvik,SESton,Stockviksverkens nedre
+http://data.europa.eu/949/sectionOfLine/9dce87899e,2.33E0,SEFur,Furet,SEHd,Halmstads central
+http://data.europa.eu/949/sectionOfLine/9de1e3dec2,1.1355E1,SEKä,Källeryd,SEHrc,Herrljunga central
+http://data.europa.eu/949/sectionOfLine/9dfafeecde,1.6713E1,SEMrm,Marma,SESur,Skutskär
+http://data.europa.eu/949/sectionOfLine/9e2fe7e4af,5.177E0,SEÅlg,Ålsäng,SEJbk,Jädersbruk
+http://data.europa.eu/949/sectionOfLine/9e4a798c7d,3.723E0,SEGbm,Göteborg Marieholm,SEGk,Göteborg Kville
+http://data.europa.eu/949/sectionOfLine/9f035366c1,5.909E0,SENog,Nordmaling,SENon,Norrsjön
+http://data.europa.eu/949/sectionOfLine/9f07e622d8,1.6007E1,SESet,Stensundberget,SEVsk,Vuonoskogen
+http://data.europa.eu/949/sectionOfLine/9f15fdc464,1.5049E1,SELd,Lindesberg,SESr,Storå
+http://data.europa.eu/949/sectionOfLine/9fa9ca5711,1.3192E1,SEFki,Fjälkinge,SEBml,Bromölla
+http://data.europa.eu/949/sectionOfLine/9fbe67d6d3,1.3295E1,SEKlr,Koler,SESts,Storsund
+http://data.europa.eu/949/sectionOfLine/a01a2d2595,7.452E0,SELrp,Lockarp,SEVid,Västra Ingelstad
+http://data.europa.eu/949/sectionOfLine/a0427483f1,8.239E0,SEKhn,Kristinehamn,SEÖl,Ölme
+http://data.europa.eu/949/sectionOfLine/a044188ba0,1.3717E1,SEÅd,Ådalsliden,SEBtå,Betåsen
+http://data.europa.eu/949/sectionOfLine/a08a8b3b32,4.611E0,SEBud,Buddbyn,SEHfs,Holmfors
+http://data.europa.eu/949/sectionOfLine/a0a481ead0,1.0979E1,SEGnö,Gnosjö,SEHto,Hillerstorp
+http://data.europa.eu/949/sectionOfLine/a10bfd42c5,1.85E0,SEArne,Arlanda nedre,SEArnc,Arlanda central
+http://data.europa.eu/949/sectionOfLine/a18bb8907e,3.004E0,SERs,Rosersberg,SEBra,Brista
+http://data.europa.eu/949/sectionOfLine/a1f2531e50,2.613E0,SEÅbe,Årstaberg,SEÄs,Älvsjö
+http://data.europa.eu/949/sectionOfLine/a2090c54d1,2.0891E1,SEMrd,Markaryd,SEBjm,Bjärnum
+http://data.europa.eu/949/sectionOfLine/a23a051268,7.154E0,SEFrd,Frinnaryd,SERas,Ralingsås
+http://data.europa.eu/949/sectionOfLine/a2491dd2f5,2.2365E1,SEKisa,Kisa,SEGng,Gullringen
+http://data.europa.eu/949/sectionOfLine/a27fa0df10,3.3284E1,SESum,Storuman,SELms,Lomselenäs
+http://data.europa.eu/949/sectionOfLine/a2e8fd452e,1.83E0,SEOr,Olskroken,SEG,Göteborgs Central
+http://data.europa.eu/949/sectionOfLine/a3004e994c,6.838E0,SEFeb,Fellingsbro,SEÅlg,Ålsäng
+http://data.europa.eu/949/sectionOfLine/a30e8afbc9,3.506E0,SEFlb,Flemingsberg,SEUts,Utsikten
+http://data.europa.eu/949/sectionOfLine/a314ddcace,9.76E0,SEMkl,Munkedal,SEDl,Dingle
+http://data.europa.eu/949/sectionOfLine/a32521743b,1.809E0,SEGgm,Grängesbergs malmbangård,SEGg,Grängesberg
+http://data.europa.eu/949/sectionOfLine/a3ba3a3857,9.125E0,SEUtp,Ulvstorp,SEAhm,Aleholm
+http://data.europa.eu/949/sectionOfLine/a4104dc399,2.874E0,SESkl,Skellefteå,SEHsb,Hedensbyn
+http://data.europa.eu/949/sectionOfLine/a43ab459c2,1.2773E1,SEÅnm,Ånimskog,SEKpm,Köpmannebro
+http://data.europa.eu/949/sectionOfLine/a55d7ec337,1.6875E1,SEBhb,Bräkne-Hoby,SERb,Ronneby
+http://data.europa.eu/949/sectionOfLine/a6075ead1e,1.0584E1,SESkä,Skästra,SELs,Ljusdal
+http://data.europa.eu/949/sectionOfLine/a613dae7f4,1.113E0,SEGro,Gubbero,SELis,Liseberg
+http://data.europa.eu/949/sectionOfLine/a6307d0039,1.116E1,SEÖrs,Örsjö,SENyb,Nybro
+http://data.europa.eu/949/sectionOfLine/a64e41fbeb,2.39E0,SETäl,Tälle,SEÖj,Östansjö
+http://data.europa.eu/949/sectionOfLine/a68bdc5103,1.0659E1,SERyb,Ryssjöbrink,SELg,Läggesta
+http://data.europa.eu/949/sectionOfLine/a6dddecfe0,2.0359E1,SELyv,Lysvik,SEToy,Torsby
+http://data.europa.eu/949/sectionOfLine/a7165da932,7.326E0,SESngå,Singsån,SERu,Ragunda
+http://data.europa.eu/949/sectionOfLine/a71746c1ab,7.816E0,SELns,Lidnäs,SEMo,Moheda
+http://data.europa.eu/949/sectionOfLine/a735573659,8.159E0,SEBia,Birsta,SETrå,Timrå
+http://data.europa.eu/949/sectionOfLine/a770fe2979,8.336E0,SEHo,Habo,SEBry,Bankeryd
+http://data.europa.eu/949/sectionOfLine/a78ae3c48e,1.1455E1,SEPhm,Peberholm,SE00100,Öresundsbro Konsortiet - Trafikverket km 281+810
+http://data.europa.eu/949/sectionOfLine/a817900c90,1.759E0,SEHud,Hulingsryd,SEHf,Hultsfred
+http://data.europa.eu/949/sectionOfLine/a86e6d99c2,8.89E0,SEHaa,Hamra,SETye,Tyllered
+http://data.europa.eu/949/sectionOfLine/a8899115f8,1.9892E1,SEHf,Hultsfred,SEMöa,Mörlunda
+http://data.europa.eu/949/sectionOfLine/a8c3cd15e9,7.501E0,SESau,Stora Tuna,SEBlgc,Borlänge central
+http://data.europa.eu/949/sectionOfLine/a91700f894,1.0506E1,SEHåg,Harmånger,SEÅmy,Åmyran
+http://data.europa.eu/949/sectionOfLine/a9c0107c96,8.459E0,SEMl,Mellerud,SEErk,Erikstad
+http://data.europa.eu/949/sectionOfLine/a9d2f80df5,9.731E0,SEShr,Surahammar,SEBrh,Brattheden
+http://data.europa.eu/949/sectionOfLine/aa0435bddc,1.5323E1,SEGen,Gåsträsken,SESbä,Sågbäcken
+http://data.europa.eu/949/sectionOfLine/aa07f4c2f1,9.875E0,SEKh,Karlshamn,SEÅmn,Ångsågsmossen
+http://data.europa.eu/949/sectionOfLine/aa576bff5e,1.593E0,SESån,Stenåsen,SEKil,Kil
+http://data.europa.eu/949/sectionOfLine/aa5decb74f,1.1266E1,SEÅrd,Åryd,SEHvp,Hovmantorp
+http://data.europa.eu/949/sectionOfLine/aab20e0425,4.921E0,SEHl,Horndal,SEBy,Byvalla
+http://data.europa.eu/949/sectionOfLine/ab18cf1d1e,1.149E0,SEGas,Gamlestaden,SEOr,Olskroken
+http://data.europa.eu/949/sectionOfLine/ab9279c6a3,9.156E0,SESk,Skövde central,SERmtp,Regumatorp
+http://data.europa.eu/949/sectionOfLine/aba659b3d6,1.6578E1,SEOm,Oskarström,SEFur,Furet
+http://data.europa.eu/949/sectionOfLine/abaf4fdf77,8.306E0,SELa,Ludvika,SEKhy,Klenshyttan
+http://data.europa.eu/949/sectionOfLine/ac3939ae1e,4.525E0,SEBy,Byvalla,SEDgn,Dalgränsen
+http://data.europa.eu/949/sectionOfLine/ac4a96b8e7,2.243E0,SEDld,Dals Långed,SELgb,Långbron
+http://data.europa.eu/949/sectionOfLine/acd42dd62d,6.285E0,SETgp,Tågarp,SEBib,Billeberga
+http://data.europa.eu/949/sectionOfLine/ace6bc5263,6.22E0,SEKbä,Kolbäck,SEHh,Hallstahammar
+http://data.europa.eu/949/sectionOfLine/ad024eec60,1.0378E1,SEGhd,Grohed,SEUv,Uddevalla central
+http://data.europa.eu/949/sectionOfLine/ad266c45e7,8.569E0,SESvt,Sävast,SESby,Norra Sunderbyn
+http://data.europa.eu/949/sectionOfLine/ad7c8c895f,8.084E0,SETbn,Torbacken,SEAlh,Alvhem
+http://data.europa.eu/949/sectionOfLine/adf0561347,8.245E0,SEJn,Järna,SEHlö,Hölö
+http://data.europa.eu/949/sectionOfLine/ae4ee90341,1.703E1,SEKls,Kilafors,SEBn,Bollnäs
+http://data.europa.eu/949/sectionOfLine/ae6d91f8f2,1.3456E1,SELnå,Lugnås,SEFhm,Forshem
+http://data.europa.eu/949/sectionOfLine/ae8ef008aa,6.8E0,SESlbk,Solbacka,SESen,Stavreviken
+http://data.europa.eu/949/sectionOfLine/aec32798db,8.908E0,SESy,Stockaryd,SERk,Rörvik
+http://data.europa.eu/949/sectionOfLine/aef3dc36a6,1.0127E1,SELek,Lekarekulle,SEFå,Frillesås
+http://data.europa.eu/949/sectionOfLine/aeffae3c4e,1.1081E1,SEJlo,Järlebo,SEÖh,Örbyhus
+http://data.europa.eu/949/sectionOfLine/af148acbef,8.012E0,SETöv,Töva,SENta,Nacksta
+http://data.europa.eu/949/sectionOfLine/af1bcdabb2,1.0758E1,SEN,Nässjö central,SEGt,Grimstorp
+http://data.europa.eu/949/sectionOfLine/af2e604641,9.428E0,SEEr,Ervalla,SEFv,Frövi
+http://data.europa.eu/949/sectionOfLine/afa9f693ea,6.833E0,SESsa,Sjösa,SENk,Nyköpings central
+http://data.europa.eu/949/sectionOfLine/b022d7afe5,9.215E0,SEGng,Gullringen,SESvi,Södra Vi
+http://data.europa.eu/949/sectionOfLine/b04d2327e5,7.06E0,SEMsj,Malmsjö,SESöö,Södertälje syd övre
+http://data.europa.eu/949/sectionOfLine/b08ee9182b,5.461E0,SEBgs,Bryngenäs,SENdv,Norsesund västra
+http://data.europa.eu/949/sectionOfLine/b0c33e58cc,8.17E0,SESh,Stjärnhov,SENsj,Nyckelsjön
+http://data.europa.eu/949/sectionOfLine/b0cfb42d77,1.0529E1,SETåv,Trångsviken,SEMa,Mattmar
+http://data.europa.eu/949/sectionOfLine/b0ec506cba,1.123E1,SERlå,Rällså,SEKpg,Kopparberg
+http://data.europa.eu/949/sectionOfLine/b0f17c1f17,1.6445E1,SEÅvg,Åtvidaberg,SEFal,Falerum
+http://data.europa.eu/949/sectionOfLine/b10fa2efed,1.3103E1,SEVö,Växjö,SEÅrd,Åryd
+http://data.europa.eu/949/sectionOfLine/b120208634,4.524E0,SEVip,Viarp,SEBaa,Barkåkra
+http://data.europa.eu/949/sectionOfLine/b16f4a6685,3.642E0,SEUåö,Umeå östra,SEGim,Gimonäs
+http://data.europa.eu/949/sectionOfLine/b1aa137166,8.307E0,SEMjv,Morjärv,SEBet,Bruksberget
+http://data.europa.eu/949/sectionOfLine/b1fa9f1401,2.0991E1,SESun,Sunne,SELyv,Lysvik
+http://data.europa.eu/949/sectionOfLine/b20073bd4f,5.528E0,SEJ,Jonsered östra,SEP,Partille
+http://data.europa.eu/949/sectionOfLine/b20ce675ad,8.655E0,SESea,Svedala,SELmm,Lemmeströ
+http://data.europa.eu/949/sectionOfLine/b2c7fa8c89,9.429E0,SEÅmy,Åmyran,SEGnp,Gnarp
+http://data.europa.eu/949/sectionOfLine/b2db8bce85,5.096E0,SEHumn,Husums norra,SEKöa,Könsa
+http://data.europa.eu/949/sectionOfLine/b3137b6508,1.3269E1,SERyg,Ryggen,SEKoä,Korsnäs
+http://data.europa.eu/949/sectionOfLine/b367523cac,8.434E0,SEK,Katrineholms central,SEBt,Baggetorp
+http://data.europa.eu/949/sectionOfLine/b38d47a4cd,5.9E0,SEGn,Gnesta,SEKoe,Kolke
+http://data.europa.eu/949/sectionOfLine/b38e9a5d59,9.976E0,SEHäb,Hämrasviken,SEDöe,Drömme
+http://data.europa.eu/949/sectionOfLine/b3a63ab8d0,2.706E1,SERos,Rossön,SE00123,TRV-IBAB border Hoting
+http://data.europa.eu/949/sectionOfLine/b3a8b359ab,1.0348E1,SEKil,Kil,SEEl,Edsvalla
+http://data.europa.eu/949/sectionOfLine/b3acf395a4,2.0827E1,SEBma,Blomstermåla,SERud,Ruda
+http://data.europa.eu/949/sectionOfLine/b3ad4137da,2.147E0,SECas,Callans såg,SEJbg,Johannisberg
+http://data.europa.eu/949/sectionOfLine/b3d26e3a84,1.1157E1,SESre,Söderbärke,SESmj,Smedjebacken
+http://data.europa.eu/949/sectionOfLine/b412f79d66,7.924E0,SEKpm,Köpmannebro,SEMl,Mellerud
+http://data.europa.eu/949/sectionOfLine/b4713ef766,1.0807E1,SEEm,Emmaboda,SEVfa,Vissefjärda
+http://data.europa.eu/949/sectionOfLine/b4ea019f80,1.0315E1,SESoa,Stordalen,SEAk,Abisko östra
+http://data.europa.eu/949/sectionOfLine/b55c7e0be2,7.939E0,SENät,Nättraby,SEGua,Gullberna
+http://data.europa.eu/949/sectionOfLine/b5a8f2cca3,9.35E0,SEKrb,Karsbäcken,SELdl,Lidlund
+http://data.europa.eu/949/sectionOfLine/b5f910ea0f,4.22E0,SEAvky,Avesta Krylbo,SEJu,Jularbo
+http://data.europa.eu/949/sectionOfLine/b64e3309a3,9.742E0,SEHnl,Hällenyland,SEHsd,Härnösands central
+http://data.europa.eu/949/sectionOfLine/b673c67ae8,1.2554E1,SEBrå,Bjurå,SEGen,Gåsträsken
+http://data.europa.eu/949/sectionOfLine/b6a6d2d093,2.8862E1,SEGun,Gunnarn,SE00124,TRV-IBAB border Storuman
+http://data.europa.eu/949/sectionOfLine/b712719205,1.3782E1,SEÖal,Österalnö,SEÖk,Örnsköldsviks central
+http://data.europa.eu/949/sectionOfLine/b76e661193,1.206E1,SEBsc,Borås central,SEVfo,Viskafors
+http://data.europa.eu/949/sectionOfLine/b7c2ce5eb4,7.745E0,SEBml,Bromölla,SESög,Sölvesborg
+http://data.europa.eu/949/sectionOfLine/b7c910a87a,1.411E0,SELyt,Lycksele timmer,SELyg,Lyckselesågen
+http://data.europa.eu/949/sectionOfLine/b7f58462b8,3.079E0,SEVim,Vimnarp,SEGmp,Gamlarp
+http://data.europa.eu/949/sectionOfLine/b80bea58ac,2.987E0,SEVv,Vallvik,SELsb,Ljusne bruk
+http://data.europa.eu/949/sectionOfLine/b8262d5f91,1.4685E1,SEÅba,Ålberga,SEKon,Kolmården
+http://data.europa.eu/949/sectionOfLine/b82e00c575,1.0319E1,SESrv,Storvreta,SESas,Salsta
+http://data.europa.eu/949/sectionOfLine/b845332c29,2.164E0,SEFn,Falköpings norra,SEF,Falköpings central
+http://data.europa.eu/949/sectionOfLine/b86e620bb1,8.329E0,SERås,Råskogen,SEDrt,Dals Rostock
+http://data.europa.eu/949/sectionOfLine/b8c9b4959a,1.9973E1,SEGg,Grängesberg,SEStl,Ställdalen
+http://data.europa.eu/949/sectionOfLine/b8d4c8f389,6.831E0,SEMo,Moheda,SEGåp,Gåvetorp
+http://data.europa.eu/949/sectionOfLine/b8e004ee1c,3.061E0,SESöu,Södertälje syd undre,SESöö,Södertälje syd övre
+http://data.europa.eu/949/sectionOfLine/b9771652ee,5.977E0,SELgb,Långbron,SEBfo,Billingsfors
+http://data.europa.eu/949/sectionOfLine/b97da0e660,1.5783E1,SEStl,Ställdalen,SEGgm,Grängesbergs malmbangård
+http://data.europa.eu/949/sectionOfLine/b9d37e461a,2.323E0,SEP,Partille,SESel,Sävedalen
+http://data.europa.eu/949/sectionOfLine/b9d3ba731b,5.927E0,SESaö,Skabersjö,SESea,Svedala
+http://data.europa.eu/949/sectionOfLine/b9fe78dcf4,1.0628E1,SENrs,Norrfors,SEBrs,Brattsbacka
+http://data.europa.eu/949/sectionOfLine/ba106ac74e,5.447E0,SEMtn,Mertainen,SEPii,Pitkäjärvi
+http://data.europa.eu/949/sectionOfLine/badbfd9330,6.636E0,SEVl,Vallsta,SESmå,Simeå
+http://data.europa.eu/949/sectionOfLine/bb08509a69,1.1034E1,SEKg,Kävlinge,SELu,Lund c
+http://data.europa.eu/949/sectionOfLine/bb11ac0adf,2.518E0,SEHu,Huddinge,SEFlb,Flemingsberg
+http://data.europa.eu/949/sectionOfLine/bb66e7b207,3.67E0,SEKoe,Kolke,SEB,Björnlunda
+http://data.europa.eu/949/sectionOfLine/bb6a2f41a0,3.789E0,SEGry,Gryttje,SETjä,Tjärnvik
+http://data.europa.eu/949/sectionOfLine/bb78e87d56,6.33E0,SEHnb,Hälsingenybo,SEÖbn,Örabäcken
+http://data.europa.eu/949/sectionOfLine/bbaffea042,4.505E0,SEJö,Jönköpings central,SEJögb,Jönköpings godsbangård
+http://data.europa.eu/949/sectionOfLine/bbce032596,9.997E0,SESl,Sala,SEBdo,Broddbo
+http://data.europa.eu/949/sectionOfLine/bc03d2975e,2.567E0,SEHlt,Herrhult,SENka,Nykroppa
+http://data.europa.eu/949/sectionOfLine/bc2652a7f1,1.0335E1,SEJb,Järbo,SEMsn,Medskogsheden
+http://data.europa.eu/949/sectionOfLine/bc35fcfe6a,5.788E0,SESam,Samnan,SESrv,Storvreta
+http://data.europa.eu/949/sectionOfLine/bc5a57b2f2,5.628E0,SEAtp,Attarp,SEVöv,Vinslöv
+http://data.europa.eu/949/sectionOfLine/bcaddf61c7,5.716E0,SESrr,Skattkärr,SEKvä,Karlstad Välsviken
+http://data.europa.eu/949/sectionOfLine/bcc3db1262,1.3667E1,SESög,Sölvesborg,SESak,Sandbäck
+http://data.europa.eu/949/sectionOfLine/bce8c55210,3.757E0,SESuc,Sundsvalls central,SENta,Nacksta
+http://data.europa.eu/949/sectionOfLine/bcfef82c82,3.8E0,SEBdn,Bodens central,SEBud,Buddbyn
+http://data.europa.eu/949/sectionOfLine/bd18193629,8.679E0,SESyd,Skillingaryd,SEKvh,Klevshult
+http://data.europa.eu/949/sectionOfLine/bd6e00be37,4.784E0,SEOxm,Oxmyran,SENyå,Nyåker
+http://data.europa.eu/949/sectionOfLine/bda8cc10bb,1.43E1,SEVfa,Vissefjärda,SEHmö,Holmsjö
+http://data.europa.eu/949/sectionOfLine/bdb12abdc8,1.567E0,SETmö,Tomteboda övre,SESo,Solna
+http://data.europa.eu/949/sectionOfLine/bdcef367be,9.374E0,SEBjö,Björnsjö,SEBj,Björna
+http://data.europa.eu/949/sectionOfLine/be2a0a1351,1.1076E1,SEId,Iggesund,SEHkl,Hudiksvall
+http://data.europa.eu/949/sectionOfLine/bee30ad8dc,9.049E0,SEÖl,Ölme,SEVe,Väse
+http://data.europa.eu/949/sectionOfLine/befc3186b4,1.0694E1,SEVaa,Vara,SEVed,Vedum
+http://data.europa.eu/949/sectionOfLine/bf9aa72840,1.9117E1,SEGnd,Genevad,SEKnä,Knäred
+http://data.europa.eu/949/sectionOfLine/bfbd251040,1.07E1,SEÖna,Önaskogen,SEMot,Motala central
+http://data.europa.eu/949/sectionOfLine/bfd6c759ac,2.964E0,SESkms,Skymossen,SEÅ,Åsbro
+http://data.europa.eu/949/sectionOfLine/bff54eb2e1,5.252E0,SEKrf,Kramfors,SEDns,Dynäs
+http://data.europa.eu/949/sectionOfLine/c073bf5a04,6.658E0,SESve,Säve,SEYb,Ytterby
+http://data.europa.eu/949/sectionOfLine/c0cd69e56c,8.39E-1,SESo,Solna,SEHgl,Hagalund
+http://data.europa.eu/949/sectionOfLine/c12ec1a62a,7.098E0,SEAv,Alvesta,SEBld,Blädinge
+http://data.europa.eu/949/sectionOfLine/c131bd6675,3.1271E1,SEVjm,Vojmån,SEVld,Vinlidsberg
+http://data.europa.eu/949/sectionOfLine/c1992d5189,1.3022E1,SEHls,Hällnäs,SEYö,Yttersjön
+http://data.europa.eu/949/sectionOfLine/c223b0eda0,1.3179E1,SETvb,Tväråbäck,SETvä,Tvärålund
+http://data.europa.eu/949/sectionOfLine/c267cf56e0,6.21E0,SEÅp,Åstorp,SEBjuv,Bjuv
+http://data.europa.eu/949/sectionOfLine/c285dfde8d,2.019E0,SEPö,Pålsjö,SEHb,Helsingborgs central
+http://data.europa.eu/949/sectionOfLine/c29c3559bc,4.262E0,SELma,Lomma,SEAl,Arlöv
+http://data.europa.eu/949/sectionOfLine/c2ccfe037f,1.1274E1,SEHrc,Herrljunga central,SELju,Ljung
+http://data.europa.eu/949/sectionOfLine/c3497d05b0,6.126E0,SEHdn,Holmsveden,SERbo,Röstbo
+http://data.europa.eu/949/sectionOfLine/c36bf9ca3f,1.5906E1,SEBjm,Bjärnum,SEHm,Hässleholm
+http://data.europa.eu/949/sectionOfLine/c394c655c2,1.012E0,SEÅg,Ånge,SEÅggb,Ånge godsbangård
+http://data.europa.eu/949/sectionOfLine/c3ba2c7181,3.508E0,SEDat,Dammstorp,SEÖ,Örtofta
+http://data.europa.eu/949/sectionOfLine/c44fe7bf47,9.43E0,SESvg,Svenshögen,SELj,Ljungskile
+http://data.europa.eu/949/sectionOfLine/c48e86a6cf,6.852E0,SEKng,Kvarnängen,SEÖso,Ösmo
+http://data.europa.eu/949/sectionOfLine/c4c393b948,1.1186E1,SEKaä,Kattisträsk,SEBst,Bastuträsk
+http://data.europa.eu/949/sectionOfLine/c4de27c7da,1.86E-1,SE00100,Öresundsbro Konsortiet - Trafikverket km 281+810,SELnk,Lernacken
+http://data.europa.eu/949/sectionOfLine/c5170c5f38,7.91E-1,SEHtg,Hoting,SE00123,TRV-IBAB border Hoting
+http://data.europa.eu/949/sectionOfLine/c5679afce1,8.827E0,SEFby,Floby,SEKä,Källeryd
+http://data.europa.eu/949/sectionOfLine/c5ff9a1a4d,1.1652E1,SEMh,Moholm,SEVä,Väring
+http://data.europa.eu/949/sectionOfLine/c6265f6332,8.541E0,SEHvd,Hjältevad,SEVln,Vallnäs
+http://data.europa.eu/949/sectionOfLine/c6280b75a7,3.14E0,SEÖkn,Örnsköldsvik norra,SEAra,Arnäsvall
+http://data.europa.eu/949/sectionOfLine/c6394a0514,1.3355E1,SERt,Ransta,SESl,Sala
+http://data.europa.eu/949/sectionOfLine/c652487908,3.642E0,SEAm,Almedal,SEMdö,Mölndals övre
+http://data.europa.eu/949/sectionOfLine/c6f53ee852,5.042E0,SEVv,Vallvik,SEGui,Gussi
+http://data.europa.eu/949/sectionOfLine/c78e16d7a5,4.792E0,SEHän,Häggsjön,SEHnl,Hällenyland
+http://data.europa.eu/949/sectionOfLine/c7bda29926,1.0255E1,SERut,Rautas,SERsn,Rensjön
+http://data.europa.eu/949/sectionOfLine/c7ed65024f,5.568E0,SEKän,Kungsängen,SEBrny,Bro Nygård
+http://data.europa.eu/949/sectionOfLine/c81ad29d56,7.706E0,SEÅkg,Årskogen,SEGön,Gårdsjön
+http://data.europa.eu/949/sectionOfLine/c82c1ef965,4.279E0,SEE,Eslöv,SEDat,Dammstorp
+http://data.europa.eu/949/sectionOfLine/c87d8c1cf9,1.4798E1,SEJla,Järlåsa,SEMå,Morgongåva
+http://data.europa.eu/949/sectionOfLine/c89cf83941,4.281E0,SEEl,Edsvalla,SEVåb,Vålberg
+http://data.europa.eu/949/sectionOfLine/c8ca8d0ebc,1.366E1,SEUv,Uddevalla central,SERyr,Ryr
+http://data.europa.eu/949/sectionOfLine/c98ace0ea9,7.644E0,SEFs,Fors,SEMrs,Morshyttan
+http://data.europa.eu/949/sectionOfLine/c9a2348a13,9.889E0,SEKrn,Krampen,SENkt,Näverkärret
+http://data.europa.eu/949/sectionOfLine/c9dad2a5d9,9.129E0,SEHäy,Härryda,SEHås,Hindås
+http://data.europa.eu/949/sectionOfLine/ca0b1af418,1.0289E1,SEFabp,Falkenberg personstation,SEHe,Heberg
+http://data.europa.eu/949/sectionOfLine/cab39f99ee,4.232E0,SESby,Norra Sunderbyn,SESus,Sunderbyns sjukhus
+http://data.europa.eu/949/sectionOfLine/cb2bcb4cfb,5.863E0,SEBön,Bodsjön,SEGrö,Grötingen
+http://data.europa.eu/949/sectionOfLine/cb693a95a4,1.281E0,SEGäb,Gävle godsbangård,SESmo,Strömsbro
+http://data.europa.eu/949/sectionOfLine/cca3328b69,3.3479E1,SERåg,Rågsveden,SEMlg,Malung
+http://data.europa.eu/949/sectionOfLine/cd31fc84b6,2.7581E1,SENyf,Nyfors,SEAmk,Arnemark
+http://data.europa.eu/949/sectionOfLine/cd738d5b6d,6.564E0,SEBld,Blädinge,SEVs,Vislanda
+http://data.europa.eu/949/sectionOfLine/cd98cc8550,2.6211E1,SEGhyn,Grythyttans norra,SEHlt,Herrhult
+http://data.europa.eu/949/sectionOfLine/cdd8cb9188,3.5336E1,SEJs,Jämtlands Sikås,SEUf,Ulriksfors
+http://data.europa.eu/949/sectionOfLine/cdda6dc7b5,4.417E0,SEKgå,Klostergården,SEHjp,Hjärup
+http://data.europa.eu/949/sectionOfLine/cdf588eac6,1.278E1,SEDns,Dynäs,SEVäy,Västeraspby
+http://data.europa.eu/949/sectionOfLine/ce0da5436b,8.175E0,SEBoda,Boda,SEId,Iggesund
+http://data.europa.eu/949/sectionOfLine/ce31db6cfa,9.733E0,SEÖa,Ökna,SEAä,Alväng
+http://data.europa.eu/949/sectionOfLine/ce4fbb0ca8,1.0085E1,SELaov,Laholm västra,SEBån,Båstad norra
+http://data.europa.eu/949/sectionOfLine/ceb0ab1a42,9.377E0,SEVsd,Vikingstad,SEMt,Mantorp
+http://data.europa.eu/949/sectionOfLine/cec23c026b,3.1428E1,SEKåb,Kåbdalis,SEMtm,Maitum
+http://data.europa.eu/949/sectionOfLine/cf1767d326,5.421E0,SEHt,Hednoret,SEBds,Bodens södra
+http://data.europa.eu/949/sectionOfLine/cf67377a1f,9.982E0,SEDgm,Degermyr,SEVns,Vännäs
+http://data.europa.eu/949/sectionOfLine/cf71b631df,7.233E0,SEÖj,Östansjö,SEVt,Vretstorp
+http://data.europa.eu/949/sectionOfLine/cf9f8df52c,2.534E1,SEAva,Avaviken,SEAjr,Arvidsjaur
+http://data.europa.eu/949/sectionOfLine/cfabc487ab,7.001E0,SEBu,Brunsbergstunneln,SEEn,Edane
+http://data.europa.eu/949/sectionOfLine/cfe53d4cdb,1.2633E1,SEBrg,Brännberg,SEDbn,Degerbäcken
+http://data.europa.eu/949/sectionOfLine/d027cdfcc3,7.147E0,SEVln,Vallnäs,SEMnd,Mariannelund
+http://data.europa.eu/949/sectionOfLine/d049ce172f,3.253E0,SEHmfs,Hissmofors,SEKroj,Krokom OJ
+http://data.europa.eu/949/sectionOfLine/d070fdf3b8,9.972E0,SEKfn,Kolforsen,SEOb,Ockelbo
+http://data.europa.eu/949/sectionOfLine/d0c2806849,1.4996E1,SEBud,Buddbyn,SEHuö,Hundsjön
+http://data.europa.eu/949/sectionOfLine/d152da36ed,2.469E0,SEKaa,Koijuvaara,SEAik,Aitik
+http://data.europa.eu/949/sectionOfLine/d17d841fc3,3.512E0,SEFd,Floda,SESn,Stenkullen
+http://data.europa.eu/949/sectionOfLine/d20c90957b,1.1526E1,SERft,Reftele,SESdr,Smålandsstenar
+http://data.europa.eu/949/sectionOfLine/d2271baa20,1.872E0,SEKroj,Krokom OJ,SESfn,Storflon
+http://data.europa.eu/949/sectionOfLine/d23f387440,8.091E0,SEBhs,Bohus,SEAgb,Agnesberg
+http://data.europa.eu/949/sectionOfLine/d275622772,7.963E0,SEMa,Mattmar,SEÄfs,Äggfors
+http://data.europa.eu/949/sectionOfLine/d2fdb960cc,2.516E0,SESub,Sundbyberg,SEDuo,Duvbo
+http://data.europa.eu/949/sectionOfLine/d302d792d2,1.5011E1,SEVä,Väring,SESk,Skövde central
+http://data.europa.eu/949/sectionOfLine/d305c5fe36,1.1806E1,SEN,Nässjö central,SEOry,Ormaryd
+http://data.europa.eu/949/sectionOfLine/d345a374c8,5.882E0,SEOb,Ockelbo,SEMog,Mo grindar
+http://data.europa.eu/949/sectionOfLine/d355c769ee,5.005E0,SESkrp,Skogstorp,SEEt,Eskilstuna central
+http://data.europa.eu/949/sectionOfLine/d3d339d461,5.338E0,SESal,Svalöv,SETp,Teckomatorp
+http://data.europa.eu/949/sectionOfLine/d42cb30407,3.578E0,SEÖx,Öxnered,SEVg,Vänersborg central
+http://data.europa.eu/949/sectionOfLine/d47ad649e0,3.767E0,SEBdn,Bodens central,SESvb,Södra Svartbyn
+http://data.europa.eu/949/sectionOfLine/d4eb0efb16,2.629E0,SEVhe,Västerhaninge,SEJbo,Jordbro
+http://data.europa.eu/949/sectionOfLine/d502b5210d,1.2356E1,SETvä,Tvärålund,SEVdn,Vindeln
+http://data.europa.eu/949/sectionOfLine/d51c5b36e8,5.991E0,SEBib,Billeberga,SETp,Teckomatorp
+http://data.europa.eu/949/sectionOfLine/d5249d3d48,1.0552E1,SESlnä,Sellnäs,SEUly,Ulvshyttan
+http://data.europa.eu/949/sectionOfLine/d69fec3945,6.51E0,SEHnd,Handen,SESkg,Skogås
+http://data.europa.eu/949/sectionOfLine/d6d31ae46d,1.3837E1,SEHul,Hult,SEHvd,Hjältevad
+http://data.europa.eu/949/sectionOfLine/d6ee004077,5.656E0,SEOsö,Ovansjö,SEÅg,Ånge
+http://data.europa.eu/949/sectionOfLine/d7284b502b,1.0714E1,SEJn,Järna,SEMö,Mölnbo
+http://data.europa.eu/949/sectionOfLine/d77bcb8006,2.1173E1,SEVfo,Viskafors,SESee,Skene
+http://data.europa.eu/949/sectionOfLine/d77eb1183a,1.0457E1,SEGk,Göteborg Kville,SESve,Säve
+http://data.europa.eu/949/sectionOfLine/d7a3241d10,1.1678E1,SEÖvm,Överum,SEGal,Gamleby
+http://data.europa.eu/949/sectionOfLine/d7cb4f4380,1.0025E1,SEStä,Sandträsk,SEGlt,Gullträsk
+http://data.europa.eu/949/sectionOfLine/d97eead20a,1.9578E1,SERym,Rydaholm,SEAv,Alvesta
+http://data.europa.eu/949/sectionOfLine/d9c20545f4,7.256E0,SEJnt,Järneträsk,SEKtä,Korsträsk
+http://data.europa.eu/949/sectionOfLine/d9c236a41b,7.238E0,SEVåb,Vålberg,SEGms,Grums
+http://data.europa.eu/949/sectionOfLine/d9ccc9ce46,6.907E0,SEGä,Gävle central,SEFär,Fliskär
+http://data.europa.eu/949/sectionOfLine/d9e09936f8,3.829E0,SENst,Stockholms norra,SEVn,Värtan
+http://data.europa.eu/949/sectionOfLine/da4b1349cb,7.863E0,SEHös,Hössjön,SENoe,Norrmjöle
+http://data.europa.eu/949/sectionOfLine/da77f3bce2,1.1996E1,SEVe,Väse,SESrr,Skattkärr
+http://data.europa.eu/949/sectionOfLine/da8268ae99,6.705E0,SESde,Sköldinge,SESpn,Stolpstugan
+http://data.europa.eu/949/sectionOfLine/da89c797d6,5.79E0,SERob,Roback,SEHå,Håsjö
+http://data.europa.eu/949/sectionOfLine/daa61649b4,3.718E0,SENyå,Nyåker,SEÖä,Öreälv
+http://data.europa.eu/949/sectionOfLine/daaf058420,6.352E0,SEJu,Jularbo,SEFs,Fors
+http://data.europa.eu/949/sectionOfLine/dae7389805,5.804E0,SEVm,Vattjom,SETöv,Töva
+http://data.europa.eu/949/sectionOfLine/dafa1cc917,5.944E0,SEVru,Vekerum,SEKh,Karlshamn
+http://data.europa.eu/949/sectionOfLine/dafd117dfb,1.6022E1,SEKeb,Kejsarbäcken,SEHlf,Hällefors
+http://data.europa.eu/949/sectionOfLine/db551442a7,1.2913E1,SEFgc,Fagersta central,SEDn,Dagarn
+http://data.europa.eu/949/sectionOfLine/db92e9dbfd,4.298E0,SEVia,Via,SESten,Stegsskogen
+http://data.europa.eu/949/sectionOfLine/db982486c4,8.357E0,SEKoj,Kosjärv,SERan,Rian
+http://data.europa.eu/949/sectionOfLine/dc255d6d87,1.3359E1,SESmo,Strömsbro,SEOsl,Oslättfors
+http://data.europa.eu/949/sectionOfLine/dcaebb9a93,2.653E0,SETu,Tumba,SESödy,Söderby
+http://data.europa.eu/949/sectionOfLine/dcf9eac1c9,5.692E0,SEBaa,Barkåkra,SEÄ,Ängelholm
+http://data.europa.eu/949/sectionOfLine/dd00247255,2.384E0,SEU,Uppsala central,SEUna,Uppsala norra
+http://data.europa.eu/949/sectionOfLine/dd240cf519,2.0168E1,SEVre,Vrena,SESii,Silinge
+http://data.europa.eu/949/sectionOfLine/dd7d7a0f4d,9.37E0,SEFå,Frillesås,SEVrö,Värö
+http://data.europa.eu/949/sectionOfLine/ddbf0f4f23,1.2657E1,SEStv,Stavre,SEGö,Gällö
+http://data.europa.eu/949/sectionOfLine/ddf2abf29a,1.8384E1,SEKas,Kalmar södra,SERby,Rockneby
+http://data.europa.eu/949/sectionOfLine/de04cf075b,2.3E0,SESvb,Södra Svartbyn,SESän,Sävastklinten
+http://data.europa.eu/949/sectionOfLine/de25bc2b6f,8.633E0,SEBlgc,Borlänge central,SESlnä,Sellnäs
+http://data.europa.eu/949/sectionOfLine/de9c95efc6,3.411E0,SEGau,Garnudden,SEDån,Dånviken
+http://data.europa.eu/949/sectionOfLine/dea4e80f21,9.068E0,SESkn,Skänninge,SEMy,Mjölby
+http://data.europa.eu/949/sectionOfLine/deb8df66fb,2.4957E1,SEAmk,Arnemark,SEPtå,Piteå
+http://data.europa.eu/949/sectionOfLine/def21e4de1,2.773E1,SEHls,Hällnäs,SEÅm,Åmsele
+http://data.europa.eu/949/sectionOfLine/df0fb7a9d9,1.1132E1,SEBrh,Brattheden,SEVso,Virsbo
+http://data.europa.eu/949/sectionOfLine/df4d4e9e5e,8.805E0,SEÖx,Öxnered,SEThn,Trollhättan
+http://data.europa.eu/949/sectionOfLine/df6296da93,1.7248E1,SEBor,Bor,SERym,Rydaholm
+http://data.europa.eu/949/sectionOfLine/dfbf7e90ad,9.22E0,SEKia,Kirunavaara,SEPea,Peuravaara
+http://data.europa.eu/949/sectionOfLine/dfcceb9318,2.8218E1,SEN,Nässjö central,SEEsn,Ekenässjön
+http://data.europa.eu/949/sectionOfLine/e0a14fd15e,1.018E1,SELgm,Linghem,SELp,Linköpings central
+http://data.europa.eu/949/sectionOfLine/e0fbc010e8,2.864E0,SEMru,Mörrum,SEVru,Vekerum
+http://data.europa.eu/949/sectionOfLine/e11e6bb3ba,3.1679E1,SELöb,Lövberga,SEHtg,Hoting
+http://data.europa.eu/949/sectionOfLine/e12f4e15f5,1.1428E1,SEHkl,Hudiksvall,SEVia,Via
+http://data.europa.eu/949/sectionOfLine/e155964182,4.0077E1,SEThd,Tallhed,SEÄlo,Älvho
+http://data.europa.eu/949/sectionOfLine/e16f52dfa0,5.904E0,SEBög,Brännögård,SETou,Torup
+http://data.europa.eu/949/sectionOfLine/e214f35ab8,1.386E1,SEGop,Grästorp,SEHåp,Håkantorp
+http://data.europa.eu/949/sectionOfLine/e253a7b7d8,1.2217E1,SEBt,Baggetorp,SEVr,Vingåker
+http://data.europa.eu/949/sectionOfLine/e2f6ac7adc,8.698E0,SEÅh,Åshammar,SEJb,Järbo
+http://data.europa.eu/949/sectionOfLine/e301fb7e27,2.811E0,SEMgb,Malmö godsbangård,SEMc,Malmö central
+http://data.europa.eu/949/sectionOfLine/e31ac1b67b,1.0847E1,SELsn,Losesjön,SEMyra,Myra
+http://data.europa.eu/949/sectionOfLine/e35e390048,9.011E0,SERk,Rörvik,SEGrd,Grevaryd
+http://data.europa.eu/949/sectionOfLine/e3a295e3c5,1.679E0,SESo,Solna,SEUdl,Ulriksdal
+http://data.europa.eu/949/sectionOfLine/e3e02ef564,3.932E0,SEUdl,Ulriksdal,SEHel,Helenelund
+http://data.europa.eu/949/sectionOfLine/e43ae8ae98,1.1874E1,SEAx,Axmarby,SESäu,Sunnäsbruk
+http://data.europa.eu/949/sectionOfLine/e44acec62a,6.86E-1,SELom,Lomsmyren,SEWibe,Wibe
+http://data.europa.eu/949/sectionOfLine/e48fd55a41,1.1085E1,SEDj,Dala-Järna,SEVo,Vansbro
+http://data.europa.eu/949/sectionOfLine/e4c0d2ade4,1.6391E1,SESbl,Skärblacka,SEFg,Finspång
+http://data.europa.eu/949/sectionOfLine/e53d899428,9.581E0,SEGlt,Gullträsk,SELkä,Lakaträsk
+http://data.europa.eu/949/sectionOfLine/e548b5f863,9.14E0,SESto,Storträsk,SEThm,Träskholm
+http://data.europa.eu/949/sectionOfLine/e56568fd70,3.8554E1,SELms,Lomselenäs,SESrs,Sorsele
+http://data.europa.eu/949/sectionOfLine/e634073b4e,6.211E0,SELre,Lästringe,SETba,Tystberga
+http://data.europa.eu/949/sectionOfLine/e69dab5812,1.15E1,SELå,Laxå,SEHs,Hasselfors
+http://data.europa.eu/949/sectionOfLine/e6ab7905ff,8.173E0,SEMr,Märsta,SEMyn,Myrbacken
+http://data.europa.eu/949/sectionOfLine/e6de9719a5,2.201E0,SEUågb,Umeå godsbangård,SEUå,Umeå central
+http://data.europa.eu/949/sectionOfLine/e6f2971de5,3.219E0,SEHg,Hagaström,SENvl,Norra Valbo
+http://data.europa.eu/949/sectionOfLine/e70d7f793e,2.0845E1,SEGdl,Geijersdal,SESdm,Sandmon
+http://data.europa.eu/949/sectionOfLine/e729af12fa,1.738E0,SESän,Sävastklinten,SESvt,Sävast
+http://data.europa.eu/949/sectionOfLine/e737638f79,4.327E0,SEHål,Hållsta,SESkrp,Skogstorp
+http://data.europa.eu/949/sectionOfLine/e787df965b,4.543E0,SEGia,Gideåbacka,SEHumn,Husums norra
+http://data.europa.eu/949/sectionOfLine/e79feac050,6.849E0,SEKlv,Kilvo,SENrt,Nuortikon
+http://data.europa.eu/949/sectionOfLine/e7c78bca86,9.346E0,SESbk,Stenbacken,SEKpe,Kaisepakte
+http://data.europa.eu/949/sectionOfLine/e801ad5f7e,9.643E0,SELtk,Långträsk,SESbi,Storblåliden
+http://data.europa.eu/949/sectionOfLine/e8d6a9b070,1.5299E1,SENl,Nelhammar,SEÖvm,Överum
+http://data.europa.eu/949/sectionOfLine/e8dc56034d,2.933E0,SEVid,Västra Ingelstad,SEÖg,Östra Grevie
+http://data.europa.eu/949/sectionOfLine/e8e4f07334,1.0681E1,SEFgå,Fagerås,SEHbd,Högboda
+http://data.europa.eu/949/sectionOfLine/e91a39b5fe,6.211E0,SEOxm,Oxmyran,SEÖä,Öreälv
+http://data.europa.eu/949/sectionOfLine/e98a1d0f1e,1.419E0,SECr,Kristianstads central,SECrs,Kristianstads södra
+http://data.europa.eu/949/sectionOfLine/e9ef7593b4,5.966E0,SEFl,Flädie,SELma,Lomma
+http://data.europa.eu/949/sectionOfLine/e9fa908877,1.4869E1,SEStö,Strångsjö,SESmt,Simonstorp
+http://data.europa.eu/949/sectionOfLine/ea0f151e49,1.1534E1,SEHe,Heberg,SEBp,Brännarp
+http://data.europa.eu/949/sectionOfLine/ea651259db,2.167E0,SEBmo,Båramo,SESyd,Skillingaryd
+http://data.europa.eu/949/sectionOfLine/ea7abf98d4,5.278E0,SESsä,Segersäng,SEHfa,Hemfosa
+http://data.europa.eu/949/sectionOfLine/ea8be88735,1.528E0,SEFsb,Fosieby,SELrp,Lockarp
+http://data.europa.eu/949/sectionOfLine/eaf4c5a337,6.393E0,SEKon,Kolmården,SEGtå,Getå
+http://data.europa.eu/949/sectionOfLine/eb71184212,7.858E0,SEArnc,Arlanda central,SE00111,TRV-Atrain border Myrbacken
+http://data.europa.eu/949/sectionOfLine/eb9cb647e7,9.73E0,SETnk,Torneträsk,SESbk,Stenbacken
+http://data.europa.eu/949/sectionOfLine/ebae45e789,2.313E0,SEKud,Klingerud,SESån,Stenåsen
+http://data.europa.eu/949/sectionOfLine/ebcae771f7,3.187E0,SEHpbg,Hallsbergs personbangård,SEHrbg,Hallsbergs rangerbangård
+http://data.europa.eu/949/sectionOfLine/ec169d8592,7.808E0,SEKpg,Kopparberg,SEStl,Ställdalen
+http://data.europa.eu/949/sectionOfLine/ec2c7994c8,6.542E0,SEÖvö,Övsjö,SEKln,Kälarne
+http://data.europa.eu/949/sectionOfLine/ec58d32177,6.084E0,SESid,Silverdalens bruk,SEHud,Hulingsryd
+http://data.europa.eu/949/sectionOfLine/ed65c6e1b9,3.3754E1,SELit,Lit,SEMfn,Munkflohögen
+http://data.europa.eu/949/sectionOfLine/ed99f7e53c,1.6062E1,SEHrm,Hargshamn,SEHak,Hallstavik
+http://data.europa.eu/949/sectionOfLine/ed9c9811d3,4.464E0,SERäp,Räppe,SEVö,Växjö
+http://data.europa.eu/949/sectionOfLine/edd9ca119e,3.388E0,SEHön,Högdalen,SEÄs,Älvsjö
+http://data.europa.eu/949/sectionOfLine/edf189cc36,1.8506E1,SERf,Rimforsa,SEKisa,Kisa
+http://data.europa.eu/949/sectionOfLine/ee182dde73,1.0107E1,SESäu,Sunnäsbruk,SEVv,Vallvik
+http://data.europa.eu/949/sectionOfLine/ee36e37b92,4.181E0,SEGua,Gullberna,SECk,Karlskrona central
+http://data.europa.eu/949/sectionOfLine/ee7b6d99d0,1.5831E1,SEVäy,Västeraspby,SELkm,Lökom
+http://data.europa.eu/949/sectionOfLine/ee9b03c02e,1.092E0,SETmö,Tomteboda övre,SEHuv,Huvudsta
+http://data.europa.eu/949/sectionOfLine/ee9b545f11,2.9444E1,SESvk,Svenstavik,SEFkr,Fåker
+http://data.europa.eu/949/sectionOfLine/eeb2e436a9,1.1612E1,SESru,Skruv,SEEm,Emmaboda
+http://data.europa.eu/949/sectionOfLine/eed33b7211,8.317E0,SECrgb,Kristianstad GBG,SEFki,Fjälkinge
+http://data.europa.eu/949/sectionOfLine/eeedc842c3,1.4328E1,SEÅt,Åmotfors,SECg,Charlottenberg
+http://data.europa.eu/949/sectionOfLine/ef487a4c83,4.408E0,SEGk,Göteborg Kville,SEGli,Göteborg Lindholmen
+http://data.europa.eu/949/sectionOfLine/efc286eff4,3.745E0,SEUvn,Ursviken,SESöv,Skelleftehamns övre
+http://data.europa.eu/949/sectionOfLine/f0038ce8a7,4.948E0,SEÅgy,Ångebyn,SEMdl,Moradal
+http://data.europa.eu/949/sectionOfLine/f01cbbc96c,5.809E0,SEKil,Kil,SEFgå,Fagerås
+http://data.europa.eu/949/sectionOfLine/f06c24d8db,1.1258E1,SEO,Osby,SEHv,Hästveda
+http://data.europa.eu/949/sectionOfLine/f0a2717a70,1.5138E1,SEFod,Forsheda,SERft,Reftele
+http://data.europa.eu/949/sectionOfLine/f107887267,5.369E0,SEGrm,Grimsås,SEHet,Hestra
+http://data.europa.eu/949/sectionOfLine/f121403ef3,3.231E0,SEKln,Kälarne,SEVnt,Vackernäset
+http://data.europa.eu/949/sectionOfLine/f174c463ab,8.692E0,SEKäe,Källene,SELsn,Losesjön
+http://data.europa.eu/949/sectionOfLine/f19b04c8c8,4.252E0,SEÄbg,Ängelsberg,SESnt,Snyten
+http://data.europa.eu/949/sectionOfLine/f1b0a6cbd2,1.0506E1,SENkt,Näverkärret,SESba,Spannarboda
+http://data.europa.eu/949/sectionOfLine/f1c3e9c2b5,5.841E0,SEKgd,Kungsgården,SESv,Storvik
+http://data.europa.eu/949/sectionOfLine/f1d9200cde,6.752E0,SERmtp,Regumatorp,SESs,Stenstorp
+http://data.europa.eu/949/sectionOfLine/f2c0f7ed5e,1.2665E1,SEKb,Kungsbacka,SELek,Lekarekulle
+http://data.europa.eu/949/sectionOfLine/f2d61c652a,1.3086E1,SELså,Ljuså,SEGrs,Gransjö
+http://data.europa.eu/949/sectionOfLine/f32170a42b,1.1016E1,SEAhm,Aleholm,SESy,Stockaryd
+http://data.europa.eu/949/sectionOfLine/f32e33be49,2.385E0,SEFör,Förslöv,SEVip,Viarp
+http://data.europa.eu/949/sectionOfLine/f344ad57ee,1.922E1,SETli,Tomelilla,SEY,Ystad
+http://data.europa.eu/949/sectionOfLine/f3474d607d,8.761E0,SELmm,Lemmeströ,SESrp,Skurup
+http://data.europa.eu/949/sectionOfLine/f442cb22b7,2.185E0,SEGbm,Göteborg Marieholm,SEGas,Gamlestaden
+http://data.europa.eu/949/sectionOfLine/f447308483,7.271E0,SEHsd,Härnösands central,SESvj,Svedje
+http://data.europa.eu/949/sectionOfLine/f44bcf276c,6.759E0,SEÖså,Österås,SEFsm,Forsmo
+http://data.europa.eu/949/sectionOfLine/f462d579cd,1.4923E1,SETb,Tillberga,SERt,Ransta
+http://data.europa.eu/949/sectionOfLine/f48c385951,6.244E0,SESmj,Smedjebacken,SEHge,Hagge
+http://data.europa.eu/949/sectionOfLine/f4e0abe2a1,1.3557E1,SEPå,Pålsboda,SEHpbg,Hallsbergs personbangård
+http://data.europa.eu/949/sectionOfLine/f4e23a38cd,8.94E0,SEGvc,Gällivare central,SEKos,Koskullskulle
+http://data.europa.eu/949/sectionOfLine/f580c9e2c6,6.469E0,SEEt,Eskilstuna central,SEFok,Folkesta
+http://data.europa.eu/949/sectionOfLine/f592903d2d,3.581E0,SESkg,Skogås,SEFas,Farsta strand
+http://data.europa.eu/949/sectionOfLine/f5cc668ea0,7.922E0,SEHfj,Hamrångefjärden,SEKrl,Kringlan
+http://data.europa.eu/949/sectionOfLine/f64ffac7ba,5.604E0,SEBsb,Bensjöbacken,SEBä,Bräcke
+http://data.europa.eu/949/sectionOfLine/f6eebad2ae,1.4797E1,SESmt,Simonstorp,SEÅbs,Åby södra
+http://data.europa.eu/949/sectionOfLine/f6fb4e1522,2.0543E1,SEApt,Aptas,SEMtn,Mertainen
+http://data.europa.eu/949/sectionOfLine/f7c104415e,5.052E0,SETeo,Torebo,SEFabp,Falkenberg personstation
+http://data.europa.eu/949/sectionOfLine/f81158e304,3.49E0,SEUts,Utsikten,SETu,Tumba
+http://data.europa.eu/949/sectionOfLine/f85ed5dd09,1.1548E1,SEFls,Flisby,SEVim,Vimnarp
+http://data.europa.eu/949/sectionOfLine/f89abaac44,1.557E0,SEWibe,Wibe,SEMrai,Mora kommuns industrispår
+http://data.europa.eu/949/sectionOfLine/f89fed5ea6,8.174E0,SESten,Stegsskogen,SEHåg,Harmånger
+http://data.europa.eu/949/sectionOfLine/f8ae9d50c6,3.042E0,SEÄfs,Äggfors,SEMi,Mörsil
+http://data.europa.eu/949/sectionOfLine/f90cea58bf,1.3253E1,SEHet,Hestra,SEGnö,Gnosjö
+http://data.europa.eu/949/sectionOfLine/f943cccfd5,1.812E0,SESär,Sävenäs rangerbangård,SEGsv,Göteborg Sävenäs
+http://data.europa.eu/949/sectionOfLine/f946303c05,5.508E0,SETb,Tillberga,SEVån,Västerås norra
+http://data.europa.eu/949/sectionOfLine/f94c21984f,1.0011E1,SEFjå,Fjällåsen,SELab,Lappberg
+http://data.europa.eu/949/sectionOfLine/f950b44080,6.953E0,SELs,Ljusdal,SETl,Tallåsen
+http://data.europa.eu/949/sectionOfLine/f973d28b42,6.554E0,SETbo,Tobo,SESäp,Skärpan
+http://data.europa.eu/949/sectionOfLine/f9938aae7d,1.2506E1,SEHan,Harasjön,SEHäb,Hämrasviken
+http://data.europa.eu/949/sectionOfLine/f9e02af020,1.1907E1,SEDl,Dingle,SERbh,Rabbalshede
+http://data.europa.eu/949/sectionOfLine/f9ea5f81dc,8.174E0,SELve,Lovene,SEJps,Järpås
+http://data.europa.eu/949/sectionOfLine/fa3415eca7,1.1729E1,SEMsn,Medskogsheden,SEOb,Ockelbo
+http://data.europa.eu/949/sectionOfLine/fa5b72f100,7.492E0,SEEbg,Enstaberga,SEJår,Jönåker
+http://data.europa.eu/949/sectionOfLine/fa9ef33ec6,1.06E-1,EU00141,Peberholm gränsen,SEPhm,Peberholm
+http://data.europa.eu/949/sectionOfLine/faab106eec,1.0188E1,SEVld,Vinlidsberg,SESum,Storuman
+http://data.europa.eu/949/sectionOfLine/fac133c416,3.7416E1,SEKat,Kattisavan,SEGun,Gunnarn
+http://data.europa.eu/949/sectionOfLine/fb0864f2e1,7.48E0,SEAv,Alvesta,SEGm,Gemla
+http://data.europa.eu/949/sectionOfLine/fb0e1c1c3a,1.977E0,SEJäy,Järlövsby,SEVdi,Veddige
+http://data.europa.eu/949/sectionOfLine/fb3e69d859,3.004E0,SEBkb,Barkarby,SEJkb,Jakobsberg
+http://data.europa.eu/949/sectionOfLine/fc031a1184,1.4603E1,SEGö,Gällö,SEPl,Pilgrimstad
+http://data.europa.eu/949/sectionOfLine/fc1ec21914,1.2673E1,SELp,Linköpings central,SEVsd,Vikingstad
+http://data.europa.eu/949/sectionOfLine/fc46f1dd7b,6.428E0,SEJö,Jönköpings central,SEHka,Huskvarna
+http://data.europa.eu/949/sectionOfLine/fc5b107fd5,8.447E0,SEBn,Bollnäs,SELot,Lottefors
+http://data.europa.eu/949/sectionOfLine/fcad5b6cb1,9.281E0,SETns,Tranås,SEGp,Gripenberg
+http://data.europa.eu/949/sectionOfLine/fcb1aec45a,5.981E0,SEKx,Kalixfors,SERsi,Råtsi
+http://data.europa.eu/949/sectionOfLine/fd1bb51848,4.07E0,SEKap,Karpalund,SECr,Kristianstads central
+http://data.europa.eu/949/sectionOfLine/fd1dfe678b,1.496E0,SEKe,Karlberg,SETmö,Tomteboda övre
+http://data.europa.eu/949/sectionOfLine/fd475ab5f0,9.129E0,SEBln,Björkliden,SEKå,Kopparåsen
+http://data.europa.eu/949/sectionOfLine/fd5199df32,1.6886E1,SEMöa,Mörlunda,SEBg,Berga
+http://data.europa.eu/949/sectionOfLine/fd89e50dce,1.1307E1,SEOrs,Orsa,SEThd,Tallhed
+http://data.europa.eu/949/sectionOfLine/fdcd729247,3.0263E1,SEMras,Morastrand,SEBbe,Blyberg
+http://data.europa.eu/949/sectionOfLine/fdf373ca1b,7.096E0,SEKhy,Klenshyttan,SEGg,Grängesberg
+http://data.europa.eu/949/sectionOfLine/fe12c78867,2.814E0,SEHrt,Harrträsk,SEKaa,Koijuvaara
+http://data.europa.eu/949/sectionOfLine/fe57f967f7,7.614E0,SELsl,Långsele,SEÖså,Österås
+http://data.europa.eu/949/sectionOfLine/fe5b65c5d9,1.0157E1,SEBih,Billesholm,SEKd,Kågeröd
+http://data.europa.eu/949/sectionOfLine/fe688046aa,4.427E0,SESäy,Säby,SEU,Uppsala central
+http://data.europa.eu/949/sectionOfLine/fed581f97f,3.897E0,SEKvi,Kvidinge,SEKäb,Kärreberga
+http://data.europa.eu/949/sectionOfLine/fee34a49bd,8.395E0,SEBrl,Brålanda,SEFdf,Frändefors
+http://data.europa.eu/949/sectionOfLine/ff6ff559ce,2.824E0,SEPöb,Pölsebo,SEGsh,Göteborg Skandiahamnen
+http://data.europa.eu/949/sectionOfLine/ffa44f2fbf,8.254E0,SEÅre,Åre,SEDu,Duved
+http://data.europa.eu/949/sectionOfLine/ffb5e9e95e,3.611E0,SEHrc,Herrljunga central,SEHrv,Herrljunga västra
+http://data.europa.eu/949/sectionOfLine/fff2e774e9,1.3377E1,SEYö,Yttersjön,SEEtk,Ekträsk

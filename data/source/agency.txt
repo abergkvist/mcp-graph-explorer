@@ -1,0 +1,20 @@
+agency_id,agency_name
+74,SJ
+76,Vy Norge
+253,Östgötatrafiken
+254,Jönköpings Länstrafik
+265,Värmlandstrafik
+268,X-trafik
+276,Skånetrafiken
+279,Västtrafik
+287,Arlanda Express
+300,Öresundståg
+313,Mälartåg
+325,Tåg i Bergslagen
+380,Snälltåget
+513,Norrtåg
+583,Krösatåg
+648,Krösatågen Öst
+781,SJ Nord
+812,VR Snabbtåg
+831,Krösatågen Syd

@@ -1,6 +1,6 @@
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import neo4j from "neo4j-driver";
 import { describe, expect, it, vi } from "vitest";
 import { loadConfig } from "../src/config.ts";
@@ -39,11 +39,30 @@ describe("config, dialects and parameters", () => {
     expect(adapterFor("arcadedb").idExpr("a")).toBe("elementId(a)");
   });
   it("is read-only unless write mode is chosen explicitly", () => {
+    const bolt = { GRAPH_URI: "bolt://x" };
     expect(loadConfig({}).accessMode).toBe("read");
-    expect(loadConfig({ GRAPH_ACCESS_MODE: "write" }).accessMode).toBe("write");
-    expect(() => loadConfig({ GRAPH_ACCESS_MODE: "rw" })).toThrow(/GRAPH_ACCESS_MODE/);
+    expect(loadConfig(bolt).accessMode).toBe("read");
+    expect(loadConfig({ ...bolt, GRAPH_ACCESS_MODE: "write" }).accessMode).toBe("write");
+    expect(() => loadConfig({ ...bolt, GRAPH_ACCESS_MODE: "rw" })).toThrow(/GRAPH_ACCESS_MODE/);
     expect(loadConfig({ GRAPH_DIALECT: "arcadedb" }).dialect).toBe("arcadedb");
     expect(() => loadConfig({ GRAPH_DIALECT: "arango" })).toThrow(/neo4j, memgraph, arcadedb/);
+  });
+  it("picks Relate only when no connection setting is given", () => {
+    expect(loadConfig({})).toMatchObject({ relate: {}, dialect: "relate", uri: "relate:example", accessMode: "read" });
+    expect(loadConfig({ GRAPH_URI: "", GRAPH_STORE: "" }).relate).toEqual({});
+    for (const name of ["GRAPH_URI", "GRAPH_USER", "GRAPH_PASSWORD", "GRAPH_DATABASE", "GRAPH_DIALECT"]) {
+      const config = loadConfig({ [name]: name === "GRAPH_DIALECT" ? "neo4j" : "x" });
+      expect(config.relate).toBeUndefined();
+      expect(config.dialect).toBe("neo4j");
+    }
+  });
+  it("resolves GRAPH_STORE and keys the state by it", () => {
+    const store = resolve("graphs/mine.rl");
+    expect(loadConfig({ GRAPH_STORE: "graphs/mine.rl" })).toMatchObject({ relate: { store }, uri: `relate:${store}` });
+  });
+  it("refuses settings that do not go together", () => {
+    expect(() => loadConfig({ GRAPH_STORE: "a.rl", GRAPH_URI: "bolt://x" })).toThrow(/GRAPH_STORE.*GRAPH_URI/);
+    expect(() => loadConfig({ GRAPH_ACCESS_MODE: "write" })).toThrow(/Write mode.*GRAPH_URI/);
   });
 });
 

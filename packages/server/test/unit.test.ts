@@ -4,7 +4,7 @@ import { join } from "node:path";
 import neo4j from "neo4j-driver";
 import { describe, expect, it } from "vitest";
 import { loadConfig } from "../src/config.ts";
-import { adapterFor } from "../src/dialect.ts";
+import { adapterFor } from "../src/dialects/index.ts";
 import { applyLimits } from "../src/limits.ts";
 import { queryData, runCypher } from "../src/query.ts";
 import { createSelectionStore } from "../src/selection.ts";
@@ -33,12 +33,15 @@ describe("config, dialects and parameters", () => {
     expect(adapterFor("memgraph").idExpr("a")).toBe("id(a)");
     expect(adapterFor("memgraph").toIdParam("12")).toEqual(neo4j.int(12));
     expect(adapterFor("memgraph").toIdParam("4:abc:1")).toBeUndefined();
+    expect(adapterFor("arcadedb").name).toBe("arcadedb");
+    expect(adapterFor("arcadedb").idExpr("a")).toBe("elementId(a)");
   });
   it("is read-only unless write mode is chosen explicitly", () => {
     expect(loadConfig({}).accessMode).toBe("read");
     expect(loadConfig({ GRAPH_ACCESS_MODE: "write" }).accessMode).toBe("write");
     expect(() => loadConfig({ GRAPH_ACCESS_MODE: "rw" })).toThrow(/GRAPH_ACCESS_MODE/);
-    expect(() => loadConfig({ GRAPH_DIALECT: "arango" })).toThrow(/GRAPH_DIALECT/);
+    expect(loadConfig({ GRAPH_DIALECT: "arcadedb" }).dialect).toBe("arcadedb");
+    expect(() => loadConfig({ GRAPH_DIALECT: "arango" })).toThrow(/neo4j, memgraph, arcadedb/);
   });
 });
 

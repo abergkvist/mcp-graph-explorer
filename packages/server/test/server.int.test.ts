@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Config } from "../src/config.ts";
-import { adapterFor } from "../src/dialect.ts";
+import { adapterFor } from "../src/dialects/index.ts";
 import { createRunner, type QueryRunner } from "../src/runner.ts";
 import { createSelectionStore } from "../src/selection.ts";
 import { createServer } from "../src/server.ts";
@@ -14,8 +14,7 @@ import { createViewQueryStore } from "../src/view-query.ts";
 const targets: (Config & { name: string; rejectsWrites: boolean })[] = [
   { name: "neo4j", rejectsWrites: true, dialect: "neo4j", uri: "bolt://localhost:7687", user: "neo4j", password: "graphexplorer", accessMode: "read" },
   { name: "memgraph", rejectsWrites: true, dialect: "memgraph", uri: "bolt://localhost:7688", user: "", password: "", accessMode: "read" },
-  // ArcadeDB speaks Neo4j's dialect over BOLT.
-  { name: "arcadedb", rejectsWrites: false, dialect: "neo4j", uri: "bolt://localhost:7692", user: "root", password: "graphexplorer", database: "graph", accessMode: "read" },
+  { name: "arcadedb", rejectsWrites: false, dialect: "arcadedb", uri: "bolt://localhost:7692", user: "root", password: "graphexplorer", database: "graph", accessMode: "read" },
 ];
 
 const runners: QueryRunner[] = [];

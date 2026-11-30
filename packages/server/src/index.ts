@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import { loadConfig } from "./config.ts";
-import { adapterFor } from "./dialect.ts";
+import { adapterFor } from "./dialects/index.ts";
 import { createRunner } from "./runner.ts";
 import { createSelectionStore } from "./selection.ts";
 import { createServer } from "./server.ts";

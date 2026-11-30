@@ -4,7 +4,7 @@ import { McpServer, ResourceTemplate } from "@modelcontextprotocol/server";
 import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
 import { z } from "zod";
 import { LIMITS } from "./config.ts";
-import type { DialectAdapter } from "./dialect.ts";
+import type { DialectAdapter } from "./dialects/index.ts";
 import { applyLimits } from "./limits.ts";
 import { describeSelection, neighborhood } from "./neighbors.ts";
 import { queryData, runCypher } from "./query.ts";

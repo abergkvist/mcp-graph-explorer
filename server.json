@@ -19,7 +19,7 @@
         { "name": "GRAPH_USER", "description": "Login user, empty for no login" },
         { "name": "GRAPH_PASSWORD", "description": "Login password", "isSecret": true },
         { "name": "GRAPH_DATABASE", "description": "Database name, the server default if not set" },
-        { "name": "GRAPH_DIALECT", "description": "Database dialect", "default": "neo4j", "choices": ["neo4j", "memgraph"] },
+        { "name": "GRAPH_DIALECT", "description": "Database dialect", "default": "neo4j", "choices": ["neo4j", "memgraph", "arcadedb"] },
         { "name": "GRAPH_ACCESS_MODE", "description": "read, or write to let queries change and delete data", "default": "read", "choices": ["read", "write"] },
         { "name": "GRAPH_STATE_DIR", "description": "Where the selected node id and your last-run query are kept" }
       ]

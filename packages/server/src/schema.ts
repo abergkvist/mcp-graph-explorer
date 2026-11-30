@@ -1,5 +1,5 @@
 import { toJson, type Dialect, type Json } from "@mcp-graph-explorer/normalizer";
-import type { DialectAdapter } from "./dialect.ts";
+import type { DialectAdapter } from "./dialects/index.ts";
 import type { QueryRunner } from "./runner.ts";
 
 export interface SchemaEntry { name: string; properties: { name: string; examples: Json[] }[] }

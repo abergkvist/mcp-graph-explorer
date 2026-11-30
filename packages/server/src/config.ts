@@ -1,4 +1,5 @@
 import type { Dialect } from "@mcp-graph-explorer/normalizer";
+import { dialects } from "./dialects/index.ts";
 
 export interface Config {
   uri: string;
@@ -34,7 +35,7 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
     user: env.GRAPH_USER ?? "",
     password: env.GRAPH_PASSWORD ?? "",
     database: env.GRAPH_DATABASE || undefined,
-    dialect: oneOf("GRAPH_DIALECT", env.GRAPH_DIALECT, ["neo4j", "memgraph"]),
+    dialect: oneOf("GRAPH_DIALECT", env.GRAPH_DIALECT, Object.keys(dialects)),
     accessMode: oneOf("GRAPH_ACCESS_MODE", env.GRAPH_ACCESS_MODE, ["read", "write"]),
   };
 }

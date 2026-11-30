@@ -2,11 +2,13 @@
 
 Ask questions about your graph database in a chat and see the answer as an interactive graph.
 
-The model writes Cypher, and this MCP server runs it over
-[BOLT](https://neo4j.com/docs/bolt/current/bolt/). The answer is shown as a graph, a table or a
+The model writes Cypher, and this MCP server runs it. The answer is shown as a graph, a table or a
 single value in an [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) view.
 
-- **Databases:** tested with [Neo4j](https://neo4j.com/), [Memgraph](https://memgraph.com/) and
+- **No database needed:** with no settings it opens an example graph in
+  [Relate](https://github.com/relatedb/relate), embedded in the server.
+- **Your database:** tested over [BOLT](https://neo4j.com/docs/bolt/current/bolt/) with
+  [Neo4j](https://neo4j.com/), [Memgraph](https://memgraph.com/) and
   [ArcadeDB](https://arcadedb.com/). Other databases that speak Cypher over BOLT may work.
 - **Clients:** tested with Claude Desktop, Codex desktop and GitHub Copilot in VS Code. The server runs locally
   (stdio); other [clients with MCP Apps support](https://modelcontextprotocol.io/extensions/client-matrix)
@@ -16,10 +18,75 @@ single value in an [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) 
 
 ## Quick start
 
-Requirements: Node 22 or later and an MCP client. **No database?**
-[Start with the example data](#try-it-with-example-data).
+Requirements: Node 22 or later and an MCP client. There is nothing to install: the client downloads
+and starts the server with `npx`, and no database is needed to try it.
 
-There is nothing to install: the client downloads and starts the server with `npx`.
+### Try it
+
+Add the server to your client with no settings. In Claude Desktop, open Settings → Developer → Edit
+Config (`claude_desktop_config.json`); if you already have `mcpServers`, add only `graph-explorer` to
+it.
+
+```json
+{
+  "mcpServers": {
+    "graph-explorer": {
+      "command": "npx",
+      "args": ["-y", "mcp-graph-explorer"]
+    }
+  }
+}
+```
+
+Codex desktop, in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.graph_explorer]
+command = "npx"
+args = ["-y", "mcp-graph-explorer"]
+```
+
+GitHub Copilot in VS Code, in `~/.copilot/mcp-config.json`:
+
+```json
+{
+  "mcpServers": {
+    "graph-explorer": {
+      "type": "local",
+      "command": "npx",
+      "args": ["-y", "mcp-graph-explorer"],
+      "tools": ["get_schema", "query_cypher", "show_result", "get_selection", "get_view_query"]
+    }
+  }
+}
+```
+
+Restart the client and ask for example "Show the whole railway network". The example is a railway
+network with 82 operational points and 84 sections of line in Dalarna and Gävle, Sweden
+([data source](#data)):
+
+```
+(:Station | :Junction)-[:CONNECTS]->(:TrackSection)-[:CONNECTS]->(:Station | :Junction)
+```
+
+Relate runs on macOS and Linux (x64 and arm64) and Windows (x64). **Linux x64 needs glibc 2.39 or
+later**, so for example Ubuntu 22.04 and Debian 12 are too old. Tested on macOS arm64 and, for
+the library and the store, on Linux (Debian 12 arm64, Debian 13 x64).
+
+If a client cannot find `npx` (common with nvm), use its absolute path as `command` (`which npx`).
+
+### Relate mode
+
+The example is a **single Relate file, opened read-only**. It is one artifact
+([data/rinf.rl](https://github.com/abergkvist/mcp-graph-explorer/blob/main/data/rinf.rl)) that can be
+reviewed, committed and shipped in the package, and reading does not change it. In memory would load
+the data at every start and leave nothing to review. A directory store holds several files, and
+nothing here needs to write.
+
+To use your own Relate store, set `GRAPH_STORE` to its path. The server never writes to it.
+
+**Upgrading from 0.1:** if you relied on the default address `bolt://localhost:7687` and set none of
+the connection settings, set `GRAPH_URI`. Otherwise you now get the example graph.
 
 ### Before you connect your database
 
@@ -30,8 +97,7 @@ There is nothing to install: the client downloads and starts the server with `np
 
 ### Claude Desktop
 
-Open Settings → Developer → Edit Config (`claude_desktop_config.json`) and add the server. If you
-already have `mcpServers`, add only `graph-explorer` to it.
+In `claude_desktop_config.json`:
 
 ```json
 {
@@ -107,17 +173,19 @@ Add the server to `~/.copilot/mcp-config.json`:
 The graph view, expanding a node and your own Cypher queries worked in a short test. Asking about the selected
 node and the [model context](#what-the-model-knows-about-the-view) are not verified there.
 
-If a client cannot find `npx` (common with nvm), use its absolute path as `command` (`which npx`).
-
 ### Settings
 
-| Variable | Default | Meaning |
+Setting any of the first five connects to a database over BOLT. With none of them, the server uses
+Relate.
+
+| Variable | Default over BOLT | Meaning |
 |---|---|---|
 | `GRAPH_URI` | `bolt://localhost:7687` | Bolt address |
 | `GRAPH_USER`, `GRAPH_PASSWORD` | empty | Login |
 | `GRAPH_DATABASE` | server default | Database name |
 | `GRAPH_DIALECT` | `neo4j` | `neo4j`, `memgraph` or `arcadedb` |
-| `GRAPH_ACCESS_MODE` | `read` | `read` or `write`, see [Security](#security) |
+| `GRAPH_STORE` | | Path to a Relate store; the bundled example if not set. Not with the settings above |
+| `GRAPH_ACCESS_MODE` | `read` | `read` or `write`, see [Security](#security). Relate is `read` only |
 | `GRAPH_STATE_DIR` | platform data directory | Where the selected node id and your last-run query, with its parameters, are kept |
 
 The dialect says how nodes are identified and how the schema is read. If you use ArcadeDB with
@@ -126,10 +194,9 @@ The dialect says how nodes are identified and how the schema is read. If you use
 With Neo4j, installing [APOC](https://neo4j.com/docs/apoc/current/) is recommended: `get_schema` then
 reads counts, types and connections in one call. Without it the server uses plain Cypher.
 
-## Try it with example data
+## Try the BOLT databases with example data
 
-Needs Docker. The data is a railway network: 82 operational points and 84 sections of line in
-Dalarna and Gävle, Sweden ([data source](#data)).
+Needs Docker. The data is the same railway network as the Relate example.
 
 ```bash
 mkdir graph-explorer-demo && cd graph-explorer-demo
@@ -138,12 +205,8 @@ curl -fsSLO https://raw.githubusercontent.com/abergkvist/mcp-graph-explorer/main
 docker compose up -d neo4j-seed
 ```
 
-```
-(:Station | :Junction)-[:CONNECTS]->(:TrackSection)-[:CONNECTS]->(:Station | :Junction)
-```
-
-Use the configuration above with `"GRAPH_PASSWORD": "graphexplorer"`, then ask for example "Show
-the whole railway network". Stop the database with `docker compose down`.
+Use the Neo4j configuration above with `"GRAPH_PASSWORD": "graphexplorer"`. Stop the database with
+`docker compose down`.
 
 `docker compose up -d` also starts the other two databases with the same data:
 
@@ -196,6 +259,10 @@ data can influence what it does. Therefore the server is read-only unless you sa
 runs every query in a read-mode transaction that is always rolled back, so the database itself
 rejects writes. ArcadeDB is an exception, see below.
 
+With Relate the store is opened read-only and the engine rejects every write. Write mode is not
+supported: the server refuses to start. `LOAD CSV` is not available, so a query cannot read files
+or network addresses.
+
 Memgraph ignores read mode for auto-commit queries. The server uses them only for two fixed statements,
 `SHOW INDEX INFO` and `SHOW CONSTRAINT INFO`, which Memgraph refuses inside a transaction.
 
@@ -245,6 +312,9 @@ At most 1,000 rows, 500 nodes and 2,000 relationships per result, a 30 second qu
 size limit on what the view receives. The model and the view are told how many of
 how many were loaded; above 1,000 rows the total is a lower bound.
 
+- Relate holds the whole result of a query in memory before it is cut, so a query that produces
+  millions of rows can use gigabytes. The 30 second timeout is the only bound.
+- The graph view is untested with Relate in any client.
 - The graph view is untested in clients other than Claude Desktop, Codex desktop and GitHub Copilot in VS Code.
 - In Claude Desktop, the side panel is not available to every organization; the view also works inside the chat.
 - The selected node and your last-run query are shared between chats: the last click or run wins.
@@ -259,7 +329,6 @@ Building from source needs pnpm:
 ```bash
 git clone https://github.com/abergkvist/mcp-graph-explorer.git
 cd mcp-graph-explorer
-docker compose -f docker/compose.yaml up -d
 pnpm install
 pnpm build
 ```
@@ -272,8 +341,9 @@ To run your build, use these in the [configuration](#quick-start), with absolute
 ```
 
 ```bash
-pnpm test               # builds and runs the unit tests
+pnpm test               # builds and runs the unit tests, no database server needed
 pnpm smoke              # packs, installs and starts the package
+node packages/server/scripts/make-store.mjs   # rebuilds data/rinf.rl from docker/seed.cypher
 pnpm test:integration   # needs the databases from docker compose
 pnpm --filter @mcp-graph-explorer/view dev   # the view with example data
 ```
@@ -281,7 +351,7 @@ pnpm --filter @mcp-graph-explorer/view dev   # the view with example data
 | Package | Contents |
 |---|---|
 | `packages/normalizer` | Driver results to a JSON-safe graph and table; no MCP dependencies |
-| `packages/server` | MCP server, dialects, limits |
+| `packages/server` | MCP server, Bolt and Relate runners, dialects, limits |
 | `packages/view` | The view, built into one HTML file (React, shadcn/ui, Sigma, CodeMirror) |
 
 ### Adding a dialect
@@ -310,11 +380,14 @@ Design notes are in [docs/](https://github.com/abergkvist/mcp-graph-explorer/tre
 
 The example network is a subset of the [Register of Infrastructure (RINF)](https://data.europa.eu/949)
 published as open data by the European Union Agency for Railways. It is regenerated with
-`node docker/make-seed.mjs <directory with the RINF CSV exports>`. The direction of `CONNECTS`
+`node docker/make-seed.mjs <directory with the RINF CSV exports>`, and the Relate store is built from
+it. The direction of `CONNECTS`
 follows the start and end of each section in RINF and does not restrict traffic. The data is example
 content: it may be outdated and must not be used for operations.
 
 ## License
 
-[Apache-2.0](https://github.com/abergkvist/mcp-graph-explorer/blob/main/LICENSE) for the code. The RINF data in [docker/seed.cypher](https://github.com/abergkvist/mcp-graph-explorer/blob/main/docker/seed.cypher) is not covered by it;
-the publisher's terms apply.
+[Apache-2.0](https://github.com/abergkvist/mcp-graph-explorer/blob/main/LICENSE) for the code. The RINF data is not covered by it, in
+[docker/seed.cypher](https://github.com/abergkvist/mcp-graph-explorer/blob/main/docker/seed.cypher), in
+[data/rinf.rl](https://github.com/abergkvist/mcp-graph-explorer/blob/main/data/rinf.rl) and in the npm
+package (`dist/example.rl`); the publisher's terms apply.

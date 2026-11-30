@@ -40,5 +40,7 @@ export function demo(kind: string): GraphResult {
   }
   if (kind === "value") return { ...base, table: table(["count(s)"], [[34]]) };
   if (kind === "empty") return { ...base, table: table(["s.name"], []) };
-  return { ...base, ...railway(), table: table(["stations"], [[19]]), meta: { ...base.meta, truncated: kind === "cut" ? ["nodes"] : [] } };
+  const graph = railway();
+  const cut = { nodes: { shown: graph.nodes.length, total: 612 }, moreRows: true as const };
+  return { ...base, ...graph, table: table(["stations"], [[19]]), meta: { ...base.meta, ...(kind === "cut" ? { truncated: ["nodes"], cut } : {}) } };
 }

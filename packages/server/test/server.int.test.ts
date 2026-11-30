@@ -197,6 +197,9 @@ describe.each(targets)("$name", (config) => {
     expect(saved.summary).toContain("Falun central");
     expect(saved.ageSeconds).toBeGreaterThanOrEqual(0);
 
+    await view.call("run_view_query", { answer_query: "UNWIND range(1, 1500) AS i RETURN i" });
+    expect(JSON.parse((await read.call("get_view_query")).text).summary).toContain("tell the user that it is partial");
+
     await view.call("reset_view_query");
     expect((await read.call("get_view_query")).text).toBe(none);
     await view.call("run_view_query", mine);

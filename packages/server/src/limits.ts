@@ -1,4 +1,4 @@
-import type { GraphResult, Json, Truncation } from "@mcp-graph-explorer/normalizer";
+import type { Cut, GraphResult, Json, Truncation } from "@mcp-graph-explorer/normalizer";
 import { LIMITS } from "./config.ts";
 
 const MAX_STRING = 500;
@@ -11,7 +11,19 @@ const shorten = (value: Json): Json => {
   return value;
 };
 
-/** Cuts a result down to what the host can load; every cut is recorded in meta.truncated. */
+/** The largest count up to `max` that `fits`, which holds for all smaller counts. */
+function longest(max: number, fits: (count: number) => boolean): number {
+  let low = 0;
+  let high = max;
+  while (low < high) {
+    const middle = Math.ceil((low + high) / 2);
+    if (fits(middle)) low = middle;
+    else high = middle - 1;
+  }
+  return low;
+}
+
+/** Cuts a result down to what the host can load; meta.truncated and meta.cut record what is missing. */
 export function applyLimits(
   result: GraphResult,
   limits: Pick<typeof LIMITS, "maxNodes" | "maxEdges" | "maxStructuredChars"> | { maxNodes: number; maxEdges: number; maxStructuredChars: number } = LIMITS,
@@ -32,12 +44,22 @@ export function applyLimits(
     truncated.add("edges");
   }
 
-  const build = (): GraphResult => ({
-    nodes,
-    edges,
-    table: { columns: result.table.columns, rows },
-    meta: { ...result.meta, truncated: [...truncated] },
-  });
+  const totals = { nodes: result.nodes.length, edges: result.edges.length, rows: result.table.rows.length };
+  const { nodes: _nodes, edges: _edges, rows: _rows, ...flags } = result.meta.cut ?? {};
+  const build = (): GraphResult => {
+    const shown = { nodes: nodes.length, edges: edges.length, rows: rows.length };
+    const cut: Cut = { ...flags };
+    for (const part of ["nodes", "edges", "rows"] as const) {
+      if (shown[part] < totals[part]) cut[part] = { shown: shown[part], total: totals[part] };
+    }
+    const { cut: _before, ...meta } = result.meta;
+    return {
+      nodes,
+      edges,
+      table: { columns: result.table.columns, rows },
+      meta: { ...meta, truncated: [...truncated], ...(Object.keys(cut).length ? { cut } : {}) },
+    };
+  };
 
   if (size(build()) > limits.maxStructuredChars) {
     const props = <T extends { props: Record<string, Json> }>(item: T) => ({ ...item, props: shorten(item.props) as Record<string, Json> });
@@ -46,12 +68,47 @@ export function applyLimits(
     rows = rows.map((row) => row.map(shorten));
     truncated.add("properties");
   }
-  while (size(build()) > limits.maxStructuredChars && (rows.length || nodes.length)) {
-    if (rows.length && size(rows) >= size(nodes) + size(edges)) {
-      rows = rows.slice(0, Math.floor(rows.length / 2));
-      truncated.add("rows");
-    } else if (nodes.length) keepNodes(Math.floor(nodes.length / 2));
-    else rows = rows.slice(0, Math.floor(rows.length / 2));
-  }
+  if (size(build()) > limits.maxStructuredChars) fit();
   return build();
+
+  /** Shares the space between graph and table, so that neither is emptied to spare the other. */
+  function fit(): void {
+    const full = (total: number) => ({ shown: total, total });
+    // What the result takes without any content, with everything meta could come to hold.
+    const overhead = size({
+      ...build(),
+      nodes: [],
+      edges: [],
+      table: { columns: result.table.columns, rows: [] },
+      meta: {
+        ...result.meta,
+        truncated: ["rows", "nodes", "edges", "properties"],
+        cut: { ...flags, nodes: full(totals.nodes), edges: full(totals.edges), rows: full(totals.rows) },
+      },
+    });
+    const space = limits.maxStructuredChars - overhead;
+    const graphSize = size(nodes) + size(edges);
+    const tableSize = size(rows);
+    const graphSpace = tableSize <= space / 2 ? space - tableSize : Math.min(graphSize, space / 2);
+    const tableSpace = space - Math.min(graphSize, graphSpace);
+
+    const nodeSize = size(nodes);
+    if (graphSize > graphSpace && nodeSize <= graphSpace / 2) {
+      // The relationships take the space: all nodes stay.
+      edges = edges.slice(0, longest(edges.length, (count) => size(edges.slice(0, count)) <= graphSpace - nodeSize));
+      truncated.add("edges");
+    } else if (graphSize > graphSpace) {
+      const all = nodes;
+      const links = edges;
+      const sizeOf = (count: number) => {
+        const ids = new Set(all.slice(0, count).map((n) => n.id));
+        return size(all.slice(0, count)) + size(links.filter((e) => ids.has(e.source) && ids.has(e.target)));
+      };
+      keepNodes(longest(all.length, (count) => sizeOf(count) <= graphSpace));
+    }
+    if (tableSize > tableSpace) {
+      rows = rows.slice(0, longest(rows.length, (count) => size(rows.slice(0, count)) <= tableSpace));
+      truncated.add("rows");
+    }
+  }
 }

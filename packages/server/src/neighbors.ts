@@ -17,7 +17,10 @@ export async function neighborhood(
   const run = await runner.run(cypher, { id, max: max + 1 }, max);
   if (!run.rows.length) return undefined;
   const result = normalize(run, adapter.name);
-  if (run.truncated) result.meta.truncated.push("edges");
+  if (run.truncated) {
+    result.meta.truncated.push("edges");
+    result.meta.cut = { moreNeighbors: true };
+  }
   return result;
 }
 

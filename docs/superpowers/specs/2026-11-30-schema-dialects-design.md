@@ -89,8 +89,14 @@ RETURN type(r) AS type, key, collect(DISTINCT valueType(r[key])) AS types
 ```
 
 **Example values** come from a sample per label and per relationship type
-(``MATCH (n:`Person`) WITH n LIMIT 100 RETURN properties(n)``, backticks in names doubled): up to
-three distinct values, clipped at 80 characters. A rare property may have none.
+(``MATCH (n:`Person`) WITH n LIMIT 1000 RETURN properties(n)``, backticks in names doubled),
+clipped at 80 characters. A rare property may have none.
+
+- A property with few values (at most 10 distinct, each occurring twice or more on average) lists
+  them all as `values seen: "a", "b"`, since they are what one filters on. The wording says that the
+  list comes from a sample.
+- Others show up to three distinct values as `e.g. "a", "b", "c"`, which is enough to show a format
+  such as `dd/MM/yyyy`.
 
 **Memgraph's index commands** are refused inside explicit transactions, which the runner always
 uses. The runner gets a separate auto-commit method for them. Memgraph ignores read mode for
@@ -117,7 +123,7 @@ generic path. The README tells them to switch to `arcadedb`.
 
 ## Documentation and tests
 
-- README (English): `arcadedb` in the settings and examples, how to add a dialect, and APOC as
+- README (English): that more example values are sent to the model, `arcadedb` in the settings and examples, how to add a dialect, and APOC as
   recommended for Neo4j. `get_schema`'s description no longer says "based on a sample".
 - `docker/compose.yaml` enables APOC for Neo4j so that path can be tested.
 - Only necessary tests: the formatting of the output, and that `get_schema` works against each local

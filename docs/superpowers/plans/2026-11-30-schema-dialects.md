@@ -17,7 +17,7 @@
 - Only necessary tests, nothing extra in the repo.
 - `GRAPH_DIALECT` values: `neo4j` (default), `memgraph`, `arcadedb`.
 - Auto-commit queries only for the fixed statements `SHOW INDEX INFO` and `SHOW CONSTRAINT INFO`; never for input from the model or the user.
-- Examples: sample of 100 per label and per relationship type, up to three distinct values, clipped at 80 characters.
+- Examples: sample of 1,000 per label and per relationship type, clipped at 80 characters. At most 10 distinct values with on average two or more occurrences each: all, as `values seen: …`; otherwise up to three, as `e.g. …`.
 - Full reads fall back to the first 10,000 nodes and 10,000 relationships.
 - Commit messages end with `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
 - Unit tests: `pnpm test`. Integration: `docker compose -f docker/compose.yaml up -d`, then `pnpm test:integration`. Always also `pnpm typecheck`.
@@ -113,13 +113,13 @@ MATCH (a)-[r]->(b) WITH a, r, b LIMIT 10000 RETURN labels(a), type(r), labels(b)
 
 Its note: `Based on the first 10,000 nodes and relationships: the schema may be incomplete and counts are of the sample.` With `listsNames`, also call `db.labels()` and `db.relationshipTypes()` and add `Labels not in the sample: A, B` and `Relationship types not in the sample: T` when there are any; if these calls fail, skip them. If the sample fails, let the error through.
 
-Examples: ``MATCH (n:`L`) WITH n LIMIT 100 RETURN properties(n)`` and ``MATCH ()-[r:`T`]->() WITH r LIMIT 100 RETURN properties(r)``, backticks doubled; once per label and once per type. A failing example query is skipped. No examples for `label: null`.
+Examples: ``MATCH (n:`L`) WITH n LIMIT 1000 RETURN properties(n)`` and ``MATCH ()-[r:`T`]->() WITH r LIMIT 1000 RETURN properties(r)``, backticks doubled; once per label and once per type. A failing example query is skipped. No examples for `label: null`.
 
 Formatting:
 
 - Labels by count, largest first, then by name. `properties` and `outgoing` keep a stable order by name and type.
 - `NOT NULL` is removed everywhere in a type name (`LIST<STRING NOT NULL> NOT NULL` becomes `LIST<STRING>`); several types are joined with ` | `.
-- Property: `name: TYPE`, then ` (unique)` or ` (indexed)`, then `, e.g. ` and the examples as JSON, comma separated.
+- Property: `name: TYPE`, then ` (unique)` or ` (indexed)`, then `, values seen: ` or `, e.g. ` (see Global Constraints) and the values as JSON, comma separated.
 - Outgoing: `-[:T {p: TYPE e.g. "a"}]->(:A|B) x200`; no braces without properties; a target without labels is `()`.
 
 `get_schema` description: ``Labels with node counts, property types and example values, indexes, and which labels each relationship connects, in the ${adapter.name} graph database. `notes` says if something may be missing. Call this before writing Cypher for an unfamiliar database.``
@@ -129,6 +129,7 @@ Formatting:
 Add a `schemaRunner(reply: (cypher: string) => unknown[][])` helper: a `QueryRunner` that records every query and returns `{ keys: [], rows: reply(cypher), truncated: false }`; `reply` may throw.
 
 - `formats labels, properties and outgoing relationships`: adapter stub whose `readSchema` returns `Person` (count 2, property `id` with types `["INTEGER NOT NULL"]`, mark `unique`; outgoing `OWNS` to `["Device", "Phone"]`, count 200, property `since: ["DATE NOT NULL"]`) and `Lonely` (count 5); examples reply `{ id: 1 }` and `{ since: "2026-01-01" }`. Expect labels in the order `Lonely, Person`, `properties` `["id: INTEGER (unique), e.g. 1"]`, `outgoing` `['-[:OWNS {since: DATE e.g. "2026-01-01"}]->(:Device|Phone) x200']`.
+- `lists all values of a property with few values`: examples reply six rows alternating `{ s: "a" }`, `{ s: "b" }` give `values seen: "a", "b"`; five rows with five different values give `e.g.` with three.
 - `escapes backticks in names`: label ``a`b c``; a recorded query contains ``(n:`a``b c`)``.
 - `falls back to the sample without valueType`: reply throws for queries containing `valueType`, returns one node row `[["A"], { x: neo4j.int(1) }]` for the node sample. Expect `properties[0]` to start with `x: INTEGER` and `notes[0]` to contain `may be incomplete`.
 - `describes an empty database`: all replies `[]`; `labels` equals `[]`, `notes` equals `[]`.
@@ -239,6 +240,7 @@ Mapping `value` (driver integers need `toJson`): entries with `type: "node"` bec
 - [ ] **Step 1: Update the text**
   - Settings table: `GRAPH_DIALECT` is `neo4j`, `memgraph` or `arcadedb`. Replace the two sentences below the table: the dialect says how nodes are identified and how the schema is read; ArcadeDB users with `neo4j` should switch to `arcadedb`; with Neo4j, installing APOC is recommended.
   - ArcadeDB row under "Try it with example data": `"GRAPH_DIALECT": "arcadedb"`.
+  - "What is sent to the model": `Schema example values` becomes `Schema example values (for properties with few values, up to 10 of them)`.
   - Tool table, `get_schema`: `Labels with counts, property types and examples, indexes, and what each relationship connects`.
   - Under development, a section `### Adding a dialect`: copy a file in `packages/server/src/dialects/`; set `name`, `idExpr`, `toIdParam` and `readSchema` (start from `readGeneric`); register it in `dialects/index.ts`; add the value to `choices` in `server.json`; run `pnpm build`.
 - [ ] **Step 2: Verify.** `pnpm test && pnpm smoke` — PASS. `grep -n 'neo4j` or `memgraph' README.md` finds nothing outdated.

@@ -62,6 +62,10 @@ export const createSigmaRenderer: CreateRenderer = (el, events) => {
   observer.observe(el);
 
   sigma.on("clickNode", ({ node }) => events.onNodeClick(node));
+  sigma.on("doubleClickNode", ({ node, preventSigmaDefault }) => {
+    preventSigmaDefault(); // no zoom on a node; double-click beside the nodes still zooms
+    events.onNodeDoubleClick(node);
+  });
   sigma.on("clickEdge", ({ edge }) => events.onEdgeClick(edge));
   sigma.on("clickStage", () => events.onBackgroundClick());
   sigma.on("enterNode", ({ node }) => events.onNodeHover(node));

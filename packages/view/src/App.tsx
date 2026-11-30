@@ -24,6 +24,9 @@ function Message({ text, error }: { text: string; error?: boolean }) {
   );
 }
 
+/** Just past Sigma's double-click time (300 ms). */
+const PANEL_DELAY_MS = 320;
+
 interface ResultProps {
   result: GraphResult;
   theme: Theme;
@@ -42,11 +45,21 @@ function Result({ result: given, theme, expand, host, userRan = false, editor }:
     const id = import.meta.env.DEV ? new URLSearchParams(location.search).get("select") : null;
     return id ? { kind: "node", id } : null;
   });
-  const [expansion, setExpansion] = useState<{ busy?: boolean; error?: string }>({});
+  // Belongs to a node, so that selecting another one leaves the panel as it is until it switches.
+  const [expansion, setExpansion] = useState<{ id?: string; busy?: boolean; error?: string }>({});
   const [tab, setTab] = useState("graph");
+  // The panel takes room from the graph. For a node it waits until the click cannot be the first of a
+  // double-click, or the node would move away before the second one.
+  const [panelFor, setPanelFor] = useState(selected);
+  useEffect(() => {
+    if (selected?.kind !== "node") return setPanelFor(selected);
+    const timer = setTimeout(() => setPanelFor(selected), PANEL_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [selected]);
+  const inPanel = selected && panelFor;
   const byId = (id: string) => result.nodes.find((n) => n.id === id);
-  const node = selected?.kind === "node" ? byId(selected.id) : undefined;
-  const edge = selected?.kind === "edge" ? result.edges.find((e) => e.id === selected.id) : undefined;
+  const node = inPanel?.kind === "node" ? byId(inPanel.id) : undefined;
+  const edge = inPanel?.kind === "edge" ? result.edges.find((e) => e.id === inPanel.id) : undefined;
   const [search, setSearch] = useState("");
   const [layout, setLayout] = useState<LayoutName>("force");
   const [hidden, setHidden] = useState<Set<string>>(new Set());
@@ -90,21 +103,26 @@ function Result({ result: given, theme, expand, host, userRan = false, editor }:
 
   const select = (next: Selection | null) => {
     setSelected(next);
-    setExpansion({});
     // Claude only knows about nodes; selecting a relationship forgets the earlier node.
     host.selectNode(next?.kind === "node" ? next.id : null);
   };
+  const expanding = useRef(new Set<string>());
   const expandSelected = async (id: string) => {
-    setExpansion({ busy: true });
+    if (expanding.current.has(id)) return; // a second double-click while the first is fetching
+    expanding.current.add(id);
+    setExpansion({ id, busy: true });
     const startedOn = current.current;
     try {
       const extra = await host.expandNode(id);
       if (current.current !== startedOn) return; // belongs to an earlier result
       setResult((now) => mergeGraphs(now, extra));
-      setExpansion({});
+      setExpansion((now) => (now.id === id ? {} : now));
     } catch (error) {
       if (current.current !== startedOn) return;
-      setExpansion({ error: error instanceof Error ? error.message : String(error) });
+      const message = error instanceof Error ? error.message : String(error);
+      setExpansion((now) => (now.id === id ? { id, error: message } : now));
+    } finally {
+      expanding.current.delete(id);
     }
   };
   const showTabs = view === "graph" && result.table.columns.length > 0;
@@ -162,11 +180,11 @@ function Result({ result: given, theme, expand, host, userRan = false, editor }:
               layout={layout}
               onLayout={setLayout}
             />
-            <GraphCanvas result={result} theme={theme} selected={selected} onSelect={select} highlight={matches} hidden={hidden} layout={layout} />
+            <GraphCanvas result={result} theme={theme} selected={selected} onSelect={select} onExpand={(id) => void expandSelected(id)} highlight={matches} hidden={hidden} layout={layout} />
             {node && (
               <NodeDetails
                 node={node}
-                {...expansion}
+                {...(expansion.id === node.id ? expansion : {})}
                 onExpand={() => void expandSelected(node.id)}
                 onClose={() => select(null)}
               />

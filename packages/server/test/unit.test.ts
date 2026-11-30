@@ -96,14 +96,14 @@ const { Node, Relationship } = neo4j.types;
 const node = (id: number) => new Node(neo4j.int(id), ["Station"], {}, `n${id}`);
 const rel = new Relationship(neo4j.int(9), neo4j.int(1), neo4j.int(2), "CONNECTS", {}, "r9", "n1", "n2");
 
-function fakeRunner(answer: unknown[][], accessMode: "read" | "write" = "read") {
+function fakeRunner(answer: unknown[][], accessMode: "read" | "write" = "read", truncated = false) {
   const calls: { cypher: string; write: boolean }[] = [];
   const runner: QueryRunner = {
     accessMode,
     async run(cypher, _params, _maxRows, write = false): Promise<RunResult> {
       calls.push({ cypher, write });
       if (cypher.includes("IN $ids")) return { keys: ["r"], rows: [[rel]], truncated: false };
-      return { keys: ["a", "b"], rows: answer, truncated: false, changes: write ? { nodesCreated: 1 } : undefined };
+      return { keys: ["a", "b"], rows: answer, truncated, changes: write ? { nodesCreated: 1 } : undefined };
     },
     close: async () => {},
   };
@@ -155,6 +155,40 @@ describe("queryData", () => {
   it("says that a write was committed even if processing the result fails", async () => {
     const broken = fakeRunner(null as unknown as unknown[][], "write");
     await expect(queryData(broken.runner, adapter, { query: "Q" })).rejects.toThrow(/committed.*Do not run the query again/);
+  });
+});
+
+describe("telling the model about a cut", () => {
+  const adapter = adapterFor("neo4j");
+  const many = (count: number) => Array.from({ length: count }, (_, i) => [node(i + 1)]);
+  const note = async (rows: unknown[][], truncated = false, mode: "read" | "write" = "read"): Promise<string> =>
+    JSON.parse(await queryData(fakeRunner(rows, mode, truncated).runner, adapter, { query: "Q" })).note;
+
+  it("says what query_cypher got and what the view would show", async () => {
+    const capped = await note(many(300), true);
+    expect(capped).toContain("You got ");
+    expect(capped).toContain("of at least 300 nodes (the query returned more than 1,000 rows)");
+    expect(capped).toContain("show_result would be limited to the first 1,000 rows too");
+    expect(capped).not.toContain("show_result would show about");
+    expect(await note(many(300))).toContain("show_result would show everything.");
+    expect(await note(many(600))).toContain("show_result would show about 500 of 600 nodes.");
+    expect(await note(many(3))).toBeUndefined();
+  });
+  it("does not invent a node total", async () => {
+    const text = await note([[node(1)], [node(1)], [node(1)]], true);
+    expect(text).toMatch(/^You got the first 1,000 rows/);
+    expect(text).not.toMatch(/ of \d+ nodes/);
+  });
+  it("never suggests rerunning a write", async () => {
+    const text = await note(many(300), false, "write");
+    expect(text).toContain("Do not run it again");
+    expect(text).not.toContain("Aggregate");
+  });
+  it("summarizes a cut", () => {
+    const text = summarize(applyLimits(graph(600)), "ADVICE");
+    expect(text).toContain("Labels (of those shown):");
+    expect(text).toContain("Cut: 500 of 600 nodes shown.");
+    expect(text).toContain("ADVICE");
   });
 });
 

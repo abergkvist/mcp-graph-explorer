@@ -74,7 +74,8 @@ export function createServer({ runner, adapter, viewHtml, selection, viewQuery }
       (writing
         ? "Run a Cypher query (WRITE MODE: it can change and delete data) and get the data back. "
         : "Run a read-only Cypher query and get the data back. ") +
-      "Nothing is shown to the user. Use it for all exploring and checking. When you have the answer, show it with show_result.",
+      "Nothing is shown to the user. Use it for all exploring and checking. `note` says when the answer is cut. " +
+      "When you have the answer, show it with show_result.",
     inputSchema: z.object({
       query: z.string().describe("Cypher to run"),
       params: z.record(z.string(), z.unknown()).optional().describe("Query parameters"),
@@ -94,7 +95,8 @@ export function createServer({ runner, adapter, viewHtml, selection, viewQuery }
   }, (input) => reportingErrors(async () => {
     viewQuery.write(null); // a new answer replaces whatever the user ran before
     const result = await runCypher(runner, adapter, input);
-    return { content: text(summarize(result)), structuredContent: { ...result, query: input } };
+    const advice = "The view is already open: tell the user that it is partial, and do not call show_result again for this.";
+    return { content: text(summarize(result, advice)), structuredContent: { ...result, query: input } };
   }));
 
   // For the view only: hidden from the model.

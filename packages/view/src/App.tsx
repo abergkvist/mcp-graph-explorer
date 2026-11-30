@@ -173,7 +173,6 @@ function Result({ result: given, theme, expand, host, userRan = false, editor }:
               <NodeDetails
                 node={node}
                 {...expansion}
-                onExpand={() => void expandSelected(node.id)}
                 onClose={() => select(null)}
               />
             )}

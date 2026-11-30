@@ -104,7 +104,7 @@ Add the server to `~/.copilot/mcp-config.json`:
 }
 ```
 
-The graph view, Expand and your own Cypher queries worked in a short test. Asking about the selected
+The graph view, expanding a node and your own Cypher queries worked in a short test. Asking about the selected
 node and the [model context](#what-the-model-knows-about-the-view) are not verified there.
 
 If a client cannot find `npx` (common with nvm), use its absolute path as `command` (`which npx`).
@@ -155,7 +155,7 @@ the whole railway network". Stop the database with `docker compose down`.
 - **Cypher** shows the query behind the result. Edit it and press Run (⌘↵ / Ctrl↵) to update the
   view; Reset brings back the model's query and result. The editor only reads, also in write mode.
   Ask about your result and the model looks the query up with `get_view_query`.
-- **Click a node** to see its properties. **Double-click** it, or press **Expand**, to add its neighbors.
+- **Click a node** to see its properties, and **double-click** it to add its neighbors.
 - **Click a relationship** to see its type, ends and properties. No tool looks up a selected
   relationship; the model learns of it only through the [model context](#what-the-model-knows-about-the-view).
 - **Refer to the selection in the chat** ("what connects to this one?"). The model looks it up with

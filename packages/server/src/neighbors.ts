@@ -1,6 +1,6 @@
 import { normalize, type GraphResult } from "@mcp-graph-explorer/normalizer";
 import { LIMITS } from "./config.ts";
-import type { DialectAdapter } from "./dialect.ts";
+import type { DialectAdapter } from "./dialects/index.ts";
 import { applyLimits } from "./limits.ts";
 import type { QueryRunner } from "./runner.ts";
 

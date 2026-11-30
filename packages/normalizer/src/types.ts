@@ -1,4 +1,5 @@
-export type Dialect = "neo4j" | "memgraph";
+/** The name of a server dialect; only passed through here. */
+export type Dialect = string;
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 export interface GraphNode { id: string; labels: string[]; props: Record<string, Json>; placeholder?: true }
 export interface GraphEdge { id: string; type: string; source: string; target: string; props: Record<string, Json> }

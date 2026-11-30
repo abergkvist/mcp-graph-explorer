@@ -6,6 +6,7 @@ services:
     ports: ["127.0.0.1:7687:7687", "127.0.0.1:7474:7474"]
     environment:
       NEO4J_AUTH: neo4j/graphexplorer
+      NEO4J_PLUGINS: '["apoc"]'
     healthcheck:
       test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "graphexplorer", "RETURN 1"]
       interval: 5s

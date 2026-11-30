@@ -27,8 +27,8 @@ describe.each(targets)("$name", ({ uri, auth, database, rejectsWrites }) => {
     }
   };
 
-  // The server only ever sends queries in explicit transactions. This matters: Memgraph ignores
-  // READ mode for auto-commit queries (session.run), so those must never be used.
+  // The server sends queries in explicit transactions. This matters: Memgraph ignores READ mode for
+  // auto-commit queries (session.run), so the server uses those only for two fixed SHOW statements.
   it("does not keep a write made in a READ transaction", async () => {
     const s = driver.session({ database, defaultAccessMode: neo4j.session.READ });
     const tx = s.beginTransaction();

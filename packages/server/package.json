@@ -45,6 +45,9 @@
     "neo4j-driver": "^6.3.2",
     "zod": "^4.6.7"
   },
+  "optionalDependencies": {
+    "@relate/relate": "1.4.0"
+  },
   "devDependencies": {
     "@mcp-graph-explorer/normalizer": "workspace:*",
     "@mcp-graph-explorer/view": "workspace:*",

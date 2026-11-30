@@ -12,7 +12,7 @@ single value in an [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) 
   (stdio); other [clients with MCP Apps support](https://modelcontextprotocol.io/extensions/client-matrix)
   that can run a local server should work.
 
-![The graph view showing the example railway network](https://raw.githubusercontent.com/abergkvist/mcp-graph-explorer/main/docs/screenshot.png)
+![A question about the example railway network answered as a graph, then explored with node properties, Cypher, a geographic layout and search](https://raw.githubusercontent.com/abergkvist/mcp-graph-explorer/main/docs/demo.gif)
 
 ## Quick start
 

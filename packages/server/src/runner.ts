@@ -12,6 +12,11 @@ export interface RunResult extends ResultInput {
 export interface QueryRunner {
   readonly accessMode: "read" | "write";
   run(cypher: string, params?: Record<string, unknown>, maxRows?: number, write?: boolean): Promise<RunResult>;
+  /**
+   * An auto-commit query, only for these fixed statements, which Memgraph refuses inside a transaction.
+   * Memgraph ignores READ mode here, so never pass other text, least of all from the model or the user.
+   */
+  runShow(statement: "SHOW INDEX INFO" | "SHOW CONSTRAINT INFO"): Promise<RunResult>;
   close(): Promise<void>;
 }
 
@@ -29,7 +34,7 @@ export function toDriverParams(params: Record<string, unknown>): Record<string, 
 }
 
 /**
- * Always uses explicit transactions: Memgraph ignores READ mode for auto-commit queries.
+ * Queries always use explicit transactions: Memgraph ignores READ mode for auto-commit queries.
  * Reads are always rolled back. A write is committed only when the call asks for it and the
  * server was configured with accessMode "write".
  */
@@ -64,6 +69,19 @@ async function execute(session: Session, cypher: string, params: Record<string, 
   }
 }
 
+/** Backstop for databases that do not enforce the transaction timeout. */
+async function withDeadline<T>(work: Promise<T>, note = ""): Promise<T> {
+  let timer: NodeJS.Timeout | undefined;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`Query timed out after ${LIMITS.timeoutMs} ms${note}`)), LIMITS.timeoutMs + 1000);
+  });
+  try {
+    return await Promise.race([work, deadline]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export function createRunner(config: Config): QueryRunner {
   const driver = neo4j.driver(config.uri, neo4j.auth.basic(config.user, config.password), {
     connectionTimeout: 10000,
@@ -78,15 +96,23 @@ export function createRunner(config: Config): QueryRunner {
         database: config.database,
         defaultAccessMode: writing ? neo4j.session.WRITE : neo4j.session.READ,
       });
-      let timer: NodeJS.Timeout | undefined;
-      // Backstop for databases that do not enforce the transaction timeout.
-      const deadline = new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new Error(`Query timed out after ${LIMITS.timeoutMs} ms${writing ? "; the write may or may not have been committed" : ""}`)), LIMITS.timeoutMs + 1000);
-      });
       try {
-        return await Promise.race([execute(session, cypher, params, maxRows, writing), deadline]);
+        const note = writing ? "; the write may or may not have been committed" : "";
+        return await withDeadline(execute(session, cypher, params, maxRows, writing), note);
       } finally {
-        clearTimeout(timer);
+        void session.close().catch(() => {});
+      }
+    },
+    async runShow(statement) {
+      const session = driver.session({ database: config.database, defaultAccessMode: neo4j.session.READ });
+      try {
+        const { records } = await withDeadline(Promise.resolve(session.run(statement, {}, { timeout: LIMITS.timeoutMs })));
+        return {
+          keys: (records[0]?.keys ?? []) as string[],
+          rows: records.map((record) => record.keys.map((key) => record.get(key))),
+          truncated: false,
+        };
+      } finally {
         void session.close().catch(() => {});
       }
     },

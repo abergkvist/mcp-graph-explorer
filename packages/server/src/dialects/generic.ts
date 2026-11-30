@@ -2,7 +2,7 @@
 import { toJson } from "@mcp-graph-explorer/normalizer";
 import neo4j from "neo4j-driver";
 import type { QueryRunner } from "../runner.ts";
-import type { LabelData, PropertyData, SchemaData } from "./types.ts";
+import type { LabelData, Marks, PropertyData, SchemaData } from "./types.ts";
 
 const MAX_ROWS = 100_000;
 
@@ -137,12 +137,55 @@ export async function missingNames(runner: QueryRunner, labels: LabelData[]): Pr
   return notes;
 }
 
-export async function readGeneric(runner: QueryRunner, { listsNames }: { listsNames: boolean }): Promise<SchemaData> {
-  try {
-    return await readFull(runner);
-  } catch {
-    const sample = await readSample(runner);
-    if (listsNames) sample.notes.push(...await missingNames(runner, sample.labels));
-    return sample;
+/** Marks a single node property; unique wins over indexed. */
+export function addMark(marks: Marks, labels: unknown, properties: unknown, mark: "unique" | "indexed") {
+  const only = (value: unknown) => (Array.isArray(value) ? (value.length === 1 ? value[0] : undefined) : value);
+  const label = only(labels);
+  const property = only(properties);
+  if (typeof label !== "string" || typeof property !== "string") return; // composite, or not on a property
+  const key = JSON.stringify([label, property]);
+  if (marks.get(key) !== "unique") marks.set(key, mark);
+}
+
+/** The rows of a result by column name. */
+export const records = ({ keys, rows }: { keys: string[]; rows: unknown[][] }) =>
+  rows.map((row) => Object.fromEntries(keys.map((key, i) => [key, row[i]])));
+
+/** Index and unique marks as Neo4j and ArcadeDB show them. */
+export async function showMarks(runner: QueryRunner): Promise<Marks> {
+  const marks: Marks = new Map();
+  for (const row of records(await runner.run("SHOW INDEXES", {}, MAX_ROWS))) {
+    if (row.entityType === "NODE") addMark(marks, row.labelsOrTypes, row.properties, "indexed");
   }
+  for (const row of records(await runner.run("SHOW CONSTRAINTS", {}, MAX_ROWS))) {
+    if (row.entityType === "NODE" && /UNIQUENESS|NODE_KEY/.test(String(row.type))) {
+      addMark(marks, row.labelsOrTypes, row.properties, "unique");
+    }
+  }
+  return marks;
+}
+
+export interface GenericOptions {
+  /** Whether db.labels() and db.relationshipTypes() exist. */
+  listsNames: boolean;
+  readMarks: (runner: QueryRunner) => Promise<Marks>;
+}
+
+export async function readGeneric(runner: QueryRunner, { listsNames, readMarks }: GenericOptions): Promise<SchemaData> {
+  let schema: SchemaData;
+  try {
+    schema = await readFull(runner);
+  } catch {
+    schema = await readSample(runner);
+    if (listsNames) schema.notes.push(...await missingNames(runner, schema.labels));
+  }
+  try {
+    const marks = await readMarks(runner);
+    for (const { label, properties } of schema.labels) {
+      for (const property of properties) property.mark = marks.get(JSON.stringify([label, property.name]));
+    }
+  } catch {
+    schema.notes.push("Indexes and constraints could not be read.");
+  }
+  return schema;
 }

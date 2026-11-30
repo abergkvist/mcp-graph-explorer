@@ -2,6 +2,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
+import neo4j from "neo4j-driver";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Config } from "../src/config.ts";
 import { adapterFor } from "../src/dialects/index.ts";
@@ -36,6 +37,23 @@ async function connect(config: Config) {
 }
 afterAll(() => Promise.all(runners.map((r) => r.close())));
 
+// Schema statements run outside transactions, which the server's runner does not do.
+const indexOnProbe: Record<string, { create: string[]; drop: string }> = {
+  neo4j: { create: ["CREATE INDEX gx_probe IF NOT EXISTS FOR (n:SchemaProbe) ON (n.id)", "CALL db.awaitIndexes()"], drop: "DROP INDEX gx_probe IF EXISTS" },
+  memgraph: { create: ["CREATE INDEX ON :SchemaProbe(id)"], drop: "DROP INDEX ON :SchemaProbe(id)" },
+  arcadedb: { create: ["CREATE INDEX IF NOT EXISTS FOR (n:SchemaProbe) ON (n.id)"], drop: "DROP INDEX `SchemaProbe[id]` IF EXISTS" },
+};
+async function autoCommit(config: Config, statements: string[]) {
+  const driver = neo4j.driver(config.uri, neo4j.auth.basic(config.user, config.password));
+  const session = driver.session({ database: config.database });
+  try {
+    for (const statement of statements) await session.run(statement);
+  } finally {
+    await session.close();
+    await driver.close();
+  }
+}
+
 const COUNT = "MATCH (n:ReadModeProbe) RETURN count(n) AS c";
 const CREATE = "CREATE (:ReadModeProbe)";
 
@@ -60,6 +78,7 @@ describe.each(targets)("$name", (config) => {
       await run("UNWIND range(1, 10001) AS i CREATE (:SchemaProbe {id: i})");
       await run("CREATE (:SchemaLate {at: date('2026-01-01')})-[:SCHEMA_REL {n: 1}]->(:SchemaProbe {id: 0})");
       await run("CREATE ({schemaProbe: true})");
+      await autoCommit(config, indexOnProbe[config.name]!.create);
 
       const schema = JSON.parse((await read.call("get_schema")).text);
       expect(schema.labels.map((l: { label: string | null }) => l.label)).toEqual(
@@ -69,7 +88,10 @@ describe.each(targets)("$name", (config) => {
       expect(late.properties[0]).toMatch(/^at: DATE/);
       expect(late.outgoing[0]).toMatch(/^-\[:SCHEMA_REL \{n: INTEGER.*->\(:SchemaProbe\) x1$/);
       expect(schema.notes).toEqual([]);
+      const probe = schema.labels.find((l: { label: string }) => l.label === "SchemaProbe");
+      expect(probe.properties[0]).toMatch(/^id: INTEGER \(indexed\)/);
     } finally {
+      await autoCommit(config, [indexOnProbe[config.name]!.drop]);
       await clean();
     }
   }, 120_000);

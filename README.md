@@ -193,7 +193,8 @@ data can influence what it does. Therefore the server is read-only unless you sa
 runs every query in a read-mode transaction that is always rolled back, so the database itself
 rejects writes. ArcadeDB is an exception, see below.
 
-Memgraph ignores read mode for auto-commit queries. The server never uses them.
+Memgraph ignores read mode for auto-commit queries. The server uses them only for two fixed statements,
+`SHOW INDEX INFO` and `SHOW CONSTRAINT INFO`, which Memgraph refuses inside a transaction.
 
 ### ArcadeDB
 

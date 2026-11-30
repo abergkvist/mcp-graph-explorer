@@ -90,6 +90,7 @@ function fakeRunner(answer: unknown[][], accessMode: "read" | "write" = "read") 
       if (cypher.includes("IN $ids")) return { keys: ["r"], rows: [[rel]], truncated: false };
       return { keys: ["a", "b"], rows: answer, truncated: false, changes: write ? { nodesCreated: 1 } : undefined };
     },
+    runShow: async () => ({ keys: [], rows: [], truncated: false }),
     close: async () => {},
   };
   return { runner, calls };
@@ -169,14 +170,19 @@ describe("view query store", () => {
   });
 });
 
-function schemaRunner(reply: (cypher: string) => unknown[][]) {
+type Reply = unknown[][] | { keys: string[]; rows: unknown[][] };
+
+function schemaRunner(reply: (cypher: string) => Reply) {
   const queries: string[] = [];
+  const answer = async (cypher: string): Promise<RunResult> => {
+    queries.push(cypher);
+    const found = reply(cypher);
+    return { ...(Array.isArray(found) ? { keys: [], rows: found } : found), truncated: false };
+  };
   const runner: QueryRunner = {
     accessMode: "read",
-    async run(cypher): Promise<RunResult> {
-      queries.push(cypher);
-      return { keys: [], rows: reply(cypher), truncated: false };
-    },
+    run: answer,
+    runShow: answer,
     close: async () => {},
   };
   return { runner, queries };
@@ -244,5 +250,40 @@ describe("schema", () => {
     const { runner, queries } = schemaRunner(() => { throw new Error("unreachable"); });
     await expect(readSchema(runner, adapterFor("neo4j"))).rejects.toThrow("unreachable");
     expect(queries).toHaveLength(1);
+  });
+});
+
+describe("indexes", () => {
+  const generic = (q: string): unknown[][] =>
+    q.endsWith("RETURN label, count(*) AS count") ? [["Person", 2]]
+      : q.includes("RETURN label, key") ? ["id", "name", "x"].map((key) => ["Person", key, ["STRING"]]) : [];
+  const table = (keys: string[], ...rows: unknown[][]) => ({ keys, rows });
+  const shown: Record<string, Record<string, Reply>> = {
+    neo4j: {
+      "SHOW INDEXES": table(["entityType", "labelsOrTypes", "properties"],
+        ["NODE", ["Person"], ["name"]], ["NODE", ["Person"], ["id"]], ["NODE", ["Person"], ["x", "name"]], ["NODE", null, null]),
+      "SHOW CONSTRAINTS": table(["type", "entityType", "labelsOrTypes", "properties"], ["UNIQUENESS", "NODE", ["Person"], ["id"]]),
+    },
+    memgraph: {
+      "SHOW INDEX INFO": table(["index type", "label", "property"],
+        ["label+property", "Person", ["name"]], ["label+property", "Person", "id"], ["label+property", "Person", ["x", "name"]], ["label", "Person", null]),
+      "SHOW CONSTRAINT INFO": table(["constraint type", "label", "properties"], ["unique", "Person", ["id"]]),
+    },
+  };
+
+  it.each(Object.keys(shown))("marks indexed and unique properties (%s)", async (name) => {
+    const { runner } = schemaRunner((q) => shown[name]![q] ?? generic(q));
+    const data = await adapterFor(name).readSchema(runner);
+    expect(data.labels[0]!.properties.map((p) => [p.name, p.mark])).toEqual([["id", "unique"], ["name", "indexed"], ["x", undefined]]);
+  });
+
+  it("keeps the schema when indexes cannot be read", async () => {
+    const { runner } = schemaRunner((q) => {
+      if (q.startsWith("SHOW")) throw new Error("not allowed");
+      return generic(q);
+    });
+    const data = await adapterFor("neo4j").readSchema(runner);
+    expect(data.labels[0]!.properties).toHaveLength(3);
+    expect(data.notes).toEqual(["Indexes and constraints could not be read."]);
   });
 });

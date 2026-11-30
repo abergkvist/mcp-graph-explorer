@@ -5,6 +5,8 @@ export interface PropertyData { name: string; types: string[]; mark?: "unique" |
 export interface OutgoingData { type: string; to: string[]; count: number; properties: PropertyData[] }
 /** `label: null` stands for the nodes without labels. */
 export interface LabelData { label: string | null; count: number; properties: PropertyData[]; outgoing: OutgoingData[] }
+/** Marked node properties, keyed by JSON.stringify([label, property]). */
+export type Marks = Map<string, "unique" | "indexed">;
 /** What every dialect reads; schema.ts adds example values and turns it into text. */
 export interface SchemaData { labels: LabelData[]; notes: string[] }
 

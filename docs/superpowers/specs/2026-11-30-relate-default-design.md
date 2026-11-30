@@ -86,7 +86,8 @@ A second `QueryRunner` beside the Bolt one.
 - `@relate/relate` is loaded only when Relate is selected. It is an optional dependency pinned to
   the exact version, and external in `build.mjs`.
 - The store is opened read-only on the first query, once per process. The engine rejects writes.
-- Each query gets its own connection, runs with `queryAsync` and has the usual 30 second timeout.
+- Queries run with `queryAsync` and the usual 30 second timeout, each on its own connection while it
+  runs. Connections are reused, because they cannot be closed.
 - Rows beyond the limit are dropped after the query and the result is marked as cut, as today.
 - Parameters are passed as plain values, without `toDriverParams`.
 - `write` is never honoured, and `runShow` is not supported.

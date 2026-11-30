@@ -88,6 +88,27 @@ describe("Relate runner", () => {
     await Promise.all([fresh.run("RETURN 1"), fresh.run("RETURN 1")]);
     expect(loads).toBe(1);
   });
+  // Relate cannot close a connection, and after some 12,000 of them every query fails.
+  it("reuses its connections, also after a failed query", async () => {
+    let connections = 0;
+    const counting = {
+      ...relate,
+      Database: {
+        open: (...args: Parameters<typeof relate.Database.open>) => {
+          const db = relate.Database.open(...args);
+          return { connect: () => (connections++, db.connect()) };
+        },
+      },
+    } as unknown as RelateModule;
+    const reusing = createRelateRunner(store, async () => counting);
+    for (let i = 0; i < 20; i++) await reusing.run("RETURN 1");
+    await expect(reusing.run("MATCH (n RETURN n")).rejects.toThrow(/syntax error/);
+    await reusing.run("RETURN 1");
+    expect(connections).toBe(1);
+    await Promise.all([reusing.run("RETURN 1"), reusing.run("RETURN 1")]);
+    await Promise.all([reusing.run("RETURN 1"), reusing.run("RETURN 1")]);
+    expect(connections).toBe(2); // queries still run side by side
+  });
   it("names a store it cannot open, and tries again next time", async () => {
     const path = join(mkdtempSync(join(tmpdir(), "gx-relate-")), "later.rl");
     const late = createRelateRunner(path);

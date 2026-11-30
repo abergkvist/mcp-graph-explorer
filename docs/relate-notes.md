@@ -109,6 +109,8 @@ nothing to review.
   nothing: 3 million rows took the process to 2 GB of memory. The statement timeout
   (`setStatementTimeout`) is the only bound found, and it works for `query` and `queryAsync`.
 - `query` blocks the event loop; use `queryAsync`.
+- **Connections cannot be closed**, and each stays in memory. After about 12,000 connections every
+  query fails with `internal error` (found in review, 30 November 2026). Reuse them.
 - The Node package has **no `close()`** (the C library has one, not exposed). A store stays open
   until the process ends.
 - **Write mode does not work with more than one server process**, and some clients start several.

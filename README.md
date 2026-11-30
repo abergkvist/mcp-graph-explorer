@@ -83,7 +83,9 @@ reviewed, committed and shipped in the package, and reading does not change it. 
 the data at every start and leave nothing to review. A directory store holds several files, and
 nothing here needs to write.
 
-To use your own Relate store, set `GRAPH_STORE` to its path. The server never writes to it.
+To use your own Relate store, set `GRAPH_STORE` to its path. The server never writes to it, but
+**while the server runs, no other program can open the store for writing**, because Relate cannot
+close it. If another program writes to your store, point `GRAPH_STORE` to a copy.
 
 **Upgrading from 0.1:** if you relied on the default address `bolt://localhost:7687` and set none of
 the connection settings, set `GRAPH_URI`. Otherwise you now get the example graph.

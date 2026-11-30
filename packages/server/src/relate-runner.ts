@@ -1,6 +1,6 @@
 // Runs Cypher in Relate, embedded in this process, against a store file opened read-only.
 // The engine rejects writes. Several processes can read the same store at once.
-import type { Database, ParamValue } from "@relate/relate";
+import type { Connection, Database, ParamValue } from "@relate/relate";
 import { LIMITS } from "./config.ts";
 import { createConverter, type RelateModule } from "./relate-values.ts";
 import type { QueryRunner } from "./runner.ts";
@@ -14,7 +14,7 @@ async function loadRelate(): Promise<RelateModule> {
 const reason = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 export function createRelateRunner(store: string, load: () => Promise<RelateModule> = loadRelate): QueryRunner {
-  let opened: Promise<{ db: Database; convert: (value: unknown) => unknown }> | undefined;
+  let opened: Promise<{ db: Database; convert: (value: unknown) => unknown; idle: Connection[] }> | undefined;
 
   async function open() {
     const relate = await load().catch((error: unknown) => {
@@ -24,7 +24,7 @@ export function createRelateRunner(store: string, load: () => Promise<RelateModu
       );
     });
     try {
-      return { db: relate.Database.open(store, { readOnly: true }), convert: createConverter(relate) };
+      return { db: relate.Database.open(store, { readOnly: true }), convert: createConverter(relate), idle: [] };
     } catch (error) {
       throw new Error(`Cannot open the Relate store ${store}: it is missing, not a Relate store, or open for writing elsewhere (${reason(error)}).`);
     }
@@ -38,11 +38,18 @@ export function createRelateRunner(store: string, load: () => Promise<RelateModu
         opened = undefined;
         throw error;
       });
-      const { db, convert } = await opened;
-      const connection = db.connect(); // one per query: queries run side by side
-      connection.setStatementTimeout(LIMITS.timeoutMs);
+      const { db, convert, idle } = await opened;
+      // A connection cannot be closed, and after some 12,000 of them every query fails, so they are
+      // reused. There are as many as the most queries that have run side by side.
+      let connection = idle.pop();
+      if (!connection) {
+        connection = db.connect();
+        connection.setStatementTimeout(LIMITS.timeoutMs);
+      }
       // Relate materializes the whole result; there is nothing to stop early.
-      const result = await connection.queryAsync(cypher, params as Record<string, ParamValue>);
+      const result = await connection
+        .queryAsync(cypher, params as Record<string, ParamValue>)
+        .finally(() => idle.push(connection));
       return {
         keys: result.columns,
         rows: result.rows.slice(0, maxRows).map((row) => result.columns.map((key) => convert(row[key]))),

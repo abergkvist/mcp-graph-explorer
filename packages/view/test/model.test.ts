@@ -34,6 +34,11 @@ describe("view model", () => {
       .toBe("Large result: 400 of at least 612 nodes loaded");
     expect(cutNote(meta({ truncated: ["edges"], cut: { moreEdges: true } }))).toBe("Not all relationships were loaded");
     expect(cutNote(meta({ truncated: ["nodes", "rows"] }))).toBe("Result truncated: nodes, rows");
+    // An earlier version shortened values first, so its large results carry both.
+    expect(cutNote(meta({ truncated: ["nodes", "properties"] }))).toBe("Result truncated: nodes · Long values are shortened");
+    // An expanded node's missing relationships do not change the totals of the query.
+    expect(cutNote(meta({ truncated: ["edges"], cut: { edges: { shown: 10, total: 20 }, moreNeighbors: true } })))
+      .toBe("Large result: 10 of 20 relationships loaded · Not all relationships of an expanded node were loaded");
   });
   it("picks the view from the content", () => {
     const n = { id: "1", labels: [], props: {} };

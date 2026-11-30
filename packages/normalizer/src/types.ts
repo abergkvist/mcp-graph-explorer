@@ -12,6 +12,8 @@ export interface Cut {
   moreRows?: true;
   /** Not all relationships were fetched. */
   moreEdges?: true;
+  /** Not all relationships of an expanded node were fetched; says nothing about the query. */
+  moreNeighbors?: true;
 }
 export interface Meta { danglingEdges: number; truncated: Truncation[]; autoConnectedEdges: number; dialect: Dialect;
   /** Present only when something is missing. */

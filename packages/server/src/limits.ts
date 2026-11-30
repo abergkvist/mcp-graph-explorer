@@ -45,10 +45,10 @@ export function applyLimits(
   }
 
   const totals = { nodes: result.nodes.length, edges: result.edges.length, rows: result.table.rows.length };
-  const { moreRows, moreEdges } = result.meta.cut ?? {};
+  const { nodes: _nodes, edges: _edges, rows: _rows, ...flags } = result.meta.cut ?? {};
   const build = (): GraphResult => {
     const shown = { nodes: nodes.length, edges: edges.length, rows: rows.length };
-    const cut: Cut = { ...(moreRows ? { moreRows } : {}), ...(moreEdges ? { moreEdges } : {}) };
+    const cut: Cut = { ...flags };
     for (const part of ["nodes", "edges", "rows"] as const) {
       if (shown[part] < totals[part]) cut[part] = { shown: shown[part], total: totals[part] };
     }
@@ -83,7 +83,7 @@ export function applyLimits(
       meta: {
         ...result.meta,
         truncated: ["rows", "nodes", "edges", "properties"],
-        cut: { nodes: full(totals.nodes), edges: full(totals.edges), rows: full(totals.rows), moreRows, moreEdges },
+        cut: { ...flags, nodes: full(totals.nodes), edges: full(totals.edges), rows: full(totals.rows) },
       },
     });
     const space = limits.maxStructuredChars - overhead;
@@ -92,7 +92,12 @@ export function applyLimits(
     const graphSpace = tableSize <= space / 2 ? space - tableSize : Math.min(graphSize, space / 2);
     const tableSpace = space - Math.min(graphSize, graphSpace);
 
-    if (graphSize > graphSpace) {
+    const nodeSize = size(nodes);
+    if (graphSize > graphSpace && nodeSize <= graphSpace / 2) {
+      // The relationships take the space: all nodes stay.
+      edges = edges.slice(0, longest(edges.length, (count) => size(edges.slice(0, count)) <= graphSpace - nodeSize));
+      truncated.add("edges");
+    } else if (graphSize > graphSpace) {
       const all = nodes;
       const links = edges;
       const sizeOf = (count: number) => {

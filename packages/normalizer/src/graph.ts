@@ -38,6 +38,7 @@ export function mergeGraphs(base: GraphResult, extra: GraphResult): GraphResult 
     ...base.meta.cut,
     ...(extra.meta.cut?.moreRows ? { moreRows: true } : {}),
     ...(extra.meta.cut?.moreEdges ? { moreEdges: true } : {}),
+    ...(extra.meta.cut?.moreNeighbors ? { moreNeighbors: true } : {}),
   };
   return {
     nodes: resolved.nodes,

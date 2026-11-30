@@ -49,6 +49,6 @@ export function summarize(result: GraphResult, advice?: string): string {
       : "only the first 1,000 rows were read";
     lines.push(`Cut: ${what}.`, ...(advice ? [advice] : []));
   }
-  if (!nodes.length && !table.rows.length) lines.push("No results.");
+  if (!nodes.length && !table.rows.length && !counted) lines.push("No results.");
   return lines.join("\n");
 }

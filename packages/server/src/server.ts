@@ -158,7 +158,7 @@ export function createServer({ runner, adapter, viewHtml, selection, viewQuery }
     };
     // The query is worth knowing even if it no longer runs.
     const outcome = await runCypher(runner, adapter, saved.query).then(
-      (result) => ({ summary: summarize(result) }),
+      (result) => ({ summary: summarize(result, "The view shows only part of this result: tell the user that it is partial.") }),
       (error: unknown) => ({ error: error instanceof Error ? error.message : String(error) }),
     );
     return { content: text(JSON.stringify({ ...about, ...outcome })) };

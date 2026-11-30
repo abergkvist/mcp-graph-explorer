@@ -44,7 +44,7 @@ export async function queryData(
     const graph = toGraph(run, adapter);
     const got = applyLimits(graph, LIMITS.query);
     const { nodes, edges, table, meta } = got;
-    const note = cutNote(got, applyLimits(graph), run.changes !== undefined);
+    const note = cutNote(got, applyLimits(graph), Object.keys(run.changes ?? {}).length > 0);
     return JSON.stringify({ nodes, relationships: edges, table, truncated: meta.truncated, note, changes: run.changes });
   } catch (error) {
     if (!run.changes) throw error;

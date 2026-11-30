@@ -19,7 +19,7 @@ export async function neighborhood(
   const result = normalize(run, adapter.name);
   if (run.truncated) {
     result.meta.truncated.push("edges");
-    result.meta.cut = { moreEdges: true };
+    result.meta.cut = { moreNeighbors: true };
   }
   return result;
 }

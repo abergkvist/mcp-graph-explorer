@@ -73,6 +73,16 @@ describe("limits and summary", () => {
     expect(both.table.rows.length).toBeGreaterThan(100);
     expect(JSON.stringify(both).length).toBeLessThanOrEqual(140_000);
   });
+  it("keeps all nodes when relationships are what take the space", () => {
+    const links = Array.from({ length: 2000 }, (_, i): [string, string] => [`n${i % 500}`, `n${(i + 1) % 500}`]);
+    const dense = graph(500, links);
+    dense.edges = dense.edges.map((e) => ({ ...e, props: { note: "x".repeat(150) } }));
+    const r = applyLimits(dense);
+    expect(r.nodes).toHaveLength(500);
+    expect(r.edges.length).toBeGreaterThan(200);
+    expect(r.meta.cut?.edges?.total).toBe(2000);
+    expect(JSON.stringify(r).length).toBeLessThanOrEqual(140_000);
+  });
   it("drops a row that cannot fit at all", () => {
     const r = applyLimits(graph(0, [], [[Array.from({ length: 100 }, () => "x".repeat(500))]]), { maxNodes: 10, maxEdges: 10, maxStructuredChars: 1000 });
     expect(r.meta.cut?.rows).toEqual({ shown: 0, total: 1 });
@@ -183,6 +193,19 @@ describe("telling the model about a cut", () => {
     const text = await note(many(300), false, "write");
     expect(text).toContain("Do not run it again");
     expect(text).not.toContain("Aggregate");
+  });
+  it("does not call a read in write mode a write", async () => {
+    const fake = fakeRunner(many(300), "write");
+    const runner: QueryRunner = { ...fake.runner, run: async (...args) => ({ ...await fake.runner.run(...args), changes: {} }) };
+    const text: string = JSON.parse(await queryData(runner, adapter, { query: "Q" })).note;
+    expect(text).toContain("show_result would show everything.");
+    expect(text).not.toContain("committed");
+  });
+  it("does not call a result without room for anything empty", () => {
+    const cut = applyLimits(graph(1, [], [], "x".repeat(500)), { maxNodes: 10, maxEdges: 10, maxStructuredChars: 400 });
+    const text = summarize(cut);
+    expect(text).toContain("Cut: 0 of 1 nodes shown.");
+    expect(text).not.toContain("No results.");
   });
   it("summarizes a cut", () => {
     const text = summarize(applyLimits(graph(600)), "ADVICE");

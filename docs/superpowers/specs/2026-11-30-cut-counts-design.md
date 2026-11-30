@@ -47,7 +47,8 @@ Label and type counts in the summary are of what is shown, and say so.
 after nodes are expanded. Shortened property values are still reported without counts.
 
 **Fitting.** The largest number that fits within the character limit is kept. When both the table and
-the graph are large, neither is emptied to spare the other.
+the graph are large, neither is emptied to spare the other. When the nodes take at most half of the
+graph's space and relationships the rest, all nodes stay and relationships are cut.
 
 **Not changed:** the limits themselves, expanding a node and reading the selection.
 

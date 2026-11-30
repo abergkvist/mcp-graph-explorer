@@ -1,5 +1,5 @@
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { mergeGraphs } from "@mcp-graph-explorer/normalizer/graph";
+import { cutText, mergeGraphs } from "@mcp-graph-explorer/normalizer/graph";
 import type { GraphResult, ViewQuery } from "@mcp-graph-explorer/normalizer";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -143,7 +143,7 @@ function Result({ result: given, theme, expand, host, userRan = false, editor }:
       {editor && <QueryPanel original={editor.original} hidden={!editing} onRun={editor.run} onReset={editor.reset} />}
       {cutNote(result.meta) && <p className="border-b bg-muted px-3 py-1.5 text-xs">{cutNote(result.meta)}</p>}
       {writeNote(result.meta) && view !== "empty" && <p className="border-b bg-muted px-3 py-1.5 text-xs">{writeNote(result.meta)}</p>}
-      {view === "empty" && <Message text={writeNote(result.meta) ?? "No results"} />}
+      {view === "empty" && <Message text={writeNote(result.meta) ?? (cutText(result.meta.cut) ? "The result is too large to load" : "No results")} />}
       {view === "value" && (
         <div className="flex flex-1 flex-col items-center justify-center gap-1 p-6">
           <p className="max-w-full text-5xl font-semibold tracking-tight break-words tabular-nums">{cellText(result.table.rows[0]![0]!)}</p>

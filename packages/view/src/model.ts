@@ -37,15 +37,17 @@ export function editedQuery(original: ViewQuery, answer: string, context: string
 /** What to tell the user about a result that is not complete; undefined when it is. */
 export function cutNote({ cut, truncated }: GraphResult["meta"]): string | undefined {
   const counted = cutText(cut);
+  // A result stored by an earlier version has no cut, only which parts were cut.
+  const old = cut ? [] : truncated.filter((part) => part !== "properties");
   const parts = [
     counted ? `Large result: ${counted} loaded`
       : cut?.moreRows ? "Large result: only the first rows were read"
-        : cut?.moreEdges ? "Not all relationships were loaded" : undefined,
+        : cut?.moreEdges ? "Not all relationships were loaded"
+          : old.length ? `Result truncated: ${old.join(", ")}` : undefined,
+    cut?.moreNeighbors ? "Not all relationships of an expanded node were loaded" : undefined,
     truncated.includes("properties") ? "Long values are shortened" : undefined,
   ].filter(Boolean);
-  if (parts.length) return parts.join(" · ");
-  // A result stored by an earlier version says only which parts were cut.
-  return truncated.length ? `Result truncated: ${truncated.join(", ")}` : undefined;
+  return parts.length ? parts.join(" · ") : undefined;
 }
 
 /** What to tell the user after a committed write; undefined for reads. */

@@ -116,12 +116,15 @@ If a client cannot find `npx` (common with nvm), use its absolute path as `comma
 | `GRAPH_URI` | `bolt://localhost:7687` | Bolt address |
 | `GRAPH_USER`, `GRAPH_PASSWORD` | empty | Login |
 | `GRAPH_DATABASE` | server default | Database name |
-| `GRAPH_DIALECT` | `neo4j` | `neo4j` or `memgraph` |
+| `GRAPH_DIALECT` | `neo4j` | `neo4j`, `memgraph` or `arcadedb` |
 | `GRAPH_ACCESS_MODE` | `read` | `read` or `write`, see [Security](#security) |
 | `GRAPH_STATE_DIR` | platform data directory | Where the selected node id and your last-run query, with its parameters, are kept |
 
-The dialect says how nodes are identified: `neo4j` uses `elementId()`, `memgraph` uses `id()`.
-ArcadeDB uses `neo4j`.
+The dialect says how nodes are identified and how the schema is read. If you use ArcadeDB with
+`neo4j`, switch to `arcadedb`.
+
+With Neo4j, installing [APOC](https://neo4j.com/docs/apoc/current/) is recommended: `get_schema` then
+reads counts, types and connections in one call. Without it the server uses plain Cypher.
 
 ## Try it with example data
 
@@ -147,7 +150,7 @@ the whole railway network". Stop the database with `docker compose down`.
 | Database | Settings |
 |---|---|
 | Memgraph | `"GRAPH_URI": "bolt://localhost:7688"`, `"GRAPH_DIALECT": "memgraph"`, no user or password |
-| ArcadeDB | `"GRAPH_URI": "bolt://localhost:7692"`, `"GRAPH_USER": "root"`, `"GRAPH_PASSWORD": "graphexplorer"`, `"GRAPH_DATABASE": "graph"`, `"GRAPH_DIALECT": "neo4j"` |
+| ArcadeDB | `"GRAPH_URI": "bolt://localhost:7692"`, `"GRAPH_USER": "root"`, `"GRAPH_PASSWORD": "graphexplorer"`, `"GRAPH_DATABASE": "graph"`, `"GRAPH_DIALECT": "arcadedb"` |
 
 ## What you can do
 
@@ -169,7 +172,7 @@ the whole railway network". Stop the database with `docker compose down`.
 
 | Tool | For | Does |
 |---|---|---|
-| `get_schema` | the model | Labels, relationship types and properties with example values |
+| `get_schema` | the model | Labels with counts, property types and examples, indexes, and what each relationship connects |
 | `query_cypher` | the model | Runs a query and returns the data; shows nothing |
 | `show_result` | the model | Runs `answer_query`, optionally `context_query`, and shows the result |
 | `get_selection` | the model | The node you last clicked, with its neighbors |
@@ -228,7 +231,7 @@ If your database edition supports users with limited rights, connect with one th
 
 ### What is sent to the model
 
-Schema example values, the data returned by `query_cypher` (up to 100 nodes, 100 relationships and
+Schema example values (for properties with few values, up to 10 of them), the data returned by `query_cypher` (up to 100 nodes, 100 relationships and
 20,000 characters per call), `show_result` summaries (including up to 50 table rows), the selected
 node with its neighbors, and, when the model calls `get_view_query`, the query you ran with its
 parameters and a summary of its result are sent to the model. The view also puts the selected node
@@ -279,6 +282,18 @@ pnpm --filter @mcp-graph-explorer/view dev   # the view with example data
 | `packages/normalizer` | Driver results to a JSON-safe graph and table; no MCP dependencies |
 | `packages/server` | MCP server, dialects, limits |
 | `packages/view` | The view, built into one HTML file (React, shadcn/ui, Sigma, CodeMirror) |
+
+### Adding a dialect
+
+Each database has a file in [`packages/server/src/dialects/`](packages/server/src/dialects/) with its
+Cypher in plain text. To add or adapt one:
+
+1. Copy the file closest to your database.
+2. Set `name`, `idExpr`, `toIdParam` and `readSchema`. `readGeneric` in `generic.ts` is a starting
+   point that uses portable Cypher.
+3. Register it in `dialects/index.ts`.
+4. Add the value to `choices` for `GRAPH_DIALECT` in `server.json`.
+5. Run `pnpm build`.
 
 ### Releasing
 

@@ -39,7 +39,7 @@ const services = new Set(
 const trips = gtfs("trips.txt", ["trip_id", "route_id", "service_id"]).filter((row) => services.has(row.service_id));
 if (!trips.length) throw new Error(`No trips run on ${DAY}`);
 const tripIds = new Set(trips.map((row) => row.trip_id));
-const stopTimes = gtfs("stop_times.txt", ["trip_id", "stop_id", "stop_sequence"]).filter((row) => tripIds.has(row.trip_id));
+const stopTimes = gtfs("stop_times.txt", ["trip_id", "stop_id", "stop_sequence", "pickup_type", "drop_off_type"]).filter((row) => tripIds.has(row.trip_id));
 const routeIds = new Set(trips.map((row) => row.route_id));
 const routes = gtfs("routes.txt", ["route_id", "agency_id"]).filter((row) => routeIds.has(row.route_id));
 const agencyIds = new Set(routes.map((row) => row.agency_id));
@@ -70,7 +70,7 @@ const write = (file, rows, columns, order) => {
 write("agency.txt", agencies, ["agency_id", "agency_name"], by("agency_id"));
 write("routes.txt", routes, ["route_id", "agency_id", "route_short_name", "route_long_name", "route_type"], by("route_id"));
 write("trips.txt", trips, ["trip_id", "route_id", "trip_short_name", "trip_headsign"], by("trip_id"));
-write("stop_times.txt", stopTimes, ["trip_id", "stop_id", "stop_sequence", "arrival_time", "departure_time"], by("trip_id", "stop_sequence"));
+write("stop_times.txt", stopTimes, ["trip_id", "stop_id", "stop_sequence", "arrival_time", "departure_time", "pickup_type", "drop_off_type"], by("trip_id", "stop_sequence"));
 write("stops.txt", stops, ["stop_id", "stop_name", "stop_lat", "stop_lon"], by("stop_id"));
 writeFileSync(new URL("trafikverket_stops.txt", target), mapping);
 writeFileSync(new URL("rinf_sections.csv", target), rinf);

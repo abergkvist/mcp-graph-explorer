@@ -108,9 +108,9 @@ nothing to review.
 | | |
 |---|---|
 | Content | 35,900 nodes and 90,254 relationships |
-| Size after `checkpoint()` | 22.4 MB |
+| Size after `checkpoint()` | 23.8 MB |
 | Reproducibility | Two builds were **not** byte for byte identical (with `checkpoint()`) |
-| Open, read-only | 76 ms, process 181 MB |
+| Open, read-only | 86 ms, process 185 MB |
 | `get_schema` | 0.4 s, no sampling, process 240 MB |
 
 ## Limits to design around

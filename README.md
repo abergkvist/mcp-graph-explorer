@@ -83,8 +83,10 @@ Try for example:
 - Which trains leave Falun after 08:00, and where do they go?
 
 `Stop.signature` is the Swedish station signature. Times are text such as `08:28:00`, and may pass
-`24:00:00`; `departure_minutes` and `arrival_minutes` count from midnight. The shortest path counts
-sections, not kilometres.
+`24:00:00`; `departure_minutes` and `arrival_minutes` count from midnight. A trip has no departure at
+its last stop. `pickup_type` 1 means that one cannot board there, `drop_off_type` 1 that one cannot
+get off. `Trip.number` is the train number; 84 trips whose number is shared by a whole line have none.
+The shortest path counts sections, not kilometres.
 
 **Known gaps.** The timetables and the track network come from different sources and do not match
 fully:

@@ -69,10 +69,22 @@ describe("Relate runner", () => {
     expect(await count("MATCH (s:Stop) WHERE s.stop_id IS NOT NULL RETURN count(s)")).toBe(619);
     expect(await count("MATCH (t1:Trip)-[:HAS_STOP_TIME]->()-[:NEXT_STOP]->()<-[:HAS_STOP_TIME]-(t2) WHERE t1 <> t2 RETURN count(*)")).toBe(0);
     expect(await count("MATCH (s:Stop) WHERE s.stop_id IS NULL AND NOT (s)-[:SECTION]-() RETURN count(s)")).toBe(0);
-    expect(await count("MATCH (t:Trip) WHERE t.number IS NULL RETURN count(t)")).toBe(0);
     const cut = await runner.run("MATCH (t:Trip) RETURN t.trip_id AS id LIMIT $n", { n: 5 }, 2);
     expect(cut).toMatchObject({ keys: ["id"], truncated: true });
     expect(cut.rows).toHaveLength(2);
+  });
+  // 84 trips share their route's number with other trips: it is then a line number, not a train number.
+  it("gives a train number only to a trip that is alone on its route", async () => {
+    const count = async (cypher: string) => (await runner.run(cypher)).rows[0]![0];
+    expect(await count("MATCH (t:Trip) WHERE t.number IS NULL RETURN count(t)")).toBe(84);
+    expect(await count("MATCH (t:Trip {number: '71'}) RETURN count(t)")).toBe(1);
+  });
+  it("has no departure where a trip ends, and says where one cannot board", async () => {
+    const count = async (cypher: string) => (await runner.run(cypher)).rows[0]![0];
+    expect(await count("MATCH (st:StopTime) WHERE NOT (st)-[:NEXT_STOP]->() AND (st.departure IS NOT NULL OR st.departure_minutes IS NOT NULL) RETURN count(st)")).toBe(0);
+    expect(await count("MATCH (st:StopTime) WHERE NOT ()-[:NEXT_STOP]->(st) AND (st.arrival IS NOT NULL OR st.arrival_minutes IS NOT NULL) RETURN count(st)")).toBe(0);
+    expect(await count("MATCH (st:StopTime {pickup_type: 1}) RETURN count(st)")).toBe(3214);
+    expect(await count("MATCH (st:StopTime) WHERE st.pickup_type IS NULL OR st.drop_off_type IS NULL RETURN count(st)")).toBe(0);
   });
   it("rejects writes, also when asked to write", async () => {
     await expect(runner.run("CREATE (:X)", {}, 1000, true)).rejects.toThrow(/read-only mode/);

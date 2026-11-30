@@ -38,9 +38,12 @@ load(routes.map((r) => ({
   route_type: Number(r.route_type),
 })), `UNWIND $rows AS row MATCH (a:Agency {agency_id: row.agency})
 CREATE (a)-[:HAS_ROUTE]->(:Route {route_id: row.route_id, name: row.name, route_type: row.route_type})`);
-// In these feeds trip_short_name is empty and the route's short name is the train number.
-const numbers = new Map(routes.map((r) => [r.route_id, r.route_short_name]));
-load(source("trips.txt").map((t) => ({ route: t.route_id, trip_id: t.trip_id, number: t.trip_short_name || numbers.get(t.route_id), headsign: t.trip_headsign })),
+// In these feeds trip_short_name is empty. The route's short name is the train number when the route
+// has one trip; with more, it is a line number.
+const trips = source("trips.txt");
+const onRoute = Map.groupBy(trips, (t) => t.route_id);
+const numbers = new Map(routes.filter((r) => onRoute.get(r.route_id)?.length === 1).map((r) => [r.route_id, r.route_short_name]));
+load(trips.map((t) => ({ route: t.route_id, trip_id: t.trip_id, number: t.trip_short_name || numbers.get(t.route_id), headsign: t.trip_headsign })),
   `UNWIND $rows AS row MATCH (r:Route {route_id: row.route})
 CREATE (r)-[:HAS_TRIP]->(:Trip {trip_id: row.trip_id, number: row.number, headsign: row.headsign})`);
 
@@ -67,17 +70,24 @@ const times = source("stop_times.txt").map((t) => ({
   departure: t.departure_time,
   arrival_minutes: toMinutes(t.arrival_time),
   departure_minutes: toMinutes(t.departure_time),
+  pickup_type: Number(t.pickup_type),
+  drop_off_type: Number(t.drop_off_type),
 }));
+// Consecutive stop times of a trip, by stop_sequence.
+const byTrip = [...Map.groupBy(times, (time) => time.trip).values()];
+for (const list of byTrip) {
+  list.sort((a, b) => a.stop_sequence - b.stop_sequence);
+  // GTFS repeats the time at the ends of a trip, but a train does not arrive where it starts or
+  // depart where it ends.
+  Object.assign(list[0], { arrival: null, arrival_minutes: null });
+  Object.assign(list.at(-1), { departure: null, departure_minutes: null });
+}
 load(times, `UNWIND $rows AS row MATCH (t:Trip {trip_id: row.trip}), (s:Stop {_key: row.stop})
 CREATE (t)-[:HAS_STOP_TIME]->(:StopTime {_key: row.key, stop_sequence: row.stop_sequence, arrival: row.arrival,
-  departure: row.departure, arrival_minutes: row.arrival_minutes, departure_minutes: row.departure_minutes})-[:AT]->(s)`);
+  departure: row.departure, arrival_minutes: row.arrival_minutes, departure_minutes: row.departure_minutes,
+  pickup_type: row.pickup_type, drop_off_type: row.drop_off_type})-[:AT]->(s)`);
 
-// Consecutive stop times of a trip, by stop_sequence.
-const byTrip = Map.groupBy(times, (time) => time.trip);
-const next = [...byTrip.values()].flatMap((list) => {
-  list.sort((a, b) => a.stop_sequence - b.stop_sequence);
-  return list.slice(1).map((time, i) => ({ from: list[i].key, to: time.key }));
-});
+const next = byTrip.flatMap((list) => list.slice(1).map((time, i) => ({ from: list[i].key, to: time.key })));
 load(next, "UNWIND $rows AS row MATCH (a:StopTime {_key: row.from}), (b:StopTime {_key: row.to}) CREATE (a)-[:NEXT_STOP]->(b)");
 load(sections, "UNWIND $rows AS row MATCH (a:Stop {_key: row.from}), (b:Stop {_key: row.to}) CREATE (a)-[:SECTION {km: row.km}]->(b)");
 

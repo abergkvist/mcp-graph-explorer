@@ -64,7 +64,7 @@ call here, where a train goes, which stations the track connects.
 |---|---|---|
 | `Agency` | `agency_id`, `name` | `agency.txt` |
 | `Route` | `route_id`, `name` (long name, else short), `route_type` (integer) | `routes.txt` |
-| `Trip` | `trip_id`, `number` (`trip_short_name`), `headsign` | `trips.txt` |
+| `Trip` | `trip_id`, `number` (`trip_short_name`, else the route's short name), `headsign` | `trips.txt`, `routes.txt` |
 | `StopTime` | `stop_sequence`, `arrival`, `departure` (text, may pass `24:00:00`), `arrival_minutes`, `departure_minutes` | `stop_times.txt` |
 | `Stop` | `stop_id`, `name`, `location` (WGS 84 point), `signature` | `stops.txt`, mapping |
 

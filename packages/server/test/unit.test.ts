@@ -6,6 +6,8 @@ import { describe, expect, it } from "vitest";
 import { loadConfig } from "../src/config.ts";
 import { adapterFor } from "../src/dialects/index.ts";
 import { applyLimits } from "../src/limits.ts";
+import { readSchema } from "../src/schema.ts";
+import type { SchemaData } from "../src/dialects/index.ts";
 import { queryData, runCypher } from "../src/query.ts";
 import { createSelectionStore } from "../src/selection.ts";
 import { summarize } from "../src/summary.ts";
@@ -164,5 +166,83 @@ describe("view query store", () => {
     expect(selection.read()).toBeUndefined();
     queries.write(null);
     expect(queries.read()).toBeUndefined();
+  });
+});
+
+function schemaRunner(reply: (cypher: string) => unknown[][]) {
+  const queries: string[] = [];
+  const runner: QueryRunner = {
+    accessMode: "read",
+    async run(cypher): Promise<RunResult> {
+      queries.push(cypher);
+      return { keys: [], rows: reply(cypher), truncated: false };
+    },
+    close: async () => {},
+  };
+  return { runner, queries };
+}
+
+const reading = (data: SchemaData) => ({ ...adapterFor("neo4j"), readSchema: async () => data });
+const label = (name: string, properties: string[] = []) => ({
+  label: name, count: 1, outgoing: [], properties: properties.map((p) => ({ name: p, types: ["STRING"] })),
+});
+
+describe("schema", () => {
+  it("formats labels, properties and outgoing relationships", async () => {
+    const data: SchemaData = {
+      notes: [],
+      labels: [
+        {
+          label: "Person", count: 2,
+          properties: [{ name: "id", types: ["INTEGER NOT NULL"], mark: "unique" }],
+          outgoing: [{ type: "OWNS", to: ["Device", "Phone"], count: 200, properties: [{ name: "since", types: ["DATE NOT NULL"] }] }],
+        },
+        { label: "Lonely", count: 5, properties: [], outgoing: [] },
+      ],
+    };
+    const { runner } = schemaRunner((q) =>
+      q.includes("(n:`Person`)") ? [[{ id: 1 }]] : q.includes("[r:`OWNS`]") ? [[{ since: "2026-01-01" }]] : []);
+    const schema = await readSchema(runner, reading(data));
+    expect(schema.labels.map((l) => l.label)).toEqual(["Lonely", "Person"]);
+    expect(schema.labels[1]!.properties).toEqual(["id: INTEGER (unique), e.g. 1"]);
+    expect(schema.labels[1]!.outgoing).toEqual(['-[:OWNS {since: DATE e.g. "2026-01-01"}]->(:Device|Phone) x200']);
+  });
+
+  it("lists all values of a property with few values", async () => {
+    const rows = [..."ababab"].map((s, i) => [{ s, name: `n${i % 5}x${i}` }]);
+    const { runner } = schemaRunner((q) => (q.includes("(n:`A`)") ? rows : []));
+    const schema = await readSchema(runner, reading({ notes: [], labels: [label("A", ["name", "s"])] }));
+    expect(schema.labels[0]!.properties).toEqual([
+      'name: STRING, e.g. "n0x0", "n1x1", "n2x2"',
+      's: STRING, values seen: "a", "b"',
+    ]);
+  });
+
+  it("escapes backticks in names", async () => {
+    const { runner, queries } = schemaRunner(() => []);
+    await readSchema(runner, reading({ notes: [], labels: [label("a`b c")] }));
+    expect(queries.some((q) => q.includes("(n:`a``b c`)"))).toBe(true);
+  });
+
+  it("falls back to the sample without valueType", async () => {
+    const { runner } = schemaRunner((q) => {
+      if (q.includes("valueType")) throw new Error("Unknown function valueType");
+      return q.includes("RETURN labels(n), properties(n)") ? [[["A"], { x: neo4j.int(1) }]] : [];
+    });
+    const schema = await readSchema(runner, adapterFor("neo4j"));
+    expect(schema.labels[0]!.properties[0]).toMatch(/^x: INTEGER/);
+    expect(schema.notes[0]).toContain("may be incomplete");
+  });
+
+  it("describes an empty database", async () => {
+    const schema = await readSchema(schemaRunner(() => []).runner, adapterFor("neo4j"));
+    expect(schema.labels).toEqual([]);
+    expect(schema.notes).toEqual([]);
+  });
+
+  it("fails once on an unreachable database", async () => {
+    const { runner, queries } = schemaRunner(() => { throw new Error("unreachable"); });
+    await expect(readSchema(runner, adapterFor("neo4j"))).rejects.toThrow("unreachable");
+    expect(queries).toHaveLength(1);
   });
 });

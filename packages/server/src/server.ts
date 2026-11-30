@@ -62,8 +62,9 @@ export function createServer({ runner, adapter, viewHtml, selection, viewQuery }
   server.registerTool("get_schema", {
     title: "Get graph schema",
     description:
-      `Labels, relationship types and properties with example values of the ${adapter.name} graph database, ` +
-      "based on a sample. Call this before writing Cypher for an unfamiliar database.",
+      `Labels with node counts, property types and example values, indexes, and which labels each relationship ` +
+      `connects, in the ${adapter.name} graph database. \`notes\` says if something may be missing. ` +
+      "Call this before writing Cypher for an unfamiliar database.",
     annotations: { readOnlyHint: true },
   }, () => reportingErrors(async () => ({ content: text(JSON.stringify(await readSchema(runner, adapter))) })));
 

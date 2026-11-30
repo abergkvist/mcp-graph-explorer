@@ -1,42 +1,79 @@
-import { toJson, type Dialect, type Json } from "@mcp-graph-explorer/normalizer";
-import type { DialectAdapter } from "./dialects/index.ts";
+import { toJson, type Json } from "@mcp-graph-explorer/normalizer";
+import type { DialectAdapter, LabelData, PropertyData } from "./dialects/index.ts";
 import type { QueryRunner } from "./runner.ts";
 
-export interface SchemaEntry { name: string; properties: { name: string; examples: Json[] }[] }
-export interface Schema { dialect: Dialect; labels: SchemaEntry[]; relationshipTypes: SchemaEntry[] }
+export interface Schema {
+  dialect: string;
+  labels: { label: string | null; count: number; properties: string[]; outgoing: string[] }[];
+  notes: string[];
+}
+
+const SAMPLE_SIZE = 1000;
+const MAX_LISTED_VALUES = 10;
 
 const clip = (value: Json): Json => {
   const text = typeof value === "string" ? value : JSON.stringify(value);
   return text.length > 80 ? `${text.slice(0, 80)}…` : value;
 };
 
-async function entries(runner: QueryRunner, cypher: string): Promise<SchemaEntry[]> {
-  const { rows } = await runner.run(cypher, {}, 100_000);
-  const found = new Map<string, Map<string, Map<string, Json>>>();
-  for (const [name, props] of rows as [string, Record<string, unknown>][]) {
-    const properties = found.get(name) ?? new Map<string, Map<string, Json>>();
-    found.set(name, properties);
+const quote = (name: string) => `\`${name.replaceAll("`", "``")}\``;
+
+/** Per property: all values if there are few that repeat, since one filters on those; else three examples. */
+async function examples(runner: QueryRunner, cypher: string): Promise<Map<string, string>> {
+  // Examples are extra: without them the schema is still of use.
+  const rows = await runner.run(cypher, {}, SAMPLE_SIZE).then((result) => result.rows, () => []);
+  const seen = new Map<string, { values: Set<string>; occurrences: number }>();
+  for (const [props] of rows as [Record<string, unknown>][]) {
     for (const [key, value] of Object.entries(props)) {
-      const examples = properties.get(key) ?? new Map<string, Json>();
-      properties.set(key, examples);
-      if (examples.size < 3) {
-        const example = clip(toJson(value));
-        examples.set(JSON.stringify(example), example);
-      }
+      const found = seen.get(key) ?? { values: new Set<string>(), occurrences: 0 };
+      seen.set(key, found);
+      found.values.add(JSON.stringify(clip(toJson(value))));
+      found.occurrences++;
     }
   }
-  return [...found]
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([name, properties]) => ({
-      name,
-      properties: [...properties].map(([key, examples]) => ({ name: key, examples: [...examples.values()] })),
-    }));
+  return new Map([...seen].map(([key, { values, occurrences }]) => {
+    const few = values.size <= MAX_LISTED_VALUES && occurrences >= values.size * 2;
+    return [key, few ? `values seen: ${[...values].join(", ")}` : `e.g. ${[...values].slice(0, 3).join(", ")}`];
+  }));
+}
+
+const byName = (a: string, b: string) => a.localeCompare(b);
+const typeText = (types: string[]) => types.map((type) => type.replaceAll(" NOT NULL", "")).join(" | ");
+const sorted = (properties: PropertyData[]) => [...properties].sort((a, b) => byName(a.name, b.name));
+
+function propertyText({ name, types, mark }: PropertyData, found?: string): string {
+  return `${name}: ${typeText(types)}${mark ? ` (${mark})` : ""}${found ? `, ${found}` : ""}`;
+}
+
+function outgoingText(outgoing: LabelData["outgoing"][number], found: Map<string, string>): string {
+  const properties = sorted(outgoing.properties)
+    .map(({ name, types }) => [`${name}: ${typeText(types)}`, found.get(name)].filter(Boolean).join(" "))
+    .join("; ");
+  const target = outgoing.to.length ? `:${outgoing.to.join("|")}` : "";
+  return `-[:${outgoing.type}${properties ? ` {${properties}}` : ""}]->(${target}) x${outgoing.count}`;
 }
 
 export async function readSchema(runner: QueryRunner, adapter: DialectAdapter): Promise<Schema> {
-  return {
-    dialect: adapter.name,
-    labels: await entries(runner, adapter.schemaQueries.nodes),
-    relationshipTypes: await entries(runner, adapter.schemaQueries.relationships),
-  };
+  await runner.run("RETURN 1"); // an unreachable database fails here, once, and not at every fallback
+  const { labels, notes } = await adapter.readSchema(runner);
+
+  const relationships = new Map<string, Map<string, string>>();
+  for (const { type } of labels.flatMap((l) => l.outgoing)) {
+    if (relationships.has(type)) continue;
+    relationships.set(type, await examples(runner, `MATCH ()-[r:${quote(type)}]->() WITH r LIMIT ${SAMPLE_SIZE} RETURN properties(r)`));
+  }
+
+  const out: Schema["labels"] = [];
+  for (const entry of [...labels].sort((a, b) => b.count - a.count || byName(a.label ?? "", b.label ?? ""))) {
+    const found = entry.label === null
+      ? new Map<string, string>()
+      : await examples(runner, `MATCH (n:${quote(entry.label)}) WITH n LIMIT ${SAMPLE_SIZE} RETURN properties(n)`);
+    out.push({
+      label: entry.label,
+      count: entry.count,
+      properties: sorted(entry.properties).map((p) => propertyText(p, found.get(p.name))),
+      outgoing: [...entry.outgoing].sort((a, b) => byName(a.type, b.type)).map((o) => outgoingText(o, relationships.get(o.type)!)),
+    });
+  }
+  return { dialect: adapter.name, labels: out, notes };
 }

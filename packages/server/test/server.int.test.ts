@@ -48,11 +48,31 @@ describe.each(targets)("$name", (config) => {
   });
   afterAll(() => write.call("query_cypher", { query: "MATCH (n:ReadModeProbe) DELETE n" }));
 
-  it("describes the schema", async () => {
-    const { text } = await read.call("get_schema");
-    const labels = JSON.parse(text).labels.map((l: { name: string }) => l.name);
-    expect(labels).toEqual(expect.arrayContaining(["Junction", "Station", "TrackSection"]));
-  });
+  it("describes the whole schema", async () => {
+    const run = (query: string) => write.call("query_cypher", { query });
+    const clean = async () => {
+      for (const label of ["SchemaProbe", "SchemaLate"]) await run(`MATCH (n:${label}) DETACH DELETE n`);
+      await run("MATCH (n) WHERE n.schemaProbe = true DELETE n");
+    };
+    await clean();
+    try {
+      // SchemaLate comes after more than 10,000 other nodes: a sample would miss it.
+      await run("UNWIND range(1, 10001) AS i CREATE (:SchemaProbe {id: i})");
+      await run("CREATE (:SchemaLate {at: date('2026-01-01')})-[:SCHEMA_REL {n: 1}]->(:SchemaProbe {id: 0})");
+      await run("CREATE ({schemaProbe: true})");
+
+      const schema = JSON.parse((await read.call("get_schema")).text);
+      expect(schema.labels.map((l: { label: string | null }) => l.label)).toEqual(
+        expect.arrayContaining(["Junction", "Station", "TrackSection", "SchemaProbe", "SchemaLate", null]));
+      const late = schema.labels.find((l: { label: string }) => l.label === "SchemaLate");
+      expect(late.count).toBe(1);
+      expect(late.properties[0]).toMatch(/^at: DATE/);
+      expect(late.outgoing[0]).toMatch(/^-\[:SCHEMA_REL \{n: INTEGER.*->\(:SchemaProbe\) x1$/);
+      expect(schema.notes).toEqual([]);
+    } finally {
+      await clean();
+    }
+  }, 120_000);
 
   it("returns a graph for nodes and a table for values", async () => {
     const nodes = await read.call("show_result", { answer_query: "MATCH (s:Station {name: $name}) RETURN s", params: { name: "Falun central" } });

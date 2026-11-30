@@ -4,6 +4,7 @@ import type { LayoutName } from "../layouts.ts";
 import type { Selection } from "../model.ts";
 import type { Theme } from "../palette.ts";
 import type { GraphRenderer } from "../renderer.ts";
+import { onSecondClick } from "../second-click.ts";
 import { createSigmaRenderer } from "../sigma-renderer.ts";
 import { cellText } from "./data-table.tsx";
 
@@ -12,6 +13,8 @@ interface Props {
   theme: Theme;
   selected: Selection | null;
   onSelect(selected: Selection | null): void;
+  /** Double-click on a node */
+  onExpand(id: string): void;
   highlight: Set<string> | null;
   hidden: Set<string>;
   layout: LayoutName;
@@ -19,7 +22,7 @@ interface Props {
 
 interface Pointer { x: number; y: number; width: number; height: number }
 
-export function GraphCanvas({ result, theme, selected, onSelect, highlight, hidden, layout }: Props) {
+export function GraphCanvas({ result, theme, selected, onSelect, onExpand, highlight, hidden, layout }: Props) {
   const pointer = useRef<Pointer>({ x: 0, y: 0, width: 0, height: 0 });
   const [hovered, setHovered] = useState<{ id: string; at: Pointer }>();
   const element = useRef<HTMLDivElement>(null);
@@ -27,15 +30,25 @@ export function GraphCanvas({ result, theme, selected, onSelect, highlight, hidd
   // The renderer is created once; it calls whatever handler is current.
   const select = useRef(onSelect);
   select.current = onSelect;
+  const expand = useRef(onExpand);
+  expand.current = onExpand;
+  const stopWaiting = useRef<() => void>(undefined);
 
   useEffect(() => {
     renderer.current = createSigmaRenderer(element.current!, {
-      onNodeClick: (id) => select.current({ kind: "node", id }),
+      onNodeClick: (id, at) => {
+        select.current({ kind: "node", id });
+        stopWaiting.current?.();
+        stopWaiting.current = onSecondClick(window, at, () => expand.current(id));
+      },
       onEdgeClick: (id) => select.current({ kind: "edge", id }),
       onBackgroundClick: () => select.current(null),
       onNodeHover: (id) => setHovered(id ? { id, at: pointer.current } : undefined),
     });
-    return () => renderer.current?.destroy();
+    return () => {
+      stopWaiting.current?.();
+      renderer.current?.destroy();
+    };
   }, []);
   useEffect(() => renderer.current?.setTheme(theme), [theme]);
   useEffect(() => renderer.current?.setGraph(result), [result]);

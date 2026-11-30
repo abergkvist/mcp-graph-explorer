@@ -61,7 +61,12 @@ export const createSigmaRenderer: CreateRenderer = (el, events) => {
   });
   observer.observe(el);
 
-  sigma.on("clickNode", ({ node }) => events.onNodeClick(node));
+  sigma.on("clickNode", ({ node, event }) => {
+    // A touch has its coordinates on the lifted finger, not on the event.
+    const { original } = event;
+    const { clientX, clientY } = "changedTouches" in original ? original.changedTouches[0]! : original;
+    events.onNodeClick(node, { x: clientX, y: clientY });
+  });
   sigma.on("clickEdge", ({ edge }) => events.onEdgeClick(edge));
   sigma.on("clickStage", () => events.onBackgroundClick());
   sigma.on("enterNode", ({ node }) => events.onNodeHover(node));

@@ -90,11 +90,15 @@ function Result({ result: given, theme, expand, host, userRan = false, editor }:
 
   const select = (next: Selection | null) => {
     setSelected(next);
-    setExpansion({});
+    // Clicking the selected node again must not hide that it is being expanded.
+    if (next?.id !== selected?.id) setExpansion({});
     // Claude only knows about nodes; selecting a relationship forgets the earlier node.
     host.selectNode(next?.kind === "node" ? next.id : null);
   };
+  const expanding = useRef(new Set<string>());
   const expandSelected = async (id: string) => {
+    if (expanding.current.has(id)) return; // a second double-click while the first is fetching
+    expanding.current.add(id);
     setExpansion({ busy: true });
     const startedOn = current.current;
     try {
@@ -105,6 +109,8 @@ function Result({ result: given, theme, expand, host, userRan = false, editor }:
     } catch (error) {
       if (current.current !== startedOn) return;
       setExpansion({ error: error instanceof Error ? error.message : String(error) });
+    } finally {
+      expanding.current.delete(id);
     }
   };
   const showTabs = view === "graph" && result.table.columns.length > 0;
@@ -162,12 +168,11 @@ function Result({ result: given, theme, expand, host, userRan = false, editor }:
               layout={layout}
               onLayout={setLayout}
             />
-            <GraphCanvas result={result} theme={theme} selected={selected} onSelect={select} highlight={matches} hidden={hidden} layout={layout} />
+            <GraphCanvas result={result} theme={theme} selected={selected} onSelect={select} onExpand={(id) => void expandSelected(id)} highlight={matches} hidden={hidden} layout={layout} />
             {node && (
               <NodeDetails
                 node={node}
                 {...expansion}
-                onExpand={() => void expandSelected(node.id)}
                 onClose={() => select(null)}
               />
             )}

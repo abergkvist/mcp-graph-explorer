@@ -1,4 +1,4 @@
-// Packs the server, installs the tarball in an empty directory and talks to it over stdio. No database.
+// Packs the server, installs the tarball in an empty directory and talks to it over stdio. No database server.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
@@ -32,6 +32,10 @@ try {
   assert.ok(html.length > 500_000);
   assert.ok(existsSync(join(installed, "dist/view-licenses.md")));
   assert.ok(existsSync(join(installed, "LICENSE")) && existsSync(join(installed, "README.md")));
+  assert.ok(existsSync(join(installed, "dist/example.rl")));
+  const answer = await client.callTool({ name: "query_cypher", arguments: { query: "MATCH (n) RETURN count(n) AS n" } });
+  assert.ok(!answer.isError, answer.content[0].text);
+  assert.deepEqual(JSON.parse(answer.content[0].text).table.rows, [[166]]);
   console.log("smoke: ok");
 } finally {
   await client.close();

@@ -200,3 +200,9 @@
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+---
+
+The example data (docker/seed.cypher, data/rinf.rl and dist/example.rl in the npm package) comes
+from the Register of Infrastructure (RINF) of the European Union Agency for Railways. It is not
+covered by the Apache License above; the publisher's terms apply.

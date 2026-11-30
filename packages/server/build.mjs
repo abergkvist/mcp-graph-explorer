@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { build } from "esbuild";
 
 process.chdir(new URL(".", import.meta.url).pathname);
-const { dependencies } = JSON.parse(await readFile("package.json", "utf8"));
+const { dependencies, optionalDependencies } = JSON.parse(await readFile("package.json", "utf8"));
 
 rmSync("dist", { recursive: true, force: true });
 await build({
@@ -14,12 +14,13 @@ await build({
   platform: "node",
   format: "esm",
   target: "node22",
-  external: Object.keys(dependencies), // also covers their subpaths
+  external: Object.keys({ ...dependencies, ...optionalDependencies }), // also covers their subpaths
 });
 chmodSync("dist/index.js", 0o755);
 
 // A missing file throws: better no package than one without its view.
 copyFileSync("../view/dist/index.html", "dist/view.html");
 copyFileSync("../view/dist/licenses.md", "dist/view-licenses.md");
+copyFileSync("../../data/rinf.rl", "dist/example.rl");
 copyFileSync("../../README.md", "README.md");
 copyFileSync("../../LICENSE", "LICENSE");

@@ -1,7 +1,7 @@
 {
   "name": "mcp-graph-explorer",
-  "version": "0.1.1",
-  "description": "Query graph databases with Cypher over BOLT and see the answer as an interactive graph (MCP Apps)",
+  "version": "0.2.0",
+  "description": "Query a graph with Cypher, in embedded Relate or over Bolt, and see it as an interactive graph",
   "license": "Apache-2.0",
   "author": "Anders Bergkvist",
   "mcpName": "io.github.abergkvist/mcp-graph-explorer",
@@ -17,6 +17,7 @@
     "mcp-server",
     "mcp-apps",
     "graph-database",
+    "relate",
     "bolt",
     "cypher",
     "neo4j",
@@ -44,6 +45,9 @@
     "@modelcontextprotocol/server": "^2.4.0",
     "neo4j-driver": "^6.3.2",
     "zod": "^4.6.7"
+  },
+  "optionalDependencies": {
+    "@relate/relate": "1.4.0"
   },
   "devDependencies": {
     "@mcp-graph-explorer/normalizer": "workspace:*",

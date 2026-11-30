@@ -1,16 +1,29 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import { loadConfig } from "./config.ts";
 import { adapterFor } from "./dialects/index.ts";
+import { createRelateRunner } from "./relate-runner.ts";
 import { createRunner } from "./runner.ts";
 import { createSelectionStore } from "./selection.ts";
 import { createServer } from "./server.ts";
 import { createViewQueryStore } from "./view-query.ts";
 
 // stdout belongs to MCP; log to stderr only.
-const config = loadConfig(process.env);
-const runner = createRunner(config);
+function configOrExit() {
+  try {
+    return loadConfig(process.env);
+  } catch (error) {
+    console.error("graph-explorer:", error instanceof Error ? error.message : String(error));
+    process.exit(1);
+  }
+}
+
+const config = configOrExit();
+const runner = config.relate
+  ? createRelateRunner(config.relate.store ?? fileURLToPath(new URL("./example.rl", import.meta.url)))
+  : createRunner(config);
 const adapter = adapterFor(config.dialect);
 const selection = createSelectionStore(config);
 const viewQuery = createViewQueryStore(config);

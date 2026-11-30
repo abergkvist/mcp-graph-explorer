@@ -1,4 +1,5 @@
 import type { GraphResult, ViewQuery } from "@mcp-graph-explorer/normalizer";
+import { cutText } from "@mcp-graph-explorer/normalizer/graph";
 
 /**
  * Accepts only payloads that can be drawn; old or foreign ones become undefined.
@@ -31,6 +32,20 @@ export function editedQuery(original: ViewQuery, answer: string, context: string
   if (!answer.trim()) return undefined;
   const { context_query: _old, ...rest } = original;
   return { ...rest, answer_query: answer, ...(context.trim() ? { context_query: context } : {}) };
+}
+
+/** What to tell the user about a result that is not complete; undefined when it is. */
+export function cutNote({ cut, truncated }: GraphResult["meta"]): string | undefined {
+  const counted = cutText(cut);
+  const parts = [
+    counted ? `Large result: ${counted} loaded`
+      : cut?.moreRows ? "Large result: only the first rows were read"
+        : cut?.moreEdges ? "Not all relationships were loaded" : undefined,
+    truncated.includes("properties") ? "Long values are shortened" : undefined,
+  ].filter(Boolean);
+  if (parts.length) return parts.join(" · ");
+  // A result stored by an earlier version says only which parts were cut.
+  return truncated.length ? `Result truncated: ${truncated.join(", ")}` : undefined;
 }
 
 /** What to tell the user after a committed write; undefined for reads. */

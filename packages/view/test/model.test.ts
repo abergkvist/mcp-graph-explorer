@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { GraphResult } from "@mcp-graph-explorer/normalizer";
-import { editedQuery, labelStyles, modelContext, parseResult, pickView, searchNodes, selectionFocus, writeNote } from "../src/model.ts";
+import { cutNote, editedQuery, labelStyles, modelContext, parseResult, pickView, searchNodes, selectionFocus, writeNote } from "../src/model.ts";
 
 const result = (partial: Partial<GraphResult>): GraphResult => ({
   nodes: [],
@@ -26,6 +26,14 @@ describe("view model", () => {
     expect(edge).toContain("CONNECTS");
     expect(edge).not.toContain("MATCH");
     expect(edge.length).toBeLessThan(2000);
+  });
+  it("says how much of a large result is loaded", () => {
+    const meta = (extra: object) => ({ ...result({}).meta, ...extra });
+    expect(cutNote(meta({}))).toBeUndefined();
+    expect(cutNote(meta({ truncated: ["nodes"], cut: { nodes: { shown: 400, total: 612 }, moreRows: true } })))
+      .toBe("Large result: 400 of at least 612 nodes loaded");
+    expect(cutNote(meta({ truncated: ["edges"], cut: { moreEdges: true } }))).toBe("Not all relationships were loaded");
+    expect(cutNote(meta({ truncated: ["nodes", "rows"] }))).toBe("Result truncated: nodes, rows");
   });
   it("picks the view from the content", () => {
     const n = { id: "1", labels: [], props: {} };

@@ -238,7 +238,8 @@ client may keep with the conversation (Claude Desktop does).
 ## Limits
 
 At most 1,000 rows, 500 nodes and 2,000 relationships per result, a 30 second query timeout, and a
-size limit on what the view receives. Cuts are reported to the model and shown in the view.
+size limit on what the view receives. The model and the view are told how many of
+how many were loaded; above 1,000 rows the total is a lower bound.
 
 - The graph view is untested in clients other than Claude Desktop, Codex desktop and GitHub Copilot in VS Code.
 - In Claude Desktop, the side panel is not available to every organization; the view also works inside the chat.

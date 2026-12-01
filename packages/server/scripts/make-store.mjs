@@ -58,8 +58,15 @@ load(stops.map((s) => ({
 })), `UNWIND $rows AS row
 CREATE (:Stop {_key: row.stop_id, stop_id: row.stop_id, name: row.name, signature: row.signature,
   location: point({latitude: row.latitude, longitude: row.longitude})})`);
-load(thin.map(({ signature, name }) => ({ signature, name })),
-  "UNWIND $rows AS row CREATE (:Stop {_key: row.signature, signature: row.signature, name: row.name})");
+// Trafikverket's station list (open data) has the coordinates that GTFS lacks for thin stops.
+const stations = JSON.parse(readFileSync(new URL("source/stations.json", data), "utf8")).RESPONSE.RESULT[0].TrainStation;
+const where = new Map(stations.map((s) => [s.LocationSignature.toUpperCase(), /POINT \(([-\d.]+) ([-\d.]+)\)/.exec(s.Geometry?.WGS84 ?? "")]));
+load(thin.map(({ signature, name }) => {
+  const match = where.get(signature);
+  return { signature, name, longitude: match ? Number(match[1]) : null, latitude: match ? Number(match[2]) : null };
+}), `UNWIND $rows AS row
+CREATE (s:Stop {_key: row.signature, signature: row.signature, name: row.name})
+FOREACH (_ IN CASE WHEN row.latitude IS NULL THEN [] ELSE [1] END | SET s.location = point({latitude: row.latitude, longitude: row.longitude}))`);
 
 const times = source("stop_times.txt").map((t) => ({
   key: `${t.trip_id}:${t.stop_sequence}`,

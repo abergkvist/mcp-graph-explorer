@@ -215,7 +215,12 @@ export function App() {
   // On the root element, so that the body, scrollbars and menus follow the theme too.
   useEffect(() => void document.documentElement.classList.toggle("dark", frame.theme === "dark"), [frame.theme]);
   return (
-    <main className="flex flex-col overflow-hidden bg-background text-foreground" style={{ height: frame.height, padding: frame.padding }}>
+    <main className="relative flex flex-col overflow-hidden bg-background text-foreground" style={{ height: frame.height, padding: frame.padding }}>
+      {frame.hostLabel && (
+        <span className="pointer-events-none absolute right-2 bottom-1 z-10 rounded bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground">
+          {frame.hostLabel}
+        </span>
+      )}
       {state.kind === "loading" && <Message text="Running query…" />}
       {state.kind === "message" && <Message text={state.text} error={state.error} />}
       {state.kind === "result" && (

@@ -57,18 +57,34 @@ describe("Relate values", () => {
   });
 });
 
-const store = fileURLToPath(new URL("../../../data/rinf.rl", import.meta.url));
+const store = fileURLToPath(new URL("../../../data/trains.rl", import.meta.url));
 
 describe("Relate runner", () => {
   const runner = createRelateRunner(store);
 
   it("reads the example store and cuts at maxRows", async () => {
-    const all = await runner.run("MATCH (n) RETURN n");
-    expect(all.rows).toHaveLength(166);
-    expect(all.truncated).toBe(false);
-    const cut = await runner.run("MATCH (n) RETURN n.name AS name LIMIT $n", { n: 5 }, 2);
-    expect(cut).toMatchObject({ keys: ["name"], truncated: true });
+    const count = async (cypher: string) => (await runner.run(cypher)).rows[0]![0];
+    expect(await count("MATCH (t:Trip) RETURN count(t)")).toBe(2949);
+    expect(await count("MATCH (st:StopTime) RETURN count(st)")).toBe(28734);
+    expect(await count("MATCH (s:Stop) WHERE s.stop_id IS NOT NULL RETURN count(s)")).toBe(619);
+    expect(await count("MATCH (t1:Trip)-[:HAS_STOP_TIME]->()-[:NEXT_STOP]->()<-[:HAS_STOP_TIME]-(t2) WHERE t1 <> t2 RETURN count(*)")).toBe(0);
+    expect(await count("MATCH (s:Stop) WHERE s.stop_id IS NULL AND NOT (s)-[:SECTION]-() RETURN count(s)")).toBe(0);
+    const cut = await runner.run("MATCH (t:Trip) RETURN t.trip_id AS id LIMIT $n", { n: 5 }, 2);
+    expect(cut).toMatchObject({ keys: ["id"], truncated: true });
     expect(cut.rows).toHaveLength(2);
+  });
+  // 84 trips share their route's number with other trips: it is then a line number, not a train number.
+  it("gives a train number only to a trip that is alone on its route", async () => {
+    const count = async (cypher: string) => (await runner.run(cypher)).rows[0]![0];
+    expect(await count("MATCH (t:Trip) WHERE t.number IS NULL RETURN count(t)")).toBe(84);
+    expect(await count("MATCH (t:Trip {number: '71'}) RETURN count(t)")).toBe(1);
+  });
+  it("has no departure where a trip ends, and says where one cannot board", async () => {
+    const count = async (cypher: string) => (await runner.run(cypher)).rows[0]![0];
+    expect(await count("MATCH (st:StopTime) WHERE NOT (st)-[:NEXT_STOP]->() AND (st.departure IS NOT NULL OR st.departure_minutes IS NOT NULL) RETURN count(st)")).toBe(0);
+    expect(await count("MATCH (st:StopTime) WHERE NOT ()-[:NEXT_STOP]->(st) AND (st.arrival IS NOT NULL OR st.arrival_minutes IS NOT NULL) RETURN count(st)")).toBe(0);
+    expect(await count("MATCH (st:StopTime {pickup_type: 1}) RETURN count(st)")).toBe(3214);
+    expect(await count("MATCH (st:StopTime) WHERE st.pickup_type IS NULL OR st.drop_off_type IS NULL RETURN count(st)")).toBe(0);
   });
   it("rejects writes, also when asked to write", async () => {
     await expect(runner.run("CREATE (:X)", {}, 1000, true)).rejects.toThrow(/read-only mode/);
@@ -77,11 +93,12 @@ describe("Relate runner", () => {
   it("passes the engine's own error on", async () => {
     await expect(runner.run("MATCH (n RETURN n")).rejects.toThrow(/syntax error/);
   });
-  it("reads the schema", async () => {
+  it("reads the whole schema, without sampling", async () => {
     const schema = await readSchema(runner, adapterFor("relate"));
     expect(schema.dialect).toBe("relate");
-    expect(schema.labels.map((l) => [l.label, l.count])).toEqual([["TrackSection", 84], ["Junction", 54], ["Station", 28]]);
-  });
+    expect(schema.notes).toEqual([]);
+    expect(schema.labels.map((l) => l.label).sort()).toEqual(["Agency", "Route", "Stop", "StopTime", "Trip"]);
+  }, 40_000);
   it("opens once for parallel first calls", async () => {
     let loads = 0;
     const fresh = createRelateRunner(store, async () => (loads++, relate));

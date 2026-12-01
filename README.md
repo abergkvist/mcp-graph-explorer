@@ -9,7 +9,7 @@ value in an [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) view.
 
 It also [works with other graph databases](#other-databases-over-bolt) over BOLT.
 
-![A question about the example railway network answered as a graph, then explored with node properties, Cypher, a geographic layout and search](https://raw.githubusercontent.com/abergkvist/mcp-graph-explorer/main/docs/demo.gif)
+![A question about an earlier, smaller example network answered as a graph, then explored with node properties, Cypher, a geographic layout and search](https://raw.githubusercontent.com/abergkvist/mcp-graph-explorer/main/docs/demo.gif)
 
 ## Quick start
 
@@ -53,7 +53,7 @@ args = ["-y", "mcp-graph-explorer"]
 }
 ```
 
-Restart the client and ask for example "Show the whole railway network".
+Restart the client and ask for example "Which operators call at Göteborg Centralstation?".
 
 With Relate, the view is tested in Claude Desktop. The server runs locally (stdio); other
 [clients with MCP Apps support](https://modelcontextprotocol.io/extensions/client-matrix) that can
@@ -64,13 +64,40 @@ Query results are [sent to the language model](#what-is-sent-to-the-model).
 
 ## The default database
 
-With no settings, the server opens an example graph that comes with the package: a railway network
-with 82 operational points and 84 sections of line in Dalarna and Gävle, Sweden
-([data source](#data)).
+With no settings, the server opens an example graph that comes with the package: the train traffic in
+Sweden on **Tuesday 8 December 2026**, joined to the track network ([data sources](#data)). It has
+19 operators, 2,949 trips with 28,734 stop times, 1,183 sections of track, with 1,329 stops: 619 from the timetables and 710 that only the track network
+knows.
 
 ```
-(:Station | :Junction)-[:CONNECTS]->(:TrackSection)-[:CONNECTS]->(:Station | :Junction)
+(:Agency)-[:HAS_ROUTE]->(:Route)-[:HAS_TRIP]->(:Trip)-[:HAS_STOP_TIME]->(:StopTime)-[:AT]->(:Stop)
+(:StopTime)-[:NEXT_STOP]->(:StopTime)
+(:Stop)-[:SECTION {km}]->(:Stop)
 ```
+
+Try for example:
+
+- Which operators call at Göteborg Centralstation, and how many trips does each have?
+- Show the track within six sections of Falun (signature FLN).
+- What is the way by track from Falun to Avesta Krylbo (AVKY), and how many kilometres is it?
+- Which trains leave Falun after 08:00, and where do they go?
+
+`Stop.signature` is the Swedish station signature. Times are text such as `08:28:00`, and may pass
+`24:00:00`; `departure_minutes` and `arrival_minutes` count from midnight. A trip has no departure at
+its last stop. `pickup_type` 1 means that one cannot board there, `drop_off_type` 1 that one cannot
+get off. `Trip.number` is the train number; 84 trips whose number is shared by a whole line have none.
+The shortest path counts sections, not kilometres.
+
+**Known gaps.** The timetables and the track network come from different sources and do not match
+fully:
+
+- 710 stops are places on the track that match no stop in the timetables. They have a signature and a name
+  but no `stop_id`: `MATCH (s:Stop) WHERE s.stop_id IS NULL RETURN s`
+- 217 stops from the timetables have no track (147 of them have trains that day), such as many small
+  halts and the Danish stations: `MATCH (s:Stop) WHERE NOT (s)-[:SECTION]-() RETURN s`
+- Stockholm's local traffic (SL) is not included.
+- Double-clicking a busy station adds 50 of its neighbors, which are mostly stop times. Ask for the
+  track around it instead.
 
 ## Your own Relate database
 
@@ -98,7 +125,7 @@ store, point `GRAPH_STORE` to a copy.
 ## Relate mode
 
 The server uses Relate as a **single file, opened read-only**. The example,
-[data/rinf.rl](https://github.com/abergkvist/mcp-graph-explorer/blob/main/data/rinf.rl), is one
+[data/trains.rl](https://github.com/abergkvist/mcp-graph-explorer/blob/main/data/trains.rl), is one
 artifact that can be reviewed, committed and shipped in the package, and reading does not change it.
 In memory would load the data at every start and leave nothing to review. A directory store holds
 several files, and nothing here needs to write.
@@ -261,7 +288,12 @@ reads counts, types and connections in one call. Without it the server uses plai
 
 ### Try them with example data
 
-Needs Docker. The data is the same railway network as the default database.
+Needs Docker. The data is a smaller railway network, not the default database: 82 operational points
+and 84 sections of line in Dalarna and Gävle.
+
+```
+(:Station | :Junction)-[:CONNECTS]->(:TrackSection)-[:CONNECTS]->(:Station | :Junction)
+```
 
 ```bash
 mkdir graph-explorer-demo && cd graph-explorer-demo
@@ -375,7 +407,8 @@ To run your build, use these in the [configuration](#quick-start), with absolute
 ```bash
 pnpm test               # builds and runs the unit tests, no database server needed
 pnpm smoke              # packs, installs and starts the package
-node packages/server/scripts/make-store.mjs   # rebuilds data/rinf.rl from docker/seed.cypher
+node packages/server/scripts/make-store.mjs   # rebuilds data/trains.rl from data/source/
+node packages/server/scripts/fetch-source.mjs <GTFS directory>   # refreshes data/source/
 pnpm test:integration   # needs the databases from docker compose
 pnpm --filter @mcp-graph-explorer/view dev   # the view with example data
 ```
@@ -410,16 +443,29 @@ Design notes are in [docs/](https://github.com/abergkvist/mcp-graph-explorer/tre
 
 ## Data
 
-The example network is a subset of the [Register of Infrastructure (RINF)](https://data.europa.eu/949)
-published as open data by the European Union Agency for Railways. It is regenerated with
-`node docker/make-seed.mjs <directory with the RINF CSV exports>`, and the Relate store is built from
-it. The direction of `CONNECTS`
-follows the start and end of each section in RINF and does not restrict traffic. The data is example
-content: it may be outdated and must not be used for operations.
+The default database is built from the files in
+[data/source/](https://github.com/abergkvist/mcp-graph-explorer/tree/main/data/source):
+
+- **Timetables:** GTFS Sverige 2 from [Trafiklab](https://www.trafiklab.se/api/gtfs-datasets/gtfs-sverige-2/),
+  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), cut to the trains of one day.
+- **Station signatures:** `trafikverket_stops.txt` from Trafiklab, CC0 1.0.
+- **Track:** sections of line from the [Register of Infrastructure (RINF)](https://data.europa.eu/949)
+  of the European Union Agency for Railways. It is used only to connect stops; the direction follows
+  RINF and does not restrict traffic.
+
+`fetch-source.mjs` takes a directory with the GTFS files, already cut to trains, and downloads the
+other two; `make-store.mjs` builds the store from `data/source/` without network.
+
+The example network for the BOLT databases (`docker/seed.cypher`) is a subset of RINF, regenerated
+with `node docker/make-seed.mjs <directory with the RINF CSV exports>`.
+
+This project is not affiliated with or endorsed by Trafiklab, Samtrafiken, any operator or the
+European Union Agency for Railways. The data is example content: it may be outdated or wrong and must
+not be used for travel or operations.
 
 ## License
 
-[Apache-2.0](https://github.com/abergkvist/mcp-graph-explorer/blob/main/LICENSE) for the code. The RINF data is not covered by it, in
-[docker/seed.cypher](https://github.com/abergkvist/mcp-graph-explorer/blob/main/docker/seed.cypher), in
-[data/rinf.rl](https://github.com/abergkvist/mcp-graph-explorer/blob/main/data/rinf.rl) and in the npm
-package (`dist/example.rl`); the publisher's terms apply.
+[Apache-2.0](https://github.com/abergkvist/mcp-graph-explorer/blob/main/LICENSE) for the code. The
+data is not covered by it: the publisher's terms apply to the RINF data (in `docker/seed.cypher`,
+`data/source/rinf_sections.csv`, `data/trains.rl` and the npm package's `dist/example.rl`), and the
+Trafiklab data is CC0 1.0.

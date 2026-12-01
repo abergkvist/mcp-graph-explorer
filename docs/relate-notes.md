@@ -103,6 +103,16 @@ Seeding from data files therefore means reading them in Node and passing the row
 package, unchanged by reading. In memory would load the seed script at every start and leave
 nothing to review.
 
+### The train store (1 December 2026)
+
+| | |
+|---|---|
+| Content | 35,900 nodes and 90,254 relationships |
+| Size after `checkpoint()` | 23.8 MB |
+| Reproducibility | Two builds were **not** byte for byte identical (with `checkpoint()`) |
+| Open, read-only | 86 ms, process 185 MB |
+| `get_schema` | 0.4 s, no sampling, process 240 MB |
+
 ## Limits to design around
 
 - **Results are materialized in full**, with no streaming. Stopping after 1,000 rows saves

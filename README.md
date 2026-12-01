@@ -138,7 +138,8 @@ library and the store, on Linux (Debian 12 arm64, Debian 13 x64).
 
 - **Graph, table or value**, depending on what the query returns.
 - **Cypher** shows the query behind the result. Edit it and press Run (⌘↵ / Ctrl↵) to update the
-  view; Reset brings back the model's query and result. The editor only reads, also in write mode.
+  view; Reset brings back the model's query and result. The editor suggests keywords as you type; Enter
+  or Tab accepts. The editor only reads, also in write mode.
   Ask about your result and the model looks the query up with `get_view_query`.
 - **Click a node** to see its properties, and **double-click** it to add its neighbors.
 - **Click a relationship** to see its type, ends and properties. No tool looks up a selected

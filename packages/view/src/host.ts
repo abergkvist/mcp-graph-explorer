@@ -15,6 +15,8 @@ export interface Frame {
   height: string;
   padding: string;
   canExpand: boolean;
+  /** What the host reports about where the view sits, e.g. "inline · web · 640×480". */
+  hostLabel: string;
 }
 
 export interface Host {
@@ -39,11 +41,18 @@ function frameOf(app: App): Frame {
   const fullscreen = context?.displayMode === "fullscreen";
   const size = context?.containerDimensions as { height?: number } | undefined;
   const inset = context?.safeAreaInsets;
+  const dimensions = size as { width?: number; height?: number } | undefined;
+  const hostLabel = [
+    context?.displayMode ?? "unknown mode",
+    context?.platform,
+    dimensions?.width || dimensions?.height ? `${dimensions.width ?? "auto"}×${dimensions.height ?? "auto"}` : undefined,
+  ].filter(Boolean).join(" · ");
   return {
     theme: context?.theme === "dark" ? "dark" : "light",
     height: fullscreen ? (size?.height ? `${size.height}px` : "100dvh") : INLINE_HEIGHT,
     padding: inset ? `${inset.top}px ${inset.right}px ${inset.bottom}px ${inset.left}px` : "0",
     canExpand: !fullscreen && Boolean(context?.availableDisplayModes?.includes("fullscreen")),
+    hostLabel,
   };
 }
 
@@ -58,7 +67,7 @@ const stateOf = (result: { isError?: boolean; content?: unknown; structuredConte
 
 declare const __APP_VERSION__: string;
 
-const initialFrame: Frame = { theme: "light", height: INLINE_HEIGHT, padding: "0", canExpand: false };
+const initialFrame: Frame = { theme: "light", height: INLINE_HEIGHT, padding: "0", canExpand: false, hostLabel: "" };
 
 export function useHost(): Host {
   const [state, setState] = useState<ViewState>({ kind: "loading" });

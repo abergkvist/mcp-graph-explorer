@@ -32,7 +32,7 @@ function oneOf<T extends string>(name: string, value: string | undefined, allowe
   return chosen as T;
 }
 
-// Any of these means a database over Bolt; none of them means Relate.
+// Explicit GRAPH_STORE opts into embedded Relate. Otherwise Bolt settings require GRAPH_URI.
 const BOLT_SETTINGS = ["GRAPH_URI", "GRAPH_USER", "GRAPH_PASSWORD", "GRAPH_DATABASE", "GRAPH_DIALECT"] as const;
 
 export function loadConfig(env: Record<string, string | undefined>): Config {
@@ -41,16 +41,21 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
   if (env.GRAPH_STORE && bolt.length) {
     throw new Error(`GRAPH_STORE is for Relate and cannot be combined with ${bolt.join(", ")}. Remove one or the other.`);
   }
-  if (!bolt.length) {
+  if (env.GRAPH_STORE) {
     if (accessMode === "write") {
       throw new Error("Write mode is not supported with Relate. Remove GRAPH_ACCESS_MODE, or set GRAPH_URI to use a Bolt database.");
     }
-    const store = env.GRAPH_STORE ? resolve(env.GRAPH_STORE) : undefined;
-    // The uri only keys the state files; the example's installed path changes between versions.
-    return { relate: store ? { store } : {}, uri: `relate:${store ?? "example"}`, user: "", password: "", dialect: "relate", accessMode };
+    const store = resolve(env.GRAPH_STORE);
+    return { relate: { store }, uri: `relate:${store}`, user: "", password: "", dialect: "relate", accessMode };
+  }
+  if (!bolt.length) {
+    throw new Error("No database connection configured. Set GRAPH_URI for Bolt or GRAPH_STORE for embedded Relate.");
+  }
+  if (!env.GRAPH_URI) {
+    throw new Error("GRAPH_URI is required when Bolt connection settings are set.");
   }
   return {
-    uri: env.GRAPH_URI || "bolt://localhost:7687",
+    uri: env.GRAPH_URI,
     user: env.GRAPH_USER ?? "",
     password: env.GRAPH_PASSWORD ?? "",
     database: env.GRAPH_DATABASE || undefined,

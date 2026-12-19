@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "graph-explorer-local": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["packages/server/dist/index.js"],
+      "env": {
+        "GRAPH_URI": "bolt://127.0.0.1:7687",
+        "GRAPH_USER": "neo4j",
+        "GRAPH_PASSWORD": "graphexplorer",
+        "GRAPH_DATABASE": "neo4j",
+        "GRAPH_DIALECT": "neo4j",
+        "GRAPH_ACCESS_MODE": "read"
+      }
+    }
+  }
+}

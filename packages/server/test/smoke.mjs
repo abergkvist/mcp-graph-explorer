@@ -21,7 +21,11 @@ try {
 
   await client.connect(new StdioClientTransport({
     command: join(project, "node_modules/.bin/mcp-graph-explorer"),
-    env: { PATH: process.env.PATH, GRAPH_STATE_DIR: join(temp, "state") },
+    env: {
+      PATH: process.env.PATH,
+      GRAPH_STORE: join(installed, "dist/example.rl"),
+      GRAPH_STATE_DIR: join(temp, "state"),
+    },
   }));
   assert.equal(client.getServerVersion().version, pkg.version);
   const { tools } = await client.listTools();

@@ -28,4 +28,15 @@ export interface ViewQuery {
   params?: Record<string, unknown>;
   connect?: "auto" | boolean;
 }
-export interface GraphResult { nodes: GraphNode[]; edges: GraphEdge[]; table: Table; meta: Meta; query?: ViewQuery }
+export interface GraphResult { nodes: GraphNode[]; edges: GraphEdge[]; table: Table; meta: Meta; query?: ViewQuery;
+  /** Per label, the property shown as a node's caption; present only when the user has chosen some. */
+  captions?: Record<string, string> }
+/** The names in the database, for completing Cypher in the view's editor. */
+export interface SchemaNames {
+  labels: string[];
+  relationshipTypes: string[];
+  /** Property names per label; "" holds those of nodes without labels. */
+  nodeProperties: Record<string, string[]>;
+  /** Property names per relationship type. */
+  relationshipProperties: Record<string, string[]>;
+}

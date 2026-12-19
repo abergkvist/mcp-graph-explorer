@@ -1,4 +1,4 @@
-import { toJson, type Json } from "@mcp-graph-explorer/normalizer";
+import { toJson, type Json, type SchemaNames } from "@mcp-graph-explorer/normalizer";
 import type { DialectAdapter, LabelData, PropertyData } from "./dialects/index.ts";
 import type { QueryRunner } from "./runner.ts";
 
@@ -88,4 +88,23 @@ export async function readSchema(runner: QueryRunner, adapter: DialectAdapter): 
   }
   if (skipped) notes.push("Some example values are missing: reading them took too long.");
   return { dialect: adapter.name, labels: out, notes };
+}
+
+/** Only names, without the example values that make readSchema slow. */
+export async function readNames(runner: QueryRunner, adapter: DialectAdapter): Promise<SchemaNames> {
+  const { labels } = await adapter.readSchema(runner);
+  const names: SchemaNames = { labels: [], relationshipTypes: [], nodeProperties: {}, relationshipProperties: {} };
+  const merge = (into: Record<string, string[]>, key: string, properties: PropertyData[]) =>
+    (into[key] = [...new Set([...(into[key] ?? []), ...properties.map((p) => p.name)])].sort(byName));
+  for (const entry of labels) {
+    if (entry.label !== null) names.labels.push(entry.label);
+    merge(names.nodeProperties, entry.label ?? "", entry.properties);
+    for (const { type, properties } of entry.outgoing) {
+      if (!names.relationshipTypes.includes(type)) names.relationshipTypes.push(type);
+      merge(names.relationshipProperties, type, properties);
+    }
+  }
+  names.labels.sort(byName);
+  names.relationshipTypes.sort(byName);
+  return names;
 }

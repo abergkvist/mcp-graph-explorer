@@ -10,6 +10,7 @@ import { adapterFor } from "../src/dialects/index.ts";
 import { createRunner, type QueryRunner } from "../src/runner.ts";
 import { createSelectionStore } from "../src/selection.ts";
 import { createServer } from "../src/server.ts";
+import { createCaptionStore } from "../src/captions.ts";
 import { createViewQueryStore } from "../src/view-query.ts";
 
 /** rejectsWrites: false means that a write in a read is not an error; it is only rolled back. */
@@ -24,7 +25,7 @@ const stateEnv = { GRAPH_STATE_DIR: mkdtempSync(join(tmpdir(), "gx-")) };
 async function connect(config: Config) {
   const runner = createRunner(config);
   runners.push(runner);
-  const server = createServer({ runner, adapter: adapterFor(config.dialect), viewHtml: () => "<html>view</html>", selection: createSelectionStore(config, stateEnv), viewQuery: createViewQueryStore(config, stateEnv) });
+  const server = createServer({ runner, adapter: adapterFor(config.dialect), viewHtml: () => "<html>view</html>", selection: createSelectionStore(config, stateEnv), viewQuery: createViewQueryStore(config, stateEnv), captions: createCaptionStore(config, stateEnv) });
   const client = new Client({ name: "test", version: "0" });
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
   await server.connect(serverSide);

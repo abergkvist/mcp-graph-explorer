@@ -5,8 +5,9 @@ import { bracketMatching, HighlightStyle, StreamLanguage, syntaxHighlighting } f
 import { cypher } from "@codemirror/legacy-modes/mode/cypher";
 import { EditorState, Prec } from "@codemirror/state";
 import { drawSelection, EditorView, keymap, lineNumbers } from "@codemirror/view";
+import type { SchemaNames } from "@mcp-graph-explorer/normalizer";
 import { tags } from "@lezer/highlight";
-import { completeKeyword } from "../completion.ts";
+import { completeKeyword, completeNames } from "../completion.ts";
 
 // Colours are CSS variables, so the editor follows the theme by itself.
 const highlight = HighlightStyle.define([
@@ -34,14 +35,16 @@ interface Props {
   /** Mod-Enter */
   onRun(): void;
   label: string;
+  /** Database names to complete; none until they are read. */
+  names?: SchemaNames;
 }
 
-export function CodeEditor({ value, onChange, onRun, label }: Props) {
+export function CodeEditor({ value, onChange, onRun, label, names }: Props) {
   const element = useRef<HTMLDivElement>(null);
   const editor = useRef<EditorView>(null);
   // The editor is created once; it calls whatever handlers are current.
-  const handlers = useRef({ onChange, onRun });
-  handlers.current = { onChange, onRun };
+  const handlers = useRef({ onChange, onRun, names });
+  handlers.current = { onChange, onRun, names };
 
   useEffect(() => {
     editor.current = new EditorView({
@@ -54,7 +57,7 @@ export function CodeEditor({ value, onChange, onRun, label }: Props) {
           // closeBracketsKeymap first: its Backspace removes an empty pair.
           keymap.of([{ key: "Tab", run: acceptCompletion }, ...closeBracketsKeymap, ...defaultKeymap, ...historyKeymap]),
           closeBrackets(),
-          autocompletion({ override: [completeKeyword], icons: false }),
+          autocompletion({ override: [completeKeyword, (context) => completeNames(context, handlers.current.names)], icons: false }),
           bracketMatching(),
           lineNumbers(),
           history(),

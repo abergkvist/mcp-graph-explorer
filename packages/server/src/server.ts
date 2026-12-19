@@ -5,11 +5,12 @@ import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from "@model
 import { z } from "zod";
 import { LIMITS } from "./config.ts";
 import type { DialectAdapter } from "./dialects/index.ts";
+import type { CaptionStore } from "./captions.ts";
 import { applyLimits } from "./limits.ts";
 import { describeSelection, neighborhood } from "./neighbors.ts";
 import { queryData, runCypher } from "./query.ts";
 import type { QueryRunner } from "./runner.ts";
-import { readSchema } from "./schema.ts";
+import { readNames, readSchema } from "./schema.ts";
 import type { SelectionStore } from "./selection.ts";
 import { summarize } from "./summary.ts";
 import type { ViewQueryStore } from "./view-query.ts";
@@ -20,6 +21,7 @@ export interface ServerDeps {
   viewHtml: () => string;
   selection: SelectionStore;
   viewQuery: ViewQueryStore;
+  captions: CaptionStore;
 }
 
 // Right from both src and dist.
@@ -49,13 +51,18 @@ async function reportingErrors<T>(work: () => Promise<T>) {
   }
 }
 
-export function createServer({ runner, adapter, viewHtml, selection, viewQuery }: ServerDeps): McpServer {
+export function createServer({ runner, adapter, viewHtml, selection, viewQuery, captions }: ServerDeps): McpServer {
   const server = new McpServer({ name: "graph-explorer", version }, {
     instructions:
       "To answer from the database, explore and check with query_cypher, which shows nothing, " +
       "then call show_result exactly once with the final query.",
   });
   const writing = runner.accessMode === "write";
+  /** What the user has chosen as captions travels with each result, so a new view starts with it. */
+  const withCaptions = <T extends object>(result: T) => {
+    const chosen = captions.read();
+    return Object.keys(chosen).length ? { ...result, captions: chosen } : result;
+  };
   const hash = createHash("sha256").update(viewHtml()).digest("hex").slice(0, 8);
   const viewUri = `ui://graph-explorer/view-${hash}.html`;
 
@@ -97,7 +104,7 @@ export function createServer({ runner, adapter, viewHtml, selection, viewQuery }
     viewQuery.write(null); // a new answer replaces whatever the user ran before
     const result = await runCypher(runner, adapter, input);
     const advice = "The view is already open: tell the user that it is partial, and do not call show_result again for this.";
-    return { content: text(summarize(result, advice)), structuredContent: { ...result, query: input } };
+    return { content: text(summarize(result, advice)), structuredContent: withCaptions({ ...result, query: input }) };
   }));
 
   // For the view only: hidden from the model.
@@ -109,6 +116,15 @@ export function createServer({ runner, adapter, viewHtml, selection, viewQuery }
     _meta: appOnly,
   }, ({ nodeId }) => reportingErrors(async () => {
     selection.write(nodeId);
+    return { content: text("ok") };
+  }));
+
+  registerAppTool(server, "set_captions", {
+    description: "Remember which property the graph view shows as the caption of nodes with each label",
+    inputSchema: z.object({ captions: z.record(z.string(), z.string()) }),
+    _meta: appOnly,
+  }, ({ captions: chosen }) => reportingErrors(async () => {
+    captions.write(chosen);
     return { content: text("ok") };
   }));
 
@@ -131,8 +147,18 @@ export function createServer({ runner, adapter, viewHtml, selection, viewQuery }
   }, (input) => reportingErrors(async () => {
     const result = await runCypher(runner, adapter, input);
     viewQuery.write(input);
-    return { content: text("ok"), structuredContent: { ...result, query: input } };
+    return { content: text("ok"), structuredContent: withCaptions({ ...result, query: input }) };
   }));
+
+  registerAppTool(server, "get_names", {
+    description: "Labels, relationship types and property names, for completing Cypher in the graph view's editor",
+    inputSchema: z.object({}),
+    annotations: { readOnlyHint: true },
+    _meta: appOnly,
+  }, () => reportingErrors(async () => ({
+    content: text("ok"),
+    structuredContent: { ...(await readNames(runner, adapter)) },
+  })));
 
   registerAppTool(server, "reset_view_query", {
     description: "Forget the query the user ran in the graph view",

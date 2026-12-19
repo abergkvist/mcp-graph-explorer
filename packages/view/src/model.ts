@@ -84,8 +84,13 @@ export function labelStyles(labels: string[]): Map<string, LabelStyle> {
   return styles;
 }
 
-export const nodeName = (node: GraphResult["nodes"][number]): string =>
-  String(node.props.name ?? node.props.title ?? node.labels[0] ?? node.id);
+/** Which property to show as the caption of nodes with a label; labels without an entry use the default. */
+export type Captions = Record<string, string>;
+
+export const nodeName = (node: GraphResult["nodes"][number], captions: Captions = {}): string => {
+  const chosen = node.labels.map((label) => captions[label]).find((key) => key !== undefined && node.props[key] != null);
+  return String(chosen !== undefined ? node.props[chosen] : node.props.name ?? node.props.title ?? node.labels[0] ?? node.id);
+};
 
 /** Ids of nodes whose labels or property values contain the query; null when there is no query. */
 export function searchNodes(nodes: GraphResult["nodes"], query: string): Set<string> | null {
@@ -125,7 +130,7 @@ const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
  * What the model should know about the view; undefined when the user has not changed anything.
  * The host keeps only the last update, so this is always the whole state.
  */
-export function modelContext(result: GraphResult, selected: Selection | null, userRan: boolean): string | undefined {
+export function modelContext(result: GraphResult, selected: Selection | null, userRan: boolean, captions: Captions = {}): string | undefined {
   const parts: string[] = [];
   if (userRan && result.query) {
     const { answer_query, context_query, params } = result.query;
@@ -146,7 +151,7 @@ export function modelContext(result: GraphResult, selected: Selection | null, us
   } else if (selected) {
     const edge = result.edges.find((e) => e.id === selected.id);
     if (edge) {
-      const end = (id: string) => `${nodeName(byId(id)!)} (id ${id})`;
+      const end = (id: string) => `${nodeName(byId(id)!, captions)} (id ${id})`;
       parts.push(`Selected relationship: ${edge.type} from ${end(edge.source)} to ${end(edge.target)} ${clip(edge.props, 1000)}`);
     }
   }

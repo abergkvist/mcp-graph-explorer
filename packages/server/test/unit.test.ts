@@ -11,6 +11,7 @@ import type { SchemaData } from "../src/dialects/index.ts";
 import { queryData, runCypher } from "../src/query.ts";
 import { createSelectionStore } from "../src/selection.ts";
 import { summarize } from "../src/summary.ts";
+import { createCaptionStore } from "../src/captions.ts";
 import { createViewQueryStore } from "../src/view-query.ts";
 import { cutText, type GraphResult, type Json } from "@mcp-graph-explorer/normalizer";
 import type { QueryRunner, RunResult } from "../src/runner.ts";
@@ -263,6 +264,19 @@ describe("view query store", () => {
     expect(selection.read()).toBeUndefined();
     queries.write(null);
     expect(queries.read()).toBeUndefined();
+  });
+});
+
+describe("caption store", () => {
+  it("keeps the chosen captions per connection and forgets them when none are left", () => {
+    const env = { GRAPH_STATE_DIR: mkdtempSync(join(tmpdir(), "gx-")) };
+    const a = createCaptionStore({ uri: "bolt://a" }, env);
+    expect(a.read()).toEqual({});
+    a.write({ Stop: "signature" });
+    expect(a.read()).toEqual({ Stop: "signature" });
+    expect(createCaptionStore({ uri: "bolt://b" }, env).read()).toEqual({});
+    a.write({});
+    expect(a.read()).toEqual({});
   });
 });
 

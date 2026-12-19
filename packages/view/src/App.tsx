@@ -11,7 +11,7 @@ import { QueryPanel } from "./components/query-panel.tsx";
 import { Toolbar } from "./components/toolbar.tsx";
 import { useHost, type Host } from "./host.ts";
 import { hasCoordinates, type LayoutName } from "./layouts.ts";
-import { cutNote, modelContext, pickView, searchNodes, writeNote, type Selection } from "./model.ts";
+import { cutNote, modelContext, pickView, searchNodes, writeNote, type Captions, type Selection } from "./model.ts";
 import type { Theme } from "./palette.ts";
 
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
@@ -28,10 +28,10 @@ interface ResultProps {
   result: GraphResult;
   theme: Theme;
   expand?: () => void;
-  host: Pick<Host, "selectNode" | "shareContext" | "expandNode">;
+  host: Pick<Host, "selectNode" | "shareContext" | "expandNode" | "setCaptions">;
   /** The result shown is that of the user's own run. */
   userRan?: boolean;
-  editor?: { original: ViewQuery; run(query: ViewQuery): Promise<void>; reset(): void };
+  editor?: { original: ViewQuery; run(query: ViewQuery): Promise<void>; reset(): void; loadNames: Host["loadNames"] };
 }
 
 function Result({ result: given, theme, expand, host, userRan = false, editor }: ResultProps) {
@@ -50,6 +50,13 @@ function Result({ result: given, theme, expand, host, userRan = false, editor }:
   const [search, setSearch] = useState("");
   const [layout, setLayout] = useState<LayoutName>("force");
   const [hidden, setHidden] = useState<Set<string>>(new Set());
+  const [captions, setCaptions] = useState<Captions>(given.captions ?? {});
+  const setCaption = (label: string, property: string | undefined) => {
+    const { [label]: _, ...rest } = captions;
+    const next = property === undefined ? rest : { ...rest, [label]: property };
+    setCaptions(next);
+    host.setCaptions(next); // every new answer opens a new view, which gets them from the server
+  };
   const matches = useMemo(() => searchNodes(result.nodes, search), [result, search]);
   const [editing, setEditing] = useState(false);
   const view = pickView(result);
@@ -74,7 +81,7 @@ function Result({ result: given, theme, expand, host, userRan = false, editor }:
   }, [given]);
   useEffect(() => void (selectedBefore.current = selected), [selected]);
   // Nothing is sent until the user does something, so reopening an old view stays silent.
-  const context = modelContext(result, selected, userRan);
+  const context = modelContext(result, selected, userRan, captions);
   const sharedContext = useRef<string | undefined>(undefined);
   useEffect(() => {
     if (context === sharedContext.current) return;
@@ -140,7 +147,7 @@ function Result({ result: given, theme, expand, host, userRan = false, editor }:
           {expand && <Button variant="outline" size="sm" onClick={expand}>Open in panel</Button>}
         </div>
       </header>
-      {editor && <QueryPanel original={editor.original} hidden={!editing} onRun={editor.run} onReset={editor.reset} />}
+      {editor && <QueryPanel original={editor.original} hidden={!editing} onRun={editor.run} onReset={editor.reset} loadNames={editor.loadNames} />}
       {cutNote(result.meta) && <p className="border-b bg-muted px-3 py-1.5 text-xs">{cutNote(result.meta)}</p>}
       {writeNote(result.meta) && view !== "empty" && <p className="border-b bg-muted px-3 py-1.5 text-xs">{writeNote(result.meta)}</p>}
       {view === "empty" && <Message text={writeNote(result.meta) ?? (cutText(result.meta.cut) ? "The result is too large to load" : "No results")} />}
@@ -166,15 +173,17 @@ function Result({ result: given, theme, expand, host, userRan = false, editor }:
               layout={layout}
               onLayout={setLayout}
             />
-            <GraphCanvas result={result} theme={theme} selected={selected} onSelect={select} onExpand={(id) => void expandSelected(id)} highlight={matches} hidden={hidden} layout={layout} />
+            <GraphCanvas result={result} theme={theme} selected={selected} onSelect={select} onExpand={(id) => void expandSelected(id)} highlight={matches} hidden={hidden} captions={captions} layout={layout} />
             {node && (
               <NodeDetails
                 node={node}
+                captions={captions}
+                onCaption={setCaption}
                 {...expansion}
                 onClose={() => select(null)}
               />
             )}
-            {edge && <EdgeDetails edge={edge} source={byId(edge.source)!} target={byId(edge.target)!} onClose={() => select(null)} />}
+            {edge && <EdgeDetails edge={edge} source={byId(edge.source)!} target={byId(edge.target)!} captions={captions} onClose={() => select(null)} />}
           </div>
           {tab === "table" && <DataTable table={result.table} />}
         </>
@@ -185,11 +194,12 @@ function Result({ result: given, theme, expand, host, userRan = false, editor }:
 
 /** Holds what is shown: Claude's result, or that of the user's latest run. */
 function QueryableResult({ result: initial, host, ...props }: Omit<ResultProps, "editor" | "host" | "userRan"> & {
-  host: Pick<Host, "selectNode" | "shareContext" | "expandNode" | "runQuery" | "resetQuery">;
+  host: Pick<Host, "selectNode" | "shareContext" | "expandNode" | "runQuery" | "resetQuery" | "setCaptions" | "loadNames">;
 }) {
   const [{ shown, userRan }, setShown] = useState({ shown: initial, userRan: false });
   const editor = initial.query && {
     original: initial.query,
+    loadNames: host.loadNames,
     run: async (query: ViewQuery) => setShown({ shown: await host.runQuery(query), userRan: true }),
     reset: () => {
       setShown({ shown: { ...initial }, userRan: false }); // a copy, so that expansions are dropped too
@@ -211,7 +221,7 @@ class Fallback extends Component<{ children: ReactNode }, { failed: boolean }> {
 }
 
 export function App() {
-  const { state, frame, openInPanel, selectNode, shareContext, expandNode, runQuery, resetQuery } = useHost();
+  const { state, frame, openInPanel, selectNode, shareContext, expandNode, runQuery, resetQuery, setCaptions, loadNames } = useHost();
   // On the root element, so that the body, scrollbars and menus follow the theme too.
   useEffect(() => void document.documentElement.classList.toggle("dark", frame.theme === "dark"), [frame.theme]);
   return (
@@ -229,7 +239,7 @@ export function App() {
             result={state.result}
             theme={frame.theme}
             expand={frame.canExpand ? openInPanel : undefined}
-            host={{ selectNode, shareContext, expandNode, runQuery, resetQuery }}
+            host={{ selectNode, shareContext, expandNode, runQuery, resetQuery, setCaptions, loadNames }}
           />
         </Fallback>
       )}

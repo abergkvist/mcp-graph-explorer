@@ -1,6 +1,6 @@
 import type { GraphResult } from "@mcp-graph-explorer/normalizer";
 import type { LayoutName } from "./layouts.ts";
-import type { Selection } from "./model.ts";
+import type { Captions, Selection } from "./model.ts";
 
 export interface GraphRenderer {
   /** Replaces the drawn graph; nodes with a known id keep their position. */
@@ -10,6 +10,7 @@ export interface GraphRenderer {
   setSelected(selected: Selection | null): void;
   setHighlight(ids: Set<string> | null): void;
   setHiddenLabels(labels: Set<string>): void;
+  setCaptions(captions: Captions): void;
   setTheme(theme: "light" | "dark"): void;
   destroy(): void;
 }

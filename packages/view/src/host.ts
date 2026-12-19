@@ -1,7 +1,7 @@
 // Everything that talks to the MCP host.
 import { useEffect, useMemo, useState } from "react";
 import { App } from "@modelcontextprotocol/ext-apps";
-import type { GraphResult, ViewQuery } from "@mcp-graph-explorer/normalizer";
+import type { GraphResult, SchemaNames, ViewQuery } from "@mcp-graph-explorer/normalizer";
 import { parseResult } from "./model.ts";
 import type { Theme } from "./palette.ts";
 
@@ -32,6 +32,9 @@ export interface Host {
   runQuery(query: ViewQuery): Promise<GraphResult>;
   /** Back to Claude's query. */
   resetQuery(): void;
+  setCaptions(captions: Record<string, string>): void;
+  /** Labels, types and property names, for completing Cypher. */
+  loadNames(): Promise<SchemaNames>;
 }
 
 const INLINE_HEIGHT = "480px";
@@ -117,6 +120,14 @@ export function useHost(): Host {
       },
       expandNode: (id: string) => fetchResult("expand_node", { nodeId: id }, "Could not expand the node"),
       runQuery: (query: ViewQuery) => fetchResult("run_view_query", { ...query }, "The query failed"),
+      setCaptions: (captions: Record<string, string>) =>
+        void app?.callServerTool({ name: "set_captions", arguments: { captions } }).catch(console.error),
+      loadNames: async () => {
+        if (!app) throw new Error("Not connected to a host");
+        const result = await app.callServerTool({ name: "get_names", arguments: {} });
+        if (result.isError || !result.structuredContent) throw new Error("Could not read the names");
+        return result.structuredContent as unknown as SchemaNames;
+      },
       resetQuery: () => void app?.callServerTool({ name: "reset_view_query", arguments: {} }).catch(console.error),
     };
   }, [app]);

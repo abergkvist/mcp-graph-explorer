@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { GraphNode, GraphResult } from "@mcp-graph-explorer/normalizer";
 import type { LayoutName } from "../layouts.ts";
-import type { Selection } from "../model.ts";
+import type { Captions, Selection } from "../model.ts";
 import type { Theme } from "../palette.ts";
 import type { GraphRenderer } from "../renderer.ts";
 import { onSecondClick } from "../second-click.ts";
@@ -17,12 +17,13 @@ interface Props {
   onExpand(id: string): void;
   highlight: Set<string> | null;
   hidden: Set<string>;
+  captions: Captions;
   layout: LayoutName;
 }
 
 interface Pointer { x: number; y: number; width: number; height: number }
 
-export function GraphCanvas({ result, theme, selected, onSelect, onExpand, highlight, hidden, layout }: Props) {
+export function GraphCanvas({ result, theme, selected, onSelect, onExpand, highlight, hidden, captions, layout }: Props) {
   const pointer = useRef<Pointer>({ x: 0, y: 0, width: 0, height: 0 });
   const [hovered, setHovered] = useState<{ id: string; at: Pointer }>();
   const element = useRef<HTMLDivElement>(null);
@@ -56,6 +57,7 @@ export function GraphCanvas({ result, theme, selected, onSelect, onExpand, highl
   useEffect(() => renderer.current?.setSelected(selected), [selected]);
   useEffect(() => renderer.current?.setHighlight(highlight), [highlight]);
   useEffect(() => renderer.current?.setHiddenLabels(hidden), [hidden]);
+  useEffect(() => renderer.current?.setCaptions(captions), [captions]);
 
   const node = result.nodes.find((n) => n.id === hovered?.id);
 

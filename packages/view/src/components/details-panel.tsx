@@ -10,11 +10,13 @@ interface Props {
   /** Shown above the properties. */
   notice?: ReactNode;
   props: Record<string, Json>;
+  /** Lets the user pick which property names nodes with this label; clicking the active one restores the default. */
+  caption?: { label: string; active?: string; pick(key: string): void };
   onClose(): void;
 }
 
 /** The properties of what is selected in the graph. */
-export function DetailsPanel({ label, title, badges, notice, props, onClose }: Props) {
+export function DetailsPanel({ label, title, badges, notice, props, caption, onClose }: Props) {
   const properties = Object.entries(props);
   return (
     <section className="flex max-h-[45%] flex-col border-t" aria-label={label}>
@@ -28,7 +30,21 @@ export function DetailsPanel({ label, title, badges, notice, props, onClose }: P
         {!properties.length && <dd className="col-span-2 text-muted-foreground">No properties.</dd>}
         {properties.map(([key, value]) => (
           <div key={key} className="contents">
-            <dt className="text-muted-foreground">{key}</dt>
+            <dt className="flex items-center gap-1 text-muted-foreground">
+              {key}
+              {caption && (
+                <button
+                  type="button"
+                  className={`cursor-pointer rounded px-1 text-xs hover:bg-muted ${caption.active === key ? "bg-muted font-semibold text-foreground" : "opacity-60"}`}
+                  aria-pressed={caption.active === key}
+                  aria-label={`Use ${key} as the caption of ${caption.label} nodes`}
+                  title={`Use ${key} as the caption of ${caption.label} nodes`}
+                  onClick={() => caption.pick(key)}
+                >
+                  Aa
+                </button>
+              )}
+            </dt>
             <dd className="break-words tabular-nums">{cellText(value)}</dd>
           </div>
         ))}

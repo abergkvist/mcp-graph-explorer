@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { GraphResult } from "@mcp-graph-explorer/normalizer";
-import { cutNote, editedQuery, labelStyles, modelContext, parseResult, pickView, searchNodes, selectionFocus, writeNote } from "../src/model.ts";
+import { cutNote, editedQuery, labelStyles, modelContext, nodeName, parseResult, pickView, searchNodes, selectionFocus, writeNote } from "../src/model.ts";
 
 const result = (partial: Partial<GraphResult>): GraphResult => ({
   nodes: [],
@@ -101,5 +101,12 @@ describe("view model", () => {
   it("rejects unexpected payloads", () => {
     for (const bad of [undefined, null, "x", {}, { nodes: 1 }]) expect(parseResult(bad)).toBeUndefined();
     expect(parseResult(result({}))).toEqual(result({}));
+  });
+
+  it("captions a node by the property chosen for its label, falling back to the default", () => {
+    const stop = { id: "1", labels: ["Stop"], props: { name: "Stockholm Central", signature: "Cst" } };
+    expect(nodeName(stop)).toBe("Stockholm Central");
+    expect(nodeName(stop, { Stop: "signature" })).toBe("Cst");
+    expect(nodeName({ ...stop, props: { name: "Gävle" } }, { Stop: "signature" })).toBe("Gävle");
   });
 });

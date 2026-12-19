@@ -5,7 +5,7 @@ import Sigma from "sigma";
 import { extremityArrow, pathCurved, pathLine, pathLoop, sdfCircle, sdfDiamond, sdfSquare, sdfTriangle } from "sigma/rendering";
 import type { GraphResult } from "@mcp-graph-explorer/normalizer";
 import { circularPositions, expansionPositions, geographicPositions, type LayoutName, type Position } from "./layouts.ts";
-import { labelStyles, nodeName, selectionFocus, type Selection } from "./model.ts";
+import { labelStyles, nodeName, selectionFocus, type Captions, type Selection } from "./model.ts";
 import { PALETTE, type Theme } from "./palette.ts";
 import { nodeSize, zoomSizeRatio } from "./sizing.ts";
 import type { CreateRenderer } from "./renderer.ts";
@@ -17,6 +17,7 @@ export const createSigmaRenderer: CreateRenderer = (el, events) => {
   let selected: Selection | null = null;
   let highlight: Set<string> | null = null;
   let hidden = new Set<string>();
+  let captions: Captions = {};
   let layout: LayoutName = "force";
 
   const attribute = (name: string) => ({ attribute: name });
@@ -90,7 +91,7 @@ export const createSigmaRenderer: CreateRenderer = (el, events) => {
         size: nodeSize(degree, node.id === selectedNode, data.nodes.length),
         color: faded ? colors.faded : style ? colors.nodes[style.color] : colors.placeholder,
         shape: style?.shape ?? "circle",
-        label: faded || node.placeholder ? "" : nodeName(node),
+        label: faded || node.placeholder ? "" : nodeName(node, captions),
         labelColor: colors.label,
         labelVisibility: node.id === selectedNode || (highlight && highlight.size <= 20 && highlight.has(node.id)) ? "visible" : "auto",
         visibility: node.labels.some((label) => hidden.has(label)) ? "hidden" : "visible",
@@ -167,6 +168,7 @@ export const createSigmaRenderer: CreateRenderer = (el, events) => {
     setSelected(next) { selected = next; paint(); },
     setHighlight(ids) { highlight = ids; paint(); },
     setHiddenLabels(labels) { hidden = labels; paint(); },
+    setCaptions(next) { captions = next; paint(); },
     setTheme(next) { theme = next; paint(); },
     destroy: () => {
       observer.disconnect();

@@ -271,15 +271,15 @@ node and the [model context](#what-the-model-knows-about-the-view) are not verif
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `GRAPH_URI` | `bolt://localhost:7687` | Bolt address |
+| `GRAPH_URI` | none | Required Bolt address |
 | `GRAPH_USER`, `GRAPH_PASSWORD` | empty | Login |
 | `GRAPH_DATABASE` | server default | Database name |
-| `GRAPH_DIALECT` | `neo4j` | `neo4j`, `memgraph` or `arcadedb` |
+| `GRAPH_DIALECT` | `neo4j` | `neo4j`, `memgraph`, `arcadedb` or `relatedb` |
 | `GRAPH_ACCESS_MODE` | `read` | `read` or `write`, see [Security](#security). Relate is `read` only |
-| `GRAPH_STORE` | the example graph | Relate only: absolute path to your store. Not with the first four rows' variables |
+| `GRAPH_STORE` | none | Optional explicit path to an embedded Relate store. Not with Bolt settings |
 | `GRAPH_STATE_DIR` | platform data directory | Where the selected node id and your last-run query, with its parameters, are kept |
 
-The defaults of the first four apply once one of them is set; with none, the server uses Relate.
+An explicit Bolt connection (`GRAPH_URI`) or embedded Relate store (`GRAPH_STORE`) is required. The server does not choose a default database.
 
 The dialect says how nodes are identified and how the schema is read. If you use ArcadeDB with
 `neo4j`, switch to `arcadedb`.

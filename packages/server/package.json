@@ -1,7 +1,7 @@
 {
   "name": "mcp-graph-explorer",
   "version": "0.2.0",
-  "description": "Query a graph with Cypher, in embedded Relate or over Bolt, and see it as an interactive graph",
+  "description": "Query a graph with Cypher over Bolt or in embedded Relate, and see it as an interactive graph",
   "license": "Apache-2.0",
   "author": "Anders Bergkvist",
   "mcpName": "io.github.abergkvist/mcp-graph-explorer",

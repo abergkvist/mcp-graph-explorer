@@ -13,6 +13,7 @@ import type { QueryRunner } from "./runner.ts";
 import { readNames, readSchema } from "./schema.ts";
 import type { SelectionStore } from "./selection.ts";
 import { summarize } from "./summary.ts";
+import { type OntologyFile, readOntology } from "./ontology.ts";
 import type { ViewQueryStore } from "./view-query.ts";
 
 export interface ServerDeps {
@@ -22,6 +23,8 @@ export interface ServerDeps {
   selection: SelectionStore;
   viewQuery: ViewQueryStore;
   captions: CaptionStore;
+  /** What the graph means, when its owner has written it down. */
+  ontology?: OntologyFile;
 }
 
 // Right from both src and dist.
@@ -51,9 +54,15 @@ async function reportingErrors<T>(work: () => Promise<T>) {
   }
 }
 
-export function createServer({ runner, adapter, viewHtml, selection, viewQuery, captions }: ServerDeps): McpServer {
+export function createServer(
+  { runner, adapter, viewHtml, selection, viewQuery, captions, ontology }: ServerDeps,
+): McpServer {
   const server = new McpServer({ name: "graph-explorer", version }, {
     instructions:
+      (ontology
+        ? "Call get_ontology and get_schema before writing Cypher: get_schema gives the shape, get_ontology gives " +
+          "what the shape means, and several relationship types in this graph cannot be told apart by shape alone. "
+        : "") +
       "To answer from the database, explore and check with query_cypher, which shows nothing, " +
       "then call show_result exactly once with the final query.",
   });
@@ -71,9 +80,41 @@ export function createServer({ runner, adapter, viewHtml, selection, viewQuery, 
     description:
       `Labels with node counts, property types and example values, indexes, and which labels each relationship ` +
       `connects, in the ${adapter.name} graph database. \`notes\` says if something may be missing. ` +
-      "Call this before writing Cypher for an unfamiliar database.",
+      "Call this before writing Cypher for an unfamiliar database. " +
+      "This is introspected from the data: it reports the shape of the graph and cannot report what the shape " +
+      (ontology
+        ? "means. Call get_ontology as well - this graph has one, and it is the only thing that distinguishes "
+          + "relationship types that connect the same labels."
+        : "means."),
     annotations: { readOnlyHint: true },
   }, () => reportingErrors(async () => ({ content: text(JSON.stringify(await readSchema(runner, adapter))) })));
+
+  // Only offered when the graph's owner has written one: a tool that answers
+  // "nothing is documented" teaches the model to stop asking.
+  if (ontology) {
+    server.registerTool("get_ontology", {
+      title: "Get what the graph means",
+      description:
+        "What this graph's labels, relationship types and properties MEAN, as published by whoever built it. " +
+        "get_schema is introspected from the data and so can only report shape; two relationship types that " +
+        "connect the same labels are identical to it, and choosing between them by shape picks the wrong one. " +
+        "This is the authored half. Call it together with get_schema before writing Cypher, and read it again " +
+        "before any query whose answer depends on which relationship type is the right one.",
+      annotations: { readOnlyHint: true },
+    }, () => reportingErrors(async () => {
+      // Re-read: the owner may have republished it while the server was up, and
+      // a stale answer here is worse than a slow one.
+      const current = readOntology(ontology.path);
+      return {
+        content: text(JSON.stringify({
+          source: current.path,
+          modified: current.modified,
+          format: current.format,
+          ontology: current.format === "json" ? JSON.parse(current.text) : current.text,
+        })),
+      };
+    }));
+  }
 
   // No view: exploring must not draw anything.
   server.registerTool("query_cypher", {

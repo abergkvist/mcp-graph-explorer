@@ -9,6 +9,8 @@ export interface Config {
   database?: string;
   dialect: Dialect;
   accessMode: "read" | "write";
+  /** Path to a file describing what the graph means; see ontology.ts. */
+  ontologyPath?: string;
   /** Set when Relate is used instead of a database over Bolt. No store means the bundled example. */
   relate?: { store?: string };
 }
@@ -37,6 +39,9 @@ const BOLT_SETTINGS = ["GRAPH_URI", "GRAPH_USER", "GRAPH_PASSWORD", "GRAPH_DATAB
 
 export function loadConfig(env: Record<string, string | undefined>): Config {
   const accessMode = oneOf("GRAPH_ACCESS_MODE", env.GRAPH_ACCESS_MODE, ["read", "write"]);
+  // Resolved here so a wrong path fails at startup, on stderr, rather than on
+  // the first tool call.
+  const ontologyPath = env.GRAPH_ONTOLOGY ? resolve(env.GRAPH_ONTOLOGY) : undefined;
   const bolt = BOLT_SETTINGS.filter((name) => env[name]);
   if (env.GRAPH_STORE && bolt.length) {
     throw new Error(`GRAPH_STORE is for Relate and cannot be combined with ${bolt.join(", ")}. Remove one or the other.`);
@@ -46,7 +51,7 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
       throw new Error("Write mode is not supported with Relate. Remove GRAPH_ACCESS_MODE, or set GRAPH_URI to use a Bolt database.");
     }
     const store = resolve(env.GRAPH_STORE);
-    return { relate: { store }, uri: `relate:${store}`, user: "", password: "", dialect: "relate", accessMode };
+    return { relate: { store }, uri: `relate:${store}`, user: "", password: "", dialect: "relate", accessMode, ontologyPath };
   }
   if (!bolt.length) {
     throw new Error("No database connection configured. Set GRAPH_URI for Bolt or GRAPH_STORE for embedded Relate.");
@@ -61,5 +66,6 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
     database: env.GRAPH_DATABASE || undefined,
     dialect: oneOf("GRAPH_DIALECT", env.GRAPH_DIALECT, Object.keys(dialects)),
     accessMode,
+    ontologyPath,
   };
 }

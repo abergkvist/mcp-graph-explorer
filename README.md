@@ -181,6 +181,34 @@ instead of using Relate.
 **Upgrading from 0.1:** if you relied on the default address `bolt://localhost:7687` and set none of
 these, set `GRAPH_URI`. Otherwise you now get the example graph.
 
+### Telling the model what the graph means
+
+`get_schema` is introspected from the data. It reports labels, counts, property types and the
+endpoints each relationship was observed to connect — the *shape* of the graph. It cannot report what
+the shape means, because meaning is not in the data. Two relationship types that connect the same
+labels are identical to it, and a model choosing between them by shape picks the wrong one.
+
+Set `GRAPH_ONTOLOGY` to a file describing what the graph means, and the server offers `get_ontology`
+alongside `get_schema`:
+
+```json
+"GRAPH_ONTOLOGY": "/path/to/ontology-brief.json"
+```
+
+The file is served as-is. JSON is parsed and returned as structure; anything else is returned as
+text, so a hand-written note works as well as a generated brief. The server has no opinion about the
+format and takes no dependency on one. It is re-read on every call, so republishing the file takes
+effect without a restart, and it is capped at 256 KB — point it at a brief rather than a whole
+specification, since what a query writer needs is what the labels and relationship types mean, not
+every decision behind them.
+
+Without `GRAPH_ONTOLOGY` the tool is not offered at all, rather than answering that nothing is
+documented.
+
+A worked example, including a generator that produces such a brief from a published
+[Neo4j Ontology Graph Specification](https://neo4j.com/docs/ontology-graph-spec/) document:
+[abergkvist/aro-ontology-graph](https://github.com/abergkvist/aro-ontology-graph).
+
 ### Before you connect your database
 
 - The server is **read-only by default** and relies on the database to enforce it.

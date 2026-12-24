@@ -10,6 +10,7 @@ import { createSelectionStore } from "./selection.ts";
 import { createServer } from "./server.ts";
 import { createCaptionStore } from "./captions.ts";
 import { createViewQueryStore } from "./view-query.ts";
+import { type OntologyFile, readOntology } from "./ontology.ts";
 
 // stdout belongs to MCP; log to stderr only.
 function configOrExit() {
@@ -38,11 +39,27 @@ const viewHtml = () => {
   }
 };
 
+// Read once at startup and fail loudly: a server that silently serves no
+// ontology is worse than one that refuses to start, because the gap only shows
+// up as a wrong answer much later.
+let ontology: OntologyFile | undefined;
+if (config.ontologyPath) {
+  try {
+    ontology = readOntology(config.ontologyPath);
+    console.error(`graph-explorer: ontology ${ontology.path} (${ontology.bytes} bytes, ${ontology.format})`);
+  } catch (error) {
+    console.error("graph-explorer:", error instanceof Error ? error.message : String(error));
+    process.exit(1);
+  }
+} else {
+  console.error("graph-explorer: no GRAPH_ONTOLOGY set; get_ontology is not offered.");
+}
+
 if (config.accessMode === "write") {
   console.error("graph-explorer: WARNING: GRAPH_ACCESS_MODE=write. Queries can change and delete data.");
 }
 
-serveStdio(() => createServer({ runner, adapter, viewHtml, selection, viewQuery, captions }), {
+serveStdio(() => createServer({ runner, adapter, viewHtml, selection, viewQuery, captions, ontology }), {
   onerror: (error) => console.error("graph-explorer:", error.message),
 });
 process.stdin.on("end", () => void runner.close());
